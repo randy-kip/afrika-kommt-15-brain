@@ -321,7 +321,7 @@ const BAO_P = `<path d="M10.5 38.5C9.5 29 12.5 22 15.5 18.5h9c3 3.5 6 10.5 5 20z
 const baoMark = (h = 26) => `<svg class="bao" viewBox="0 0 40 40" width="${h}" height="${h}" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
 const baoWM = (l, t, size, op = .06) => `<svg class="abs" viewBox="0 0 40 40" style="left:${l}px;top:${t}px;width:${size}px;height:${size}px;opacity:${op};color:var(--green);pointer-events:none" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
 const akLogo = (dark = true) => { const f = (window.DECK_MEDIA || []).find((x) => /^ak-logo\.(svg|png|jpe?g)$/i.test(x));
-  if (f) return `<img src="media/${f}" alt="AFRIKA KOMMT!" style="height:130px;display:block;margin:0 auto">`;
+  if (f) return `<img src="media/${f}" alt="AFRIKA KOMMT! Initiative der Deutschen Wirtschaft für Führungsnachwuchs aus Afrika" style="height:${dark ? 250 : 220}px;display:block;margin:0 auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.25))">`;
   return `<div style="display:inline-flex;align-items:center;gap:22px;color:${dark ? "#fff" : "var(--green-2)"}">${baoMark(88)}<div style="text-align:left"><div style="font:900 56px/1 var(--head);letter-spacing:-.02em">AFRIKA KOMMT<span style="color:var(--red)">!</span></div><div style="font:700 17px var(--head);letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-top:8px">An initiative of German industry for future leaders from Africa</div></div></div>`; };
 const brand = () => `<div class="brand">${baoMark(24)}<span>AFRIKA KOMMT<i>!</i> 15</span></div>`;
 const sec = (n) => `<div class="secno">${String(n).padStart(2, "0")} · ${esc(SECS[n])}</div>`;
@@ -555,10 +555,10 @@ add({ sec: 2, title: "Game title: Africa, Beyond the Headlines", cls: "green", s
       <div class="h xl in" style="--d:.25s;margin-top:20px">Africa:</div>
       <div class="h l in" style="--d:.45s;color:var(--gold-2)">Beyond the Headlines</div>
       <div class="lead" data-s="1" style="margin:56px auto 0;max-width:1200px">We share a few facts. You guess the country.<br>Then you meet the people from it.</div>
-      <div data-s="2" data-fx="pop" style="margin-top:44px;display:flex;gap:16px;justify-content:center"><span class="chip">11 countries</span><span class="chip">32 fellows</span><span class="chip">Bonus points for the country</span></div>
+      <div data-s="2" data-fx="pop" style="margin-top:44px;display:flex;gap:16px;justify-content:center"><span class="chip">11 countries</span><span class="chip">32 fellows</span><span class="chip">Keep your own score, just for fun</span></div>
     </div>${brand()}`,
   onStep(el, s) { if (s === 2) ding(); },
-  notes: `<b>Kelvin:</b> “Beyond its geography, cultures and landscapes, Africa is also a continent of people… And how much of what we think we know reflects the Africa we know today? We thought we’d find out! We’d like to play a little game: <i>Africa: Beyond the Headlines!</i>” <b>Agnes:</b> “We’ll share some surprising facts about different African countries. Your job is to guess what we’re talking about. And if you can identify the country, you get bonus points! Some of you might surprise us. Some of you might surprise yourselves! Ready?”` });
+  notes: `<b>Kelvin:</b> “Beyond its geography, cultures and landscapes, Africa is also a continent of people… And how much of what we think we know reflects the Africa we know today? We thought we’d find out! We’d like to play a little game: <i>Africa: Beyond the Headlines!</i>” <b>Agnes:</b> “We’ll share some surprising facts about different African countries. Your job is to guess what we’re talking about. Keep track of your own score; it’s just for fun, nobody is checking. Some of you might surprise us. Some of you might surprise yourselves! Ready?”` });
 
 ROUNDS.forEach((R, ri) => {
   const n = COUNT(R.c), pips = ROUNDS.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
@@ -1121,7 +1121,7 @@ add({ sec: 8, title: "Blooper reel", cls: "black", steps: 1,
     : `<div class="abs" style="left:0;right:0;top:330px;text-align:center"><div class="kick" style="color:var(--gold-2)">Coming up</div><div class="h xl" style="color:#fff;margin-top:20px">The blooper reel</div><div class="lead" style="margin-top:30px;color:rgba(255,255,255,.7)">45 seconds of everything that went into this “mockumentary”.</div></div>`,
   onStep(el, s) { const v = el.querySelector("video"); if (v) { if (s >= 1) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); } },
   onEnter(el) { const v = el.querySelector("video"); if (v) { v.pause(); v.currentTime = 0; } },
-  notes: `<b>Blooper reel (45 s).</b> Click once to play. A fun look at the work behind this mockumentary; the full video is shared via a link. <i>Drop the file at release/deck/media/bloopers.mp4 and rebuild; until then this slide shows a title card.</i>` });
+  notes: `<b>Blooper reel (about 1½ minutes).</b> Click once to play; let it finish, then click on. A fun look at the work behind this mockumentary. Sound comes from the video, so make sure the laptop audio is on.` });
 
 add({ sec: 8, title: "Take this presentation with you", cls: "cream", steps: 0,
   html: () => `<div class="abs" style="left:110px;top:220px;width:900px"><div class="kick in">Take it with you</div><div class="h l g in" style="--d:.2s;margin-top:22px">Scan to keep this presentation.</div>
