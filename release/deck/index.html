@@ -236,9 +236,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound</span></div></div>
 
-<script src="../data.js?v=mx242712"></script>
-<script src="../africa.js?v=mx242712"></script>
-<script src="facts.js?v=mx242712"></script>
+<script src="../data.js?v=mx249chl"></script>
+<script src="../africa.js?v=mx249chl"></script>
+<script src="facts.js?v=mx249chl"></script>
 <script>
 (() => {
 "use strict";
@@ -542,7 +542,7 @@ ROUNDS.forEach((R, ri) => {
     body = `<div class="abs" style="left:110px;top:230px;width:1100px">
       <div class="kick">${esc(R.region)} · How well do you know it?</div>
       <div class="bignum" style="margin-top:30px"><span data-count="${R.num}" data-pre="${esc(R.pre || "")}" data-suf="${R.unit === "%" ? "%" : ""}" data-dur="2000">0</span></div>
-      ${R.unit !== "%" ? `<div class="h s" style="color:var(--gold)">${esc(R.unit)}</div>` : ""}
+      ${R.unit !== "%" ? `<div class="h s" style="color:var(--gold);margin-top:48px">${esc(R.unit)}</div>` : ""}
       <p class="lead" data-s="1" style="margin-top:34px;max-width:1000px;font-size:40px;color:inherit;font-weight:600">${esc(R.line)}</p></div>`;
   } else if (R.fmt === "nickname") {
     clueSteps = R.clues.length + 1;
