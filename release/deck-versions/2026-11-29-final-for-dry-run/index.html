@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>AK15 Presentation Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@700&family=Noto+Sans+Arabic:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Theme taken from the team's Canva deck "AFRIKA KOMMT - Presentation": forest green panels,
+   cream/white paper, olive-gold accent, heavy tight grotesk headlines, knockout country names. */
+:root {
+  color-scheme: light;
+  --green: #2d6a39; --green-2: #1f4d29; --green-3: #173b20; --green-soft: #e3ede0;
+  --paper: #fdfbf6; --cream: #f6f1e5; --ink: #1c2a1f; --ink-2: #5a675d; --line: #ddd5c3;
+  --gold: #a8924a; --gold-2: #d8bf6a; --gold-soft: #f1e8cc; --red: #c0392b;
+  --head: "Inter Tight", "Segoe UI", system-ui, Arial, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b120d; overflow: hidden; }
+body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center center; background: var(--paper); overflow: hidden; box-shadow: 0 0 80px rgba(0,0,0,.5); }
+
+/* ---------- slides ---------- */
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; background: var(--paper); overflow: hidden; }
+.slide:not(.near) { display: none; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; z-index: 2; }
+.slide.dark { background: var(--green-3); color: #fff; }
+.slide.green { background: var(--green); color: #fff; }
+.slide.black { background: #000; color: #fff; }
+.slide.cream { background: var(--cream); }
+
+/* build steps: [data-s="n"] shows from step n; [data-x="n"] hides from step n */
+[data-s] { opacity: 0; transform: translateY(34px); transition: opacity .75s cubic-bezier(.2,.8,.2,1), transform .75s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+[data-s].on { opacity: 1; transform: none; }
+[data-s][data-fx="pop"] { transform: scale(.6); }
+[data-s][data-fx="pop"].on { transform: none; transition-timing-function: cubic-bezier(.34,1.56,.64,1); }
+[data-s][data-fx="left"] { transform: translateX(-60px); }
+[data-s][data-fx="right"] { transform: translateX(60px); }
+[data-s][data-fx="blur"] { transform: scale(1.06); } /* was a blur filter: too heavy on presenter laptops */
+[data-s][data-fx="blur"].on { transform: none; }
+.slide.near { will-change: opacity; }
+.slide:not(.active) * { animation-play-state: paused !important; } /* perf (29 Nov): nothing animates on hidden slides; per-element will-change removed (too many GPU layers on presenter laptops) */
+[data-s][data-fx="fade"] { transform: none; }
+[data-x] { transition: opacity .6s, transform .6s; }
+[data-x].off { opacity: .0; pointer-events: none; }
+[data-x].dim { opacity: .22; }
+.slide.active .in { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, .15s); }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+
+/* ---------- type ---------- */
+.h { font-family: var(--head); font-weight: 900; letter-spacing: -.045em; line-height: .92; margin: 0; }
+.h.xl { font-size: 200px; } .h.l { font-size: 136px; } .h.m { font-size: 96px; } .h.s { font-size: 64px; } .h.xs { font-size: 44px; letter-spacing: -.03em; line-height: 1; }
+.kick { font-family: var(--head); font-weight: 800; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.lead { font-size: 34px; line-height: 1.38; color: var(--ink-2); font-weight: 500; }
+.dark .lead, .green .lead, .black .lead { color: rgba(255,255,255,.82); }
+.gold { color: var(--gold); } .g { color: var(--green); }
+.abs { position: absolute; }
+.brand { position: absolute; right: 64px; bottom: 44px; font-family: var(--head); font-weight: 900; font-size: 22px; letter-spacing: .02em; color: var(--green); opacity: .9; z-index: 5; display: flex; align-items: center; gap: 10px; }
+.brand .bao { flex: none; margin-top: -4px; }
+.brand i { font-style: normal; color: var(--red); }
+.dark .brand, .green .brand, .black .brand { color: rgba(255,255,255,.75); }
+.secno { position: absolute; left: 64px; bottom: 44px; font-family: var(--head); font-weight: 800; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); z-index: 5; }
+.dark .secno, .green .secno, .black .secno { color: rgba(255,255,255,.55); }
+.rule { height: 3px; background: var(--green); border-radius: 2px; }
+
+/* ---------- panels ---------- */
+.panel-l { position: absolute; left: 0; top: 0; bottom: 0; background: var(--green); }
+.panel-r { position: absolute; right: 0; top: 0; bottom: 0; background: var(--green); }
+.card { background: #fff; border-radius: 26px; box-shadow: 0 14px 50px rgba(23,59,32,.12); }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; border-radius: 999px; font: 700 26px var(--head); background: var(--green-soft); color: var(--green-2); }
+.dark .chip, .green .chip { background: rgba(255,255,255,.12); color: #fff; }
+
+/* ---------- welcome ---------- */
+.greet { position: absolute; font-family: var(--head); font-weight: 900; font-size: 84px; letter-spacing: -.03em; color: #fff; transition: opacity .9s, transform .9s, filter .9s; text-shadow: 0 6px 40px rgba(0,0,0,.35); white-space: nowrap; }
+.greet small { display: block; font: 600 22px var(--body); letter-spacing: .08em; color: var(--gold-2); text-transform: uppercase; margin-top: 6px; text-shadow: none; }
+.greet.gone { opacity: 0 !important; transform: scale(.94); }
+.greet.am { font-family: "Noto Sans Ethiopic", var(--head); }
+.greet.ar { font-family: "Noto Sans Arabic", var(--head); }
+
+/* ---------- baobab svg ---------- */
+svg.bb { overflow: visible; }
+svg.bb .trunk { fill: url(#barkG); }
+svg.bb .limb { fill: none; stroke: #6f5a45; stroke-linecap: round; }
+svg.bb .leaf { transition: opacity .6s, transform .6s; transform-box: fill-box; transform-origin: center; }
+svg.bb .root { fill: none; stroke: #7a6248; stroke-linecap: round; opacity: .45; }
+svg.bb .fruit { fill: #b7a35d; stroke: #8a7a40; stroke-width: 2; }
+.ground-line { position: absolute; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, rgba(168,146,74,.6), transparent); }
+
+/* ---------- map ---------- */
+svg.map path.c { fill: #dfe6dc; stroke: #fff; stroke-width: 1.2; transition: fill .8s, opacity .8s; }
+.dark svg.map path.c, .green svg.map path.c, .black svg.map path.c { fill: rgba(255,255,255,.12); stroke: rgba(255,255,255,.22); }
+svg.map path.c.hl { fill: var(--green); }
+.dark svg.map path.c.hl, .green svg.map path.c.hl, .black svg.map path.c.hl { fill: var(--gold-2); }
+svg.map path.c.focus { fill: var(--gold) !important; }
+svg.map .pin circle { fill: #fff; stroke: var(--green); stroke-width: 4; }
+svg.map .pin text { font: 900 34px var(--head); fill: var(--green-2); text-anchor: middle; dominant-baseline: central; }
+svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
+.dark svg.map .lab, .green svg.map .lab { fill: #fff; }
+
+/* ---------- game ---------- */
+.round { position: absolute; left: 64px; top: 56px; display: flex; gap: 14px; align-items: center; z-index: 4; }
+.round b { font: 900 26px var(--head); letter-spacing: .14em; text-transform: uppercase; }
+.round .pips { display: flex; gap: 7px; }
+.round .pips i { width: 16px; height: 16px; border-radius: 50%; background: rgba(0,0,0,.12); }
+.round .pips i.done { background: var(--gold); } .round .pips i.now { background: var(--green); box-shadow: 0 0 0 4px rgba(45,106,57,.25); }
+.dark .round .pips i { background: rgba(255,255,255,.18); } .dark .round .pips i.now { background: #fff; }
+.clue { display: flex; gap: 34px; align-items: flex-start; }
+.clue .n { flex: none; width: 92px; height: 92px; border-radius: 26px; background: var(--green); color: #fff; font: 900 50px/92px var(--head); text-align: center; }
+.clue p { margin: 6px 0 0; font: 700 48px/1.18 var(--head); letter-spacing: -.02em; color: var(--ink); }
+.dark .clue p { color: #fff; } .dark .clue .n { background: var(--gold); }
+.timer { position: absolute; width: 190px; height: 190px; }
+.timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.timer circle { fill: none; stroke-width: 14; }
+.timer .bg { stroke: rgba(0,0,0,.08); } .dark .timer .bg { stroke: rgba(255,255,255,.14); }
+.timer .fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 534; stroke-dashoffset: 0; }
+.timer.on .fg { animation: tick 5s linear forwards; }
+@keyframes tick { to { stroke-dashoffset: 534; } }
+.timer span { position: absolute; inset: 0; display: grid; place-items: center; font: 900 30px var(--head); letter-spacing: .1em; }
+.knock { font-family: var(--head); font-weight: 900; letter-spacing: -.05em; line-height: .86; display: inline-block; color: inherit; }
+.slide.cream .knock, .slide:not(.dark):not(.green):not(.black) .knock { color: var(--green-2); }
+.flagstrip { height: 26px; width: 520px; border-radius: 6px; margin-top: 22px; background-size: cover; background-position: center; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.reveal-wrap { position: absolute; inset: 0; }
+.bignum { font: 900 300px/0.85 var(--head); letter-spacing: -.06em; color: var(--green); }
+.dark .bignum { color: #fff; }
+.tf { display: inline-block; padding: 10px 26px; border-radius: 14px; font: 900 40px var(--head); letter-spacing: .1em; border: 5px solid currentColor; transform: rotate(-6deg); color: var(--green); }
+.beat { width: 120px; height: 120px; border-radius: 50%; background: var(--gold); animation: beat .27s ease-out infinite; }
+@keyframes beat { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(216,191,106,.7); } 30% { transform: scale(1.18); } 100% { transform: scale(1); box-shadow: 0 0 0 60px rgba(216,191,106,0); } }
+
+/* ---------- fellows ---------- */
+.fgrid { position: absolute; display: grid; gap: 30px; }
+.fcard { background: #fff; border-radius: 30px; box-shadow: 0 16px 50px rgba(23,59,32,.14); padding: 34px 34px 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.fcard .ph { width: 190px; height: 190px; border-radius: 50%; margin: 0 auto 22px; position: relative; flex: none; }
+.fcard .ph img, .fcard .ph .ini { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 6px solid #fff; box-shadow: 0 0 0 4px var(--green); background: var(--green-soft); }
+.fcard .ph .ini { display: grid; place-items: center; font: 900 70px var(--head); color: var(--green); letter-spacing: -.04em; }
+.fcard.on .ph::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid var(--gold); animation: ring 1.6s ease-out .3s 2; opacity: 0; }
+@keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+.fcard h3 { margin: 0; text-align: center; font: 900 46px/1 var(--head); letter-spacing: -.035em; color: var(--green-2); }
+.fcard .role { text-align: center; font: 600 20px/1.35 var(--body); color: var(--ink-2); margin: 10px 0 18px; min-height: 54px; }
+.fcard .fact { display: flex; gap: 14px; align-items: flex-start; font: 500 22px/1.38 var(--body); color: var(--ink); margin-top: 12px; }
+.fcard .fact i { flex: none; font-style: normal; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font: 800 18px var(--head); margin-top: 1px; }
+.fcard .fact.fun i { background: var(--gold-soft); color: var(--gold); }
+.fcard .fact.ser i { background: var(--green-soft); color: var(--green); }
+.fcard .goes { text-align: center; font: 600 20px var(--body); color: var(--gold); margin-top: 6px; }
+.fcard .host { margin-top: auto; padding-top: 16px; border-top: 2px solid var(--green-soft); text-align: center; }
+.fcard .fact + .host, .fcard .role + .host { margin-top: auto; }
+.fcard .host { border-top: 4px solid var(--hc) !important; }
+.fcard .host b { display: block; font: 900 21px var(--head); color: var(--hc); letter-spacing: .02em; }
+.fcard .host span { display: block; font: 500 16px/1.3 var(--body); color: var(--ink-2); margin-top: 4px; }
+.fcard.compact .host b { font-size: 18px; } .fcard.compact .host span { font-size: 14px; }
+.fcard.compact .goes { font-size: 17px; margin-top: 4px; }
+.fcard .ph { margin-top: 14px; }
+.fcard .stand { position: absolute; top: 12px; left: 0; right: 0; text-align: center; font: 800 15px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); opacity: 0; transition: opacity .5s .9s; }
+.fcard.on .stand { opacity: 1; }
+.fcard.compact { padding: 26px 24px 20px; min-height: 600px; }
+.fcard.compact .ph { width: 140px; height: 140px; margin-bottom: 16px; }
+.fcard.compact h3 { font-size: 36px; }
+.fcard.compact .role { font-size: 17px; min-height: 46px; margin: 8px 0 10px; }
+.fcard.compact .fact { font-size: 18px; margin-top: 8px; }
+.fcard.compact .fact i { width: 30px; height: 30px; font-size: 15px; }
+
+/* ---------- misc ---------- */
+.stat { font: 900 150px/0.9 var(--head); letter-spacing: -.055em; color: var(--green); }
+.stat-l { font: 600 26px/1.3 var(--body); color: var(--ink-2); margin-top: 14px; }
+.dark .stat, .green .stat { color: #fff; } .dark .stat-l, .green .stat-l { color: rgba(255,255,255,.75); }
+.pillar { border-top: 4px solid var(--green); padding-top: 22px; }
+.pillar h4 { margin: 0 0 10px; font: 800 36px var(--head); letter-spacing: -.02em; color: var(--green-2); }
+.pillar p { margin: 0; font: 500 24px/1.4 var(--body); color: var(--ink-2); }
+.tl-node { position: absolute; width: 330px; margin-left: -165px; margin-top: -20px; text-align: center; }
+.tl-node .dot { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 7px solid var(--gold); margin: 0 auto 18px; }
+.tl-node b { display: block; font: 900 44px var(--head); letter-spacing: -.03em; }
+.tl-node span { font: 600 22px var(--body); opacity: .75; }
+.step6 { position: absolute; width: 270px; text-align: center; transform: translateX(-50%); }
+.step6 .badge { width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 18px; display: grid; place-items: center; font: 900 52px var(--head); background: var(--green-soft); color: var(--green); border: 5px solid #fff; box-shadow: 0 8px 26px rgba(23,59,32,.18); transition: background .6s, color .6s, transform .6s; }
+.step6.on .badge { background: var(--green); color: #fff; transform: scale(1.08); }
+.step6 > :not(.badge) { position: relative; background: var(--paper); border-radius: 8px; }
+.step6 h5 { margin: 0 0 8px; font: 800 24px/1.18 var(--head); color: var(--green-2); }
+.step6 .co { font: 800 20px var(--head); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.step6 .num { font: 600 19px/1.35 var(--body); color: var(--ink-2); }
+.step6 > :not(.badge) { transition: opacity .5s; }
+.step6:not(.on) > :not(.badge) { opacity: 0; }
+.unv { display: none; }
+body.notes-on .unv { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 6px; background: #f3c969; color: #4a3600; font: 700 13px var(--body); }
+iframe.offer { position: absolute; inset: 0; width: 1920px; height: 1080px; border: 0; opacity: 0; transition: opacity .6s; }
+iframe.offer.on { opacity: 1; }
+canvas.fx { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+
+/* ---------- HUD / notes / grid ---------- */
+#hud { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 20; font: 600 13px var(--body); color: #fff; background: rgba(10,20,12,.72); padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .4s; }
+body.hud-show #hud, #hud:hover { opacity: 1; }
+#hud button { font: 700 13px var(--body); color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+#hud button:hover { background: rgba(255,255,255,.25); }
+#hud .pos { min-width: 150px; text-align: center; opacity: .9; }
+#progress { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--gold-2); z-index: 21; transition: width .5s; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow: auto; z-index: 19; background: rgba(12,22,14,.94); color: #eef3ec; font: 400 17px/1.55 var(--body); padding: 18px 28px 60px; display: none; border-top: 3px solid var(--gold-2); }
+body.notes-on #notes { display: block; }
+body:not(.presenter) #notes, body:not(.presenter) [data-a="notes"], body:not(.presenter) .unv { display: none !important; }
+#notes h6 { margin: 0 0 6px; font: 800 13px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); }
+#notes p { margin: 0 0 8px; max-width: 1100px; }
+#notes b { color: #fff; }
+body.pv { background: #0c160e; } body.pv #stage { left: 31vw; top: 36vh; } body.pv #notes, body.pv #hud, body.pv #progress { display: none !important; }
+#pv { position: fixed; left: 62vw; right: 0; top: 0; bottom: 0; background: #0c160e; color: #eef3ec; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; z-index: 30; border-left: 3px solid var(--gold-2); }
+.pv-top { display: flex; gap: 20px; align-items: center; font: 900 40px var(--head); } #pvTime { color: var(--gold-2); } #pvClock { opacity: .7; font-size: 28px; }
+.pv-top button { margin-left: auto; font: 700 14px var(--head); padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; cursor: pointer; }
+#pvPos { font: 800 18px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-2); }
+#pvNext { font: 500 19px/1.4 var(--body); color: #cfe0cf; border-left: 4px solid var(--gold-2); padding-left: 12px; } #pvNext b { color: #fff; }
+#pvNotes { flex: 1; overflow: auto; font: 400 25px/1.5 var(--body); } #pvNotes b { color: #fff; } #pvNotes h6 { margin: 0 0 10px; font: 800 14px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); } #pvNotes p { margin: 0; }
+.pv-btns { display: flex; gap: 12px; } .pv-btns button { flex: 1; font: 900 24px var(--head); padding: 16px; border-radius: 12px; border: 0; background: var(--gold-2); color: #10220f; cursor: pointer; } .pv-btns button:first-child { flex: .5; background: rgba(255,255,255,.15); color: #fff; }
+.pv-help { font: 400 13px/1.4 var(--body); opacity: .55; }
+#grid { position: fixed; inset: 0; z-index: 30; background: rgba(8,16,10,.96); color: #fff; overflow: auto; display: none; padding: 34px 40px 80px; font-family: var(--body); }
+body.grid-on #grid { display: block; }
+#grid h2 { font: 900 34px var(--head); margin: 0 0 4px; letter-spacing: -.02em; }
+#grid .help { opacity: .7; margin: 0 0 24px; font-size: 14px; }
+#grid section { margin: 0 0 22px; }
+#grid h3 { font: 800 14px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin: 0 0 10px; }
+#grid .items { display: flex; flex-wrap: wrap; gap: 8px; }
+#grid button { font: 600 14px var(--body); color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 9px 12px; cursor: pointer; text-align: left; }
+#grid button.cur { background: var(--green); border-color: var(--gold-2); }
+#grid button:hover { background: rgba(255,255,255,.18); }
+#start { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: #000; color: #fff; cursor: pointer; text-align: center; font-family: var(--body); }
+#start b { display: block; font: 900 46px var(--head); letter-spacing: -.02em; margin-bottom: 14px; }
+#start span { opacity: .65; font-size: 17px; line-height: 1.7; }
+#start kbd { font: 700 13px var(--body); border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 2px 7px; }
+html.still *, html.still *::after { transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { [data-s], .slide { transition-duration: .01s !important; } .beat { animation: none; } }
+</style>
+</head>
+<body>
+<div id="app"><div id="stage"></div></div>
+<div id="progress"></div>
+<div id="hud">
+  <button data-a="prev" title="Back (←)">←</button>
+  <span class="pos" id="pos"></span>
+  <button data-a="next" title="Next (→ / space)">→</button>
+  <button data-a="grid" title="All slides (G)">Slides</button>
+  <button data-a="notes" title="Speaker notes (N)">Notes</button>
+  <button data-a="mute" title="Sound (M)" id="muteBtn">Sound on</button>
+  <button data-a="fs" title="Full screen (F)">Full screen</button>
+  <a href="../../hub/" style="color:#fff;opacity:.7;text-decoration:none;padding:0 6px">All pages</a>
+</div>
+<div id="notes"></div>
+<div id="grid"></div>
+<div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
+
+<script src="data.js?v=mx26hcr1"></script>
+<script src="africa.js?v=mx26hcr1"></script>
+<script src="facts.js?v=mx26hcr1"></script>
+<script>
+(() => {
+"use strict";
+const D = window.BRAIN_DATA || { fellows: [] };
+const GEO = window.AFRICA_GEO || { features: [] };
+const FLAGS = window.AFRICA_FLAGS || {};
+const FACTS = window.DECK_FACTS || {};
+const PHOTOS = window.DECK_PHOTOS || {};
+const stage = document.getElementById("stage");
+const STILL = /[?&]still/.test(location.search); // screenshot mode: no tweens
+if (STILL) document.documentElement.classList.add("still");
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ================= data ================= */
+const NICK = { F01: "Muna", F07: "Noble", F10: "Udoka", F11: "Mwai", F24: "Hannah", F25: "Debby", F28: "Busayomi", F16: "Annie", F18: "Meaza", F19: "Edwin", F31: "Nana Akua" };
+const HOSTC = { SAP: "#0070F2", "Boehringer Ingelheim": "#08312A", Merck: "#503291", "B. Braun": "#00965E", Bosch: "#E20015", "ODDO BHF": "#1B3A6B" }; // host company brand colours
+const fellows = D.fellows.map((f) => {
+  const x = FACTS[f.id] || {};
+  const short = x.goes || x.short || NICK[f.id] || f.name.split(/\s+/)[0]; // the name they go by (directory sheet)
+  return { ...f, short, fun: x.fun !== undefined ? x.fun : f.beyond_cv, serious: x.serious || null, photo: PHOTOS[f.id] || null,
+    official: x.official || null, goes: x.goes || null, what: x.what || null, host: x.host || null, hostRole: x.hostRole || null };
+});
+const OFFICIAL = { F01: "Mayimuna Kizza Lugonvu", F07: "Chikaodiri Enyinnaya", F11: "Mwaiwathu Ziva Chapweteka", F14: "Oluwatooni Adedeji", F17: "Vivian Alice Okeyo", F24: "Hannah Kibret", F28: "Busayomi Thompson-Ajayi", F31: "Nana Akua Kwakyi" };
+fellows.forEach((f) => { f.full = f.official || OFFICIAL[f.id] || f.name; });
+const byCountry = {};
+for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).push(f);
+const COUNT = (c) => (byCountry[c] || []).length;
+
+/* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
+const ROUNDS = [ // fact-checked 29 Nov 2026: each country has a fun fact and a "brag" fact; overclaims reworded (see notes per round)
+  { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
+    clues: ["Rainforest, savannah, mountains, coast and 250+ languages, all in one country.", "One of the world’s top five cocoa producers."] },
+  { c: "Egypt", fmt: "number", region: "North Africa", num: 5000, pre: "", unit: "years", line: "of recorded history. Today it runs the canal that, in normal years, carries about 12% of world trade." },
+  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "Its great lake is about 365 miles long and 52 wide: the “Calendar Lake”. It also opened Africa’s first humanitarian drone-testing corridor." },
+  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 70, pre: "~", unit: "%", line: "of the world’s gum arabic came from here before its war: the ingredient that keeps soft drinks and sweets stable." },
+  { c: "Ethiopia", fmt: "clues", region: "East Africa",
+    clues: ["Its calendar has 13 months.", "New Year falls in September, and right now it’s only 2019 there.", "In 2024 it became the first country to ban imports of private petrol and diesel cars."] },
+  { c: "Ghana", fmt: "clues", region: "West Africa",
+    clues: ["It had emojis before phones did: its Adinkra symbols pack a whole proverb into one image.", "Africa’s largest gold producer."] },
+  { c: "Morocco", fmt: "clues", region: "North Africa",
+    clues: ["Goats climb its argan trees, which grow wild almost nowhere else on Earth.", "Africa’s biggest car exporter: vehicles are now its number-one export.", "The oldest known Homo sapiens fossils were found here, at Jebel Irhoud."] },
+  { c: "Tanzania", fmt: "beat", region: "East Africa",
+    clues: ["The only place on Earth where tanzanite, a rare blue-violet gem, is mined.", "Birthplace of Singeli: music at up to 300 beats per minute. That’s the pulse you’re seeing."] },
+  { c: "Uganda", fmt: "clues", region: "East Africa",
+    clues: ["It makes a fabric from tree bark, a craft UNESCO protects. You see a tree; they see cloth.", "Home to the Nile’s famous source, where it flows out of Lake Victoria.", "Africa’s largest robusta coffee producer."] },
+  { c: "Kenya", fmt: "rapid", region: "East Africa",
+    clues: ["Turkana Boy, one of the most complete early-human skeletons, was found here.", "It pioneered mobile money: M-Pesa let millions pay by text message from 2007.", "Lake Turkana is the world’s largest permanent desert lake."] },
+  { c: "Nigeria", fmt: "clues", region: "West Africa",
+    clues: ["Its medieval earthworks, about 16,000 km, are the longest ever built before machines (Guinness).", "Its film industry, Nollywood, makes more films than Hollywood.", "One of the highest twin-birth rates in the world."] },
+];
+const FACTNOTE = {
+  Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
+  Egypt: "“7,000 years” is a tourism slogan; writing starts c. 3200 BCE, so 5,000+. Suez share is for normal years (Red Sea attacks cut traffic in 2024–25).",
+  Malawi: "Britannica gives ~360 miles; the nickname comes from ~365 × 52 miles. Drone corridor: UNICEF 2017.",
+  Sudan: "Pre-war share (~70%); exports fell sharply after 2023. Say it lightly.",
+  Ethiopia: "Year 2019 is correct on 4 Dec 2026. The ban covers private non-electric cars and was the first anywhere.",
+  Morocco: "Argan also grows wild in a pocket of south-west Algeria, hence “almost”. Vehicles ≈ a third of exports.",
+  Uganda: "The most distant Nile headwaters are in Rwanda/Burundi, hence “famous source”. Barkcloth: UNESCO intangible heritage.",
+  Kenya: "Doc’s Olduvai fact is Tanzanian, so Turkana Boy is used. Rhino fact swapped for M-Pesa (brag, less cliché).",
+  Nigeria: "“Four times the Great Wall” is outdated (Great Wall re-measured at 21,196 km); this uses the Guinness record instead. Twins: Igbo-Ora. Nollywood: by number of films (UNESCO).",
+};
+const SECS = ["Welcome", "Introduction", "The Game", "Who we are", "What we offer", "Business culture", "Why we take part", "What we expect", "Outro"];
+
+/* ================= helpers ================= */
+let _rng = 7;
+const rnd = () => ((_rng = (_rng * 16807) % 2147483647) / 2147483647);
+const seed = (s) => { _rng = s; };
+// baobab mark (doc: baobab imagery throughout, cohesive) and the AFRIKA KOMMT! lockup (official logo file wins when present in media/)
+const BAO_P = `<path d="M10.5 38.5C9.5 29 12.5 22 15.5 18.5h9c3 3.5 6 10.5 5 20z"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16.5 19C14 15.5 10 13.5 5.5 12.5M18 18.5C17 13.5 15 10 12.5 7M20 18.5V6.5M22 18.5C23 13.5 25 10 27.5 7M23.5 19C26 15.5 30 13.5 34.5 12.5"/></g><circle cx="5" cy="11.5" r="3.4"/><circle cx="12" cy="6" r="3.4"/><circle cx="20" cy="5" r="3.6"/><circle cx="28" cy="6" r="3.4"/><circle cx="35" cy="11.5" r="3.4"/>`;
+const baoMark = (h = 26) => `<svg class="bao" viewBox="0 0 40 40" width="${h}" height="${h}" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
+const baoWM = (l, t, size, op = .06) => `<svg class="abs" viewBox="0 0 40 40" style="left:${l}px;top:${t}px;width:${size}px;height:${size}px;opacity:${op};color:var(--green);pointer-events:none" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
+const akLogo = (dark = true) => { const f = (window.DECK_MEDIA || []).find((x) => /^ak-logo\.(svg|png|jpe?g)$/i.test(x));
+  if (f) return `<img src="media/${f}" alt="AFRIKA KOMMT! Initiative der Deutschen Wirtschaft für Führungsnachwuchs aus Afrika" style="height:${dark ? 250 : 220}px;display:block;margin:0 auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.25))">`;
+  return `<div style="display:inline-flex;align-items:center;gap:22px;color:${dark ? "#fff" : "var(--green-2)"}">${baoMark(88)}<div style="text-align:left"><div style="font:900 56px/1 var(--head);letter-spacing:-.02em">AFRIKA KOMMT<span style="color:var(--red)">!</span></div><div style="font:700 17px var(--head);letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-top:8px">An initiative of German industry for future leaders from Africa</div></div></div>`; };
+const brand = () => `<div class="brand">${baoMark(24)}<span>AFRIKA KOMMT<i>!</i> 15</span></div>`;
+const sec = (n) => `<div class="secno">${String(n).padStart(2, "0")} · ${esc(SECS[n])}</div>`;
+const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+const photo = (f) => f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">` : `<div class="ini">${esc(initials(f.short + " " + (f.name.split(/\s+/).slice(-1)[0] || "")))}</div>`;
+
+/* ---- map (Mercator, fitted to a box) ---- */
+const LON = [-18, 52], LAT = [-35.5, 38];
+const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+function proj(w, h, pad = 0) {
+  const x0 = LON[0], x1 = LON[1], y0 = merc(LAT[1]), y1 = merc(LAT[0]);
+  const sx = (w - 2 * pad) / (x1 - x0), sy = (h - 2 * pad) / ((y0 - y1) * 180 / Math.PI);
+  const s = Math.min(sx, sy), ox = (w - s * (x1 - x0)) / 2, oy = (h - s * (y0 - y1) * 180 / Math.PI) / 2;
+  return ([lon, lat]) => [ox + (lon - x0) * s, oy + (y0 - merc(lat)) * 180 / Math.PI * s];
+}
+function geoPath(g, p) {
+  const ring = (r) => "M" + r.map((pt) => p(pt).map((v) => v.toFixed(1)).join(",")).join("L") + "Z";
+  if (g.type === "Polygon") return g.coordinates.map(ring).join("");
+  if (g.type === "MultiPolygon") return g.coordinates.map((poly) => poly.map(ring).join("")).join("");
+  return "";
+}
+function centroid(g, p) {
+  let rings = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((x) => x[0]);
+  rings.sort((a, b) => b.length - a.length);
+  const pts = rings[0].map(p); let x = 0, y = 0;
+  for (const q of pts) { x += q[0]; y += q[1]; }
+  return [x / pts.length, y / pts.length];
+}
+const CENTER_FIX = { Morocco: [-6.5, 31.8], Egypt: [30, 26.5], Sudan: [30, 15.5], Malawi: [34, -13.2], Ghana: [-1.2, 7.8], Uganda: [32.4, 1.4], Kenya: [37.8, 0.3], Tanzania: [34.8, -6.3], Ethiopia: [39.5, 8.6], Nigeria: [8.1, 9.6], Cameroon: [12.4, 5.2] };
+function mapSVG({ w = 900, h = 980, hl = [], focus = null, pins = false, labels = false, pinStep = null, cls = "" }) {
+  const p = proj(w, h, 10);
+  let s = `<svg class="map ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">`;
+  for (const f of GEO.features) {
+    const n = f.properties.name;
+    s += `<path class="c${hl.includes(n) ? " hl" : ""}${focus === n ? " focus" : ""}" data-c="${esc(n)}" d="${geoPath(f.geometry, p)}"/>`;
+  }
+  if (pins) {
+    hl.forEach((n, i) => {
+      const [x, y] = CENTER_FIX[n] ? p(CENTER_FIX[n]) : [0, 0];
+      const r = 22 + Math.sqrt(COUNT(n)) * 9;
+      s += `<g class="pin" ${pinStep ? `data-s="${pinStep}" data-fx="pop" style="--d:${(i * 0.07).toFixed(2)}s"` : ""}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${COUNT(n)}</text>${labels ? `<text class="lab" x="${(x + r + 10).toFixed(1)}" y="${y.toFixed(1)}" style="text-anchor:start;font-size:22px">${esc(n)}</text>` : ""}</g>`;
+    });
+  }
+  return s + "</svg>";
+}
+const COUNTRIES = Object.keys(byCountry).sort((a, b) => COUNT(b) - COUNT(a));
+
+/* ---- baobab (procedural SVG; ground at y = 0, grows upward) ---- */
+function baobabSVG({ id, w = 1100, h = 900, fruits = 0, roots = true, leaves = true, clinic = false }) {
+  seed(42);
+  const limbs = [], twigs = [], leafs = [], fr = [], rts = [];
+  const TOP = -330, n = 7;
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), x0 = -50 + u * 100, a = (-80 + u * 160) * Math.PI / 180;
+    const L = 170 + rnd() * 70 - Math.abs(u - 0.5) * 30;
+    const x1 = x0 + Math.sin(a) * L * 1.2, y1 = TOP - Math.cos(a) * L * 0.62 - 40 - Math.abs(Math.sin(a)) * 30;
+    const cx = x0 + Math.sin(a) * L * 0.35, cy = TOP - L * 0.62;
+    limbs.push({ d: `M${x0.toFixed(1)},${TOP + 20}Q${cx.toFixed(1)},${cy.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`, w: 24 - Math.abs(u - .5) * 12 });
+    const k = 2 + (rnd() > .45 ? 1 : 0);
+    for (let j = 0; j < k; j++) {
+      const b = a + (j - (k - 1) / 2) * 0.7 + (rnd() - .5) * .25, l2 = 60 + rnd() * 50;
+      const x2 = x1 + Math.sin(b) * l2, y2 = y1 - Math.cos(b) * l2 * 0.6;
+      twigs.push({ d: `M${x1.toFixed(1)},${y1.toFixed(1)}Q${((x1 + x2) / 2 + (rnd() - .5) * 20).toFixed(1)},${((y1 + y2) / 2 - 12).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, w: 11 });
+      const m = 7 + Math.floor(rnd() * 5);
+      for (let q = 0; q < m; q++) leafs.push({ x: x2 + (rnd() - .5) * 80, y: y2 + (rnd() - .6) * 50, r: 10 + rnd() * 13, c: ["#4f8a3f", "#6aa04f", "#3e7535", "#86b25e"][Math.floor(rnd() * 4)], d: (limbs.length * 0.08 + q * 0.03 + rnd() * .2).toFixed(2) });
+      if (fr.length < fruits && rnd() > .2) fr.push({ x: x2 + (rnd() - .5) * 30, y: y2 + 26 + rnd() * 14 });
+    }
+  }
+  while (fr.length < fruits) { const t = twigs[fr.length % twigs.length].d.split(" ").pop().split(","); fr.push({ x: +t[0] + (rnd() - .5) * 40, y: +t[1] + 30 + rnd() * 20 }); }
+  for (let i = 0; i < 9; i++) {
+    const u = i / 8, x0 = -80 + u * 160, x1 = x0 * 3.2 + (rnd() - .5) * 120, y1 = 120 + rnd() * 110;
+    rts.push({ d: `M${x0.toFixed(1)},6Q${(x0 * 1.6).toFixed(1)},${(y1 * .45).toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`, w: 14 - Math.abs(u - .5) * 12 });
+  }
+  const vb = `${-w / 2} ${-h + 260} ${w} ${h}`;
+  let s = `<svg class="bb" id="${id}" viewBox="${vb}" width="${w}" height="${h}"><defs><linearGradient id="barkG-${id}" x1="0" x2="1"><stop offset="0" stop-color="#8a7258"/><stop offset=".55" stop-color="#a48a6c"/><stop offset="1" stop-color="#6f5a45"/></linearGradient></defs>`;
+  if (roots) s += `<g class="roots">${rts.map((r) => `<path class="root" d="${r.d}" stroke-width="${r.w.toFixed(1)}" pathLength="1"/>`).join("")}</g>`;
+  s += `<g class="seed"><ellipse cx="0" cy="-10" rx="16" ry="11" fill="#7b5b3a"/><path class="sprout" d="M0,-18 C-4,-50 6,-70 0,-96" stroke="#5c8f45" stroke-width="6" fill="none" pathLength="1"/><ellipse class="spl" cx="-14" cy="-92" rx="14" ry="7" fill="#6aa04f" transform="rotate(-30 -14 -92)"/><ellipse class="spl" cx="13" cy="-98" rx="14" ry="7" fill="#6aa04f" transform="rotate(25 13 -98)"/></g>`;
+  s += `<g class="tree">`;
+  s += `<path class="trunk" style="fill:url(#barkG-${id})" d="M-105,4 C-128,-90 -88,-230 -60,-${-TOP} L60,-${-TOP} C88,-230 128,-90 105,4 Z"/>`;
+  s += `<path d="M-40,-60 C-46,-150 -30,-240 -20,-310 M18,-40 C26,-140 20,-230 30,-300" stroke="rgba(60,40,25,.25)" stroke-width="5" fill="none"/>`;
+  s += limbs.map((l) => `<path class="limb" d="${l.d}" stroke-width="${l.w.toFixed(1)}" pathLength="1"/>`).join("");
+  s += twigs.map((l) => `<path class="limb twig" d="${l.d}" stroke-width="${l.w}" pathLength="1"/>`).join("");
+  if (leaves) s += `<g class="leaves">${leafs.map((l) => `<circle class="leaf" cx="${l.x.toFixed(1)}" cy="${l.y.toFixed(1)}" r="${l.r.toFixed(1)}" fill="${l.c}" style="transition-delay:${l.d}s"/>`).join("")}</g>`;
+  if (fruits) s += `<g class="fruits">${fr.map((f, i) => `<g class="fr" style="transition-delay:${(i * 0.05).toFixed(2)}s"><line x1="${f.x.toFixed(1)}" y1="${(f.y - 24).toFixed(1)}" x2="${f.x.toFixed(1)}" y2="${(f.y - 8).toFixed(1)}" stroke="#6f5a45" stroke-width="2.5"/><ellipse class="fruit" cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}" rx="11" ry="15"/></g>`).join("")}</g>`;
+  s += `</g>`;
+  if (clinic) {
+    s += `<g class="clinic" transform="translate(330,0)"><rect x="0" y="-120" width="190" height="120" rx="6" fill="#f4efe3" stroke="#cfc4aa" stroke-width="3"/><path d="M-14,-118 L95,-178 L204,-118 Z" fill="#b65a3c"/><rect x="74" y="-70" width="42" height="70" fill="#7b6a55"/><rect x="18" y="-92" width="38" height="30" fill="#bcd6e4"/><rect x="136" y="-92" width="38" height="30" fill="#bcd6e4"/><path d="M95,-160 v28 M81,-146 h28" stroke="#fff" stroke-width="8"/></g>`;
+    s += `<g class="people" transform="translate(270,0)"><g><circle cx="0" cy="-118" r="17" fill="#5a3a26"/><path d="M-22,0 L-20,-70 Q0,-100 20,-70 L22,0 Z" fill="#fff" stroke="#9fc3b2" stroke-width="3"/><rect class="tab" x="14" y="-74" width="18" height="24" rx="3" fill="#ffe08a"/></g><g transform="translate(-70,0)"><circle cx="0" cy="-104" r="15" fill="#4a2f20"/><path d="M-19,0 L-17,-62 Q0,-86 17,-62 L19,0 Z" fill="#c98b3d"/></g></g>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+/* growth 0..1: seed → sprout → trunk → limbs → leaves → fruits */
+function grow(svg, p, fruit = 0) {
+  if (!svg) return;
+  const cl = (v) => Math.max(0, Math.min(1, v));
+  const seedG = svg.querySelector(".seed"), tree = svg.querySelector(".tree");
+  seedG.style.opacity = p < 0.22 ? 1 : cl(1 - (p - 0.22) * 8);
+  const sp = svg.querySelector(".sprout"); sp.style.strokeDasharray = 1; sp.style.strokeDashoffset = 1 - cl(p / 0.12);
+  svg.querySelectorAll(".spl").forEach((e) => { e.style.opacity = cl((p - 0.09) * 20); });
+  const t = cl((p - 0.15) / 0.3);
+  tree.style.transformOrigin = "0px 0px"; tree.style.transformBox = "view-box";
+  tree.style.transform = `scale(${(0.12 + 0.88 * t).toFixed(3)}, ${(0.05 + 0.95 * t).toFixed(3)})`;
+  tree.style.opacity = cl(t * 6);
+  svg.querySelectorAll(".limb").forEach((e, i) => { e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1 - cl((p - 0.35 - (e.classList.contains("twig") ? 0.12 : 0)) / 0.22); });
+  svg.querySelectorAll(".root").forEach((e) => { e.style.strokeDasharray = 1; e.style.strokeDashoffset = 1 - cl((p - 0.1) / 0.5); });
+  svg.querySelectorAll(".leaf").forEach((e) => { const on = p > 0.72; e.style.opacity = on ? 1 : 0; e.style.transform = on ? "scale(1)" : "scale(.2)"; });
+  svg.querySelectorAll(".fr").forEach((e) => { e.style.transition = "opacity .6s, transform .6s"; e.style.opacity = fruit; e.style.transform = fruit ? "none" : "translateY(-10px)"; });
+}
+const tweens = new Map();
+function tweenGrow(svg, to, dur = 2600, fruit = 0) {
+  if (!svg) return;
+  if (STILL) { svg.dataset.p = to; grow(svg, to, fruit); return; }
+  const from = +(svg.dataset.p || 0), t0 = performance.now();
+  cancelAnimationFrame(tweens.get(svg));
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    const p = from + (to - from) * e; svg.dataset.p = p; grow(svg, p, fruit);
+    if (k < 1) tweens.set(svg, requestAnimationFrame(step));
+  };
+  tweens.set(svg, requestAnimationFrame(step));
+}
+
+/* ---- count-up numbers ---- */
+function countUp(root) {
+  root.querySelectorAll("[data-count]").forEach((el) => {
+    if (el.closest("[data-s]") && !el.closest("[data-s]").classList.contains("on")) return;
+    if (el.dataset.done) return; el.dataset.done = 1;
+    if (STILL) { el.textContent = (el.dataset.pre || "") + (+el.dataset.count).toLocaleString("en-US") + (el.dataset.suf || ""); return; }
+    const to = +el.dataset.count, pre = el.dataset.pre || "", suf = el.dataset.suf || "", t0 = performance.now(), dur = +(el.dataset.dur || 1600);
+    const f = (t) => { const k = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v.toLocaleString("en-US") + suf; if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+function resetCounts(root) { root.querySelectorAll("[data-count]").forEach((el) => { delete el.dataset.done; el.textContent = (el.dataset.pre || "") + "0" + (el.dataset.suf || ""); }); }
+
+/* ================= sound (synthesised, no samples) ================= */
+let AC = null, muted = new URLSearchParams(location.search).has("mute"); // doc 29 Nov: the opening slide is the only one with sound. M or the Sound button mutes it; ?mute starts muted
+const ac = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+function deepNote() { // cinematic attention swell: a cloud of saws gliding into a wide D chord
+  if (muted) return; const a = ac(), t = a.currentTime, out = a.createGain(), lp = a.createBiquadFilter();
+  lp.type = "lowpass"; lp.frequency.setValueAtTime(220, t); lp.frequency.exponentialRampToValueAtTime(5200, t + 5.5);
+  out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.22, t + 3.2); out.gain.setValueAtTime(0.22, t + 6.2); out.gain.exponentialRampToValueAtTime(0.0001, t + 9.5);
+  lp.connect(out); out.connect(a.destination);
+  const target = [36.7, 73.4, 110, 146.8, 220, 293.7, 440, 587.3, 880, 1174.7];
+  for (let i = 0; i < 26; i++) {
+    const o = a.createOscillator(), g = a.createGain(), pan = a.createStereoPanner ? a.createStereoPanner() : null;
+    o.type = "sawtooth"; const f0 = 200 + Math.random() * 200, f1 = target[i % target.length] * (1 + (Math.random() - .5) * 0.004);
+    o.frequency.setValueAtTime(f0, t); o.frequency.setValueAtTime(f0, t + 0.6); o.frequency.exponentialRampToValueAtTime(f1, t + 4.6);
+    g.gain.value = 0.03; o.connect(g); if (pan) { pan.pan.value = Math.random() * 2 - 1; g.connect(pan); pan.connect(lp); } else g.connect(lp);
+    o.start(t); o.stop(t + 9.8);
+  }
+}
+function ding(hi = 1) {
+  return; // no reveal sounds (doc 29 Nov)
+  if (muted || !AC) return; const a = ac(), t = a.currentTime;
+  [880 * hi, 1318.5 * hi].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + i * .09); g.gain.exponentialRampToValueAtTime(0.18, t + i * .09 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * .09 + 1.1); o.connect(g); g.connect(a.destination); o.start(t + i * .09); o.stop(t + i * .09 + 1.2); }); }
+function whoosh() { return; // no transition sounds (doc 29 Nov)
+  if (muted || !AC) return; const a = ac(), t = a.currentTime, n = a.sampleRate * .5, b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(3000, t + .45); g.gain.value = .12; s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); }
+
+/* ================= slides ================= */
+const S = [];
+const add = (o) => S.push(o);
+
+/* ---------- 0 · Welcome (cold open) ---------- */
+const GREET = [
+  ["Karibu", "Swahili · Kenya, Tanzania", 110, 80, ""], ["Ẹ káàbọ̀", "Yoruba · Nigeria", 760, 80, ""], ["Akwaaba", "Twi · Ghana", 1360, 80, ""],
+  ["Wamukelekile", "isiZulu", 110, 330, ""], ["Bienvenue", "French · Cameroon", 1150, 330, ""],
+  ["እንኳን ደህና መጣችሁ", "Amharic · Ethiopia", 110, 580, "am"], ["Boyei bolamu", "Lingala", 1150, 580, ""],
+  ["Tikulandirani", "Chichewa · Malawi", 110, 830, ""], ["أهلاً وسهلاً", "Arabic · Egypt, Sudan, Morocco", 1150, 830, "ar"],
+];
+add({ sec: 0, title: "Cold open: welcome", cls: "black", steps: 2,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas>
+    ${GREET.map((g, i) => `<div class="greet ${g[4]}" data-s="1" data-fx="blur" style="--d:${(i * 0.12).toFixed(2)}s;left:${g[2]}px;top:${g[3]}px">${g[0]}<small>${g[1]}</small></div>`).join("")}
+    <div class="abs" data-s="2" data-fx="pop" style="left:0;right:0;top:390px;text-align:center"><div class="h xl" style="color:#fff">Guten Morgen<span style="color:var(--gold-2)">!</span></div></div>`,
+  onStep(el, s) { el.querySelectorAll(".greet").forEach((g, i) => g.classList.toggle("gone", s === 2)); },
+  notes: `<b>Cold open.</b> Screen black, nobody on stage. One click shows every greeting and plays the attention sound, while fellows across the room stand one by one and say good morning in their language. The next click shows “Guten Morgen!”. <b>Agnes & Kelvin</b> walk up during the last greeting: “Guten Morgen, alle!” · Kelvin: “It’s a pleasure to be here with you today.” <i>Pause.</i>` });
+
+/* ---------- 1 · Introduction: the baobab ---------- */
+add({ sec: 1, title: "The baobab, Tree of Life", cls: "cream", steps: 4,
+  html: () => `<div class="panel-l" style="width:760px"></div>
+    <div class="abs" style="left:80px;top:96px;width:620px;color:#fff">
+      <div class="kick in" style="color:var(--gold-2)">Introduction</div>
+      <div class="h l in" style="--d:.3s;margin-top:18px">The<br>Baobab</div>
+      <div class="lead in" style="--d:.5s;margin-top:22px;color:rgba(255,255,255,.85)">Often called the <b style="color:#fff">Tree of Life</b>.</div>
+      <div data-s="2" style="margin-top:56px"><div class="stat" style="color:#fff;font-size:104px;white-space:nowrap"><span data-count="3000" data-pre="1,000–" data-dur="1800">0</span></div><div class="stat-l" style="color:rgba(255,255,255,.75)">years: how long some baobabs live</div></div>
+      <div data-s="3" style="margin-top:40px"><div class="h s" style="color:var(--gold-2)">2,450 years</div><div class="stat-l" style="color:rgba(255,255,255,.75)">the Panke baobab, Zimbabwe, when it died in 2011</div></div>
+    </div>
+    <div class="abs" style="left:780px;top:60px;width:1100px;height:900px">${baobabSVG({ id: "bb1", fruits: 0 })}</div>
+    <div class="ground-line" style="left:780px;top:702px"></div>
+    <div class="abs" data-s="4" style="left:860px;top:860px;display:flex;gap:18px">${["Food", "Water", "Medicine", "Shelter"].map((x, i) => `<span class="chip" style="--d:${i * .12}s">${x}</span>`).join("")}</div>
+    ${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb1"); s.dataset.p = 0; grow(s, 0); },
+  onStep(el, s) { const svg = el.querySelector("#bb1"); tweenGrow(svg, [0.06, 0.06, 0.55, 1, 1][s] ?? 1, s === 1 ? 900 : 2800); },
+  notes: `<b>Agnes:</b> “I’d like to begin with a tree that holds a special place in the African landscape: the baobab, often referred to as the Tree of Life. Some have lived for thousands of years, between 1,000 and 3,000. One famous tree in Zimbabwe, the Panke baobab, was about 2,450 years old when it died in 2011. Beyond its lifespan, it has been valued across Africa for the food, water, medicine and shelter it provides.” Each click grows the tree further.` });
+
+add({ sec: 1, title: "Every baobab begins as a seed", cls: "dark", steps: 2,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas>
+    <div class="abs" style="left:0;right:0;top:120px;text-align:center">
+      <div class="kick in">Our journey today</div>
+      <div class="h m in" style="--d:.3s;margin-top:24px">Even the mightiest baobab<br>begins as a <span style="color:var(--gold-2)">seed.</span></div>
+    </div>
+    <div class="abs" style="left:410px;top:420px;width:1100px;height:600px;overflow:visible">${baobabSVG({ id: "bb2", w: 1100, h: 900, roots: true })}</div>
+    <div class="abs" data-s="2" style="left:0;right:0;top:880px;display:flex;justify-content:center;gap:22px">${["What was planted", "What took root", "What continues to grow"].map((x, i) => `<span class="chip" style="--d:${i * .2}s">${x}</span>`).join("")}</div>
+    ${sec(1)}${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb2"); s.style.transform = "scale(.62)"; s.style.transformOrigin = "50% 60%"; s.dataset.p = 0; grow(s, 0); tweenGrow(s, 0.1, 1500); },
+  onStep(el, s) { if (s >= 1) tweenGrow(el.querySelector("#bb2"), s === 2 ? 0.5 : 0.12, 2000); },
+  notes: `<b>Agnes:</b> “Across Africa, the baobab stands as a symbol of resilience, wisdom and connection. But even the mightiest baobab begins as something small: a seed… Today, we invite you to follow the journey of our baobab: what was planted, what took root, and what continues to grow.” <br><b>Transition:</b> “Apart from the baobab, Africa has so much to offer. What do you think, Kelvin?”` });
+
+add({ sec: 1, title: "One leaf on a gigantic baobab", cls: "cream", steps: 2,
+  html: () => `<div class="abs" style="left:110px;top:150px;width:900px">
+      <div class="kick in">Africa has many stories</div>
+      <div class="h m in" style="--d:.25s;margin-top:20px">Cultures. Traditions. Innovation. Business.</div>
+      <div class="lead" data-s="1" style="margin-top:40px">Africa is also a continent of <b>people</b>. Very young people.</div>
+      <div class="h s g" data-s="2" style="margin-top:46px">A single leaf on a gigantic baobab.</div>
+      <div class="lead" data-s="2" style="--d:.3s;margin-top:22px">Do you know the fresh baobab, or only the old one?</div>
+    </div>
+    <div class="abs leafzoom" style="left:1060px;top:120px;width:800px;height:820px">${baobabSVG({ id: "bb3", w: 800, h: 820, roots: false })}</div>
+    ${sec(1)}${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb3"); s.dataset.p = 1; grow(s, 1); s.style.transition = "transform 2.4s cubic-bezier(.6,0,.2,1)"; s.style.transform = "none"; },
+  onStep(el, s) { const svg = el.querySelector("#bb3"); const leaves = [...svg.querySelectorAll(".leaf")]; leaves.forEach((l, i) => { l.style.opacity = s >= 2 ? (i === 17 ? 1 : 0.12) : 1; }); if (s >= 2) { const L = leaves[17]; L.style.transform = "scale(2.4)"; L.setAttribute("fill", "#d8bf6a"); } },
+  notes: `<b>Kelvin:</b> “Africa has many, many stories to tell. From its cultures and traditions, to its innovations, natural resources and business culture, we have diversity to no end. What we think we know about Africa, more often than not, is a very small part of the picture. It’s a single, tiny leaf on a gigantic baobab.” <i>(Doc comment: Kelvin is re-wording this.)</i>` });
+
+/* ---------- 2 · The Game ---------- */
+add({ sec: 2, title: "Game title: Africa, Beyond the Headlines", cls: "green", steps: 2,
+  html: () => `<canvas class="fx" data-fx="spot"></canvas>
+    <div class="abs" style="left:0;right:0;top:200px;text-align:center">
+      <div class="kick in" style="color:var(--gold-2)">A little game</div>
+      <div class="h xl in" style="--d:.25s;margin-top:20px">Africa:</div>
+      <div class="h l in" style="--d:.45s;color:var(--gold-2)">Beyond the Headlines</div>
+      <div class="lead" data-s="1" style="margin:56px auto 0;max-width:1200px">We share a few facts. You guess the country.<br>Then you meet the people from it.</div>
+      <div data-s="2" data-fx="pop" style="margin-top:44px;display:flex;gap:16px;justify-content:center"><span class="chip">11 countries</span><span class="chip">32 fellows</span><span class="chip">Keep your own score, just for fun</span></div>
+    </div>${brand()}`,
+  onStep(el, s) { if (s === 2) ding(); },
+  notes: `<b>Kelvin:</b> “Beyond its geography, cultures and landscapes, Africa is also a continent of people… And how much of what we think we know reflects the Africa we know today? We thought we’d find out! We’d like to play a little game: <i>Africa: Beyond the Headlines!</i>” <b>Agnes:</b> “We’ll share some surprising facts about different African countries. Your job is to guess what we’re talking about. Keep track of your own score; it’s just for fun, nobody is checking. Some of you might surprise us. Some of you might surprise yourselves! Ready?”` });
+
+ROUNDS.forEach((R, ri) => {
+  const n = COUNT(R.c), pips = ROUNDS.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
+  const dark = ri % 2 === 1;
+  const round = `<div class="round"><b class="${dark ? "" : "g"}">Round ${ri + 1}</b><div class="pips">${pips}</div></div>`;
+  let body = "", clueSteps = 0;
+  if (R.fmt === "number") {
+    clueSteps = 1;
+    body = `<div class="abs" style="left:110px;top:230px;width:1100px">
+      <div class="kick">${esc(R.region)} · How well do you know it?</div>
+      <div class="bignum" style="margin-top:30px"><span data-count="${R.num}" data-pre="${esc(R.pre || "")}" data-suf="${R.unit === "%" ? "%" : ""}" data-dur="2000">0</span></div>
+      ${R.unit !== "%" ? `<div class="h s" style="color:var(--gold);margin-top:48px">${esc(R.unit)}</div>` : ""}
+      <p class="lead" data-s="1" style="margin-top:34px;max-width:1000px;font-size:40px;color:inherit;font-weight:600">${esc(R.line)}</p></div>`;
+  } else if (R.fmt === "nickname") {
+    clueSteps = R.clues.length + 1;
+    body = `<div class="abs" style="left:110px;top:220px;width:1150px">
+      <div class="kick">${esc(R.region)} · Its nickname is…</div>
+      <div class="h l g" data-s="1" data-fx="blur" style="margin-top:30px">${esc(R.nick)}</div>
+      ${R.clues.map((c, i) => `<div class="clue" data-s="${i + 2}" style="margin-top:${i ? 30 : 60}px"><div class="n">${i + 1}</div><p>${esc(c)}</p></div>`).join("")}</div>`;
+  } else if (R.fmt === "tf") {
+    clueSteps = R.clues.length * 2;
+    body = `<div class="abs" style="left:110px;top:200px;width:1200px"><div class="kick">${esc(R.region)} · True or false?</div>
+      ${R.clues.map((c, i) => `<div style="margin-top:60px;display:flex;gap:40px;align-items:center"><div class="clue" data-s="${i * 2 + 1}" style="flex:1"><div class="n">?</div><p>${esc(c[0])}</p></div><div data-s="${i * 2 + 2}" data-fx="pop"><span class="tf">${c[1] ? "TRUE" : "FALSE"}</span></div></div>`).join("")}</div>`;
+  } else if (R.fmt === "beat") {
+    clueSteps = R.clues.length;
+    body = `<div class="abs" style="left:110px;top:200px;width:1150px"><div class="kick">${esc(R.region)} · Feel the clue</div>
+      ${R.clues.map((c, i) => `<div class="clue" data-s="${i + 1}" style="margin-top:${i ? 40 : 60}px"><div class="n">${i + 1}</div><p>${esc(c)}</p></div>`).join("")}</div>
+      <div class="abs" data-s="2" style="left:1520px;top:400px"><div class="beat"></div></div>`;
+  } else {
+    clueSteps = R.clues.length;
+    const rapid = R.fmt === "rapid";
+    body = `<div class="abs" style="left:110px;top:${rapid ? 180 : 210}px;width:1180px"><div class="kick">${esc(R.region)} · ${rapid ? "Rapid fire" : `${R.clues.length} clues`}</div>
+      ${R.clues.map((c, i) => `<div class="clue" data-s="${i + 1}" ${rapid ? 'data-fx="left"' : ""} style="margin-top:${i ? (rapid ? 28 : 40) : 56}px"><div class="n">${i + 1}</div><p ${rapid ? 'style="font-size:42px"' : ""}>${esc(c)}</p></div>`).join("")}</div>`;
+  }
+  // doc v2 (29 Nov): click 1 shows every fact at once, click 2 starts a 5-second guess, click 3 reveals; the next click moves to the fellows
+  body = body.replace(/data-s="(\d+)"/g, (m, n) => (R.fmt === "tf" && +n % 2 === 0 ? 'data-s="2"' : 'data-s="1"'));
+  clueSteps = 1;
+  const guess = clueSteps + 1, reveal = clueSteps + 2;
+  add({ sec: 2, title: `Round ${ri + 1}: ${R.c}`, cls: dark ? "dark" : "", steps: reveal, round: R.c,
+    html: () => `${round}
+      <div class="reveal-wrap" data-x="${reveal}">${body}
+        <div class="timer" data-s="${guess}" data-fx="pop" style="left:1560px;top:120px"><svg viewBox="0 0 190 190"><circle class="bg" cx="95" cy="95" r="85"/><circle class="fg" cx="95" cy="95" r="85"/></svg><span>GUESS</span></div>
+        <div class="abs" data-s="${guess}" style="left:1400px;top:360px;width:420px;height:460px;opacity:.9">${mapSVG({ w: 420, h: 460, hl: [], cls: "mini" })}</div>
+      </div>
+      <div class="reveal-wrap">
+        <div class="abs" data-s="${reveal}" data-fx="blur" style="left:90px;top:170px;width:1060px">
+          <div class="kick">${esc(R.region)}</div>
+          <div class="knock" style="font-size:${Math.min(280, Math.floor(1000 / (R.c.length * 0.68)))}px;margin-top:16px">${esc(R.c.toUpperCase())}</div>
+          <div class="flagstrip" style="background-image:url('${FLAGS[R.c] || ""}')"></div>
+          <div style="display:flex;gap:18px;margin-top:40px;align-items:center"><span class="chip" style="font-size:34px;padding:16px 34px">${n} fellow${n > 1 ? "s" : ""}</span></div>
+        </div>
+        <div class="abs" data-s="${reveal}" data-fx="fade" style="left:1150px;top:80px;width:700px;height:900px">${mapSVG({ w: 700, h: 900, focus: R.c, hl: [] })}</div>
+      </div>${brand()}`,
+    onStep(el, s) {
+      el.querySelector(".timer").classList.toggle("on", s === guess);
+      el.querySelectorAll("[data-x]").forEach((x) => x.classList.toggle("off", s >= +x.dataset.x));
+      if (s === reveal) { ding(); }
+      countUp(el);
+    },
+    notes: `<b>${esc(R.c)} round.</b> Click 1 shows all the facts. Click 2 starts the 5-second “guess” ring and a blank map; let the room shout answers. Click 3 reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${FACTNOTE[R.c] ? ` <i>Fact-check (29 Nov): ${FACTNOTE[R.c]}</i>` : ""}` });
+
+  // fellows of this country: up to 4 per slide (doc); small groups reveal one by one, big groups all together
+  const fs = byCountry[R.c] || [], chunks = [];
+  for (let i = 0; i < fs.length; i += 4) chunks.push(fs.slice(i, i + 4));
+  chunks.forEach((ch, ci) => {
+    const one = fs.length <= 2, cols = ch.length, compact = cols >= 3;
+    const W = compact ? 400 : 560, gap = 30, total = cols * W + (cols - 1) * gap, left = (1920 - total) / 2;
+    add({ sec: 2, title: `${R.c}: meet ${ch.map((f) => f.short).join(", ")}`, cls: "cream", steps: one ? ch.length : 1,
+      html: () => `<div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px">
+          <img src="${FLAGS[R.c] || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)">
+          <div class="h s g in" style="font-size:58px">${one ? "And coming from" : "Coming from"} ${esc(R.c)}${chunks.length > 1 ? ` <span style="color:var(--gold);font-size:40px">${ci + 1}/${chunks.length}</span>` : ""}</div></div>
+        <div class="abs" style="right:70px;top:30px;width:150px;height:170px">${mapSVG({ w: 150, h: 170, focus: R.c })}</div>
+        <div class="fgrid" style="left:${left}px;top:${compact ? 210 : 230}px;grid-template-columns:repeat(${cols},${W}px);gap:${gap}px">
+          ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}" data-s="${one ? i + 1 : 1}" data-fx="pop" style="--d:${one ? 0 : i * 0.18}s">
+            <div class="ph">${photo(f)}</div><h3 style="${f.full.length > 26 ? "font-size:28px" : f.full.length > 18 ? "font-size:32px" : f.full.length > 14 ? "font-size:38px" : ""}">${esc(f.full)}</h3>
+            ${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
+            <div class="role">${esc(f.what || f.role.replace(/s*(formerly[^)]*)/, "").replace(/;.*$/, ""))}</div>
+            ${f.serious ? `<div class="fact ser"><i>▲</i><span>${esc(f.serious)}</span></div>` : ""}
+            ${f.fun ? `<div class="fact fun"><i>✦</i><span>${esc(f.fun)}</span></div>` : ""}
+            ${f.host ? `<div class="host" style="--hc:${HOSTC[f.host] || "var(--green)"}"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
+          </div>`).join("")}
+        </div>${brand()}`,
+      onStep(el, s) { el.querySelectorAll(".fcard").forEach((c) => c.classList.toggle("on", c.classList.contains("on"))); if (s > 0) ding(1.5); },
+      notes: one
+        ? ch.map((f, i) => `<p><b>Click ${i + 1}:</b> “${i ? "Next is" : `And coming from ${esc(R.c)} is`} ${esc(f.short)}. ${esc(f.short)}, please stand.” ${f.serious ? `They are great because ${esc(f.serious.replace(/\.$/, ""))}.` : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</p>`).join("") + `<p>“Please give a hand for ${esc(R.c)}.”</p>`
+        : `<p><b>${esc(R.c)} stands as a group</b> (no individual introductions: time). One click shows ${ch.map((f) => esc(f.short)).join(", ")}. The screen carries their facts for anyone who wants to read. ${ci === chunks.length - 1 ? `“Please give a hand for ${esc(R.c)}!”` : "Next click: the rest of the group."}</p>` });
+  });
+});
+
+/* ---------- 3 · Who we are, as a group ---------- */
+add({ sec: 3, title: "What do we have in common?", cls: "dark", steps: 3,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas>
+    <div class="abs" style="left:110px;top:110px;width:880px">
+      <div class="kick in">Who are we… as a group?</div>
+      <div class="h l in" style="--d:.25s;margin-top:22px">What do we all have in <span style="color:var(--gold-2)">common?</span></div>
+      <div style="display:flex;gap:70px;margin-top:46px">
+        <div data-s="1"><div class="stat"><span data-count="32">0</span></div><div class="stat-l">fellows</div></div>
+        <div data-s="1" style="--d:.15s"><div class="stat"><span data-count="11">0</span></div><div class="stat-l">countries</div></div>
+      </div>
+      <div class="lead" data-s="2" style="margin-top:34px">Technology. Finance. Pharma. Medicine. Engineering. Business. Different paths to get here.</div>
+      <div class="h s" data-s="3" style="margin-top:30px;color:var(--gold-2)">But we share a few things…</div>
+    </div>
+    <div class="abs" style="left:1060px;top:60px;width:820px;height:960px">${mapSVG({ w: 820, h: 960, hl: COUNTRIES, pins: true, pinStep: 1 })}</div>
+    ${sec(3)}${brand()}`,
+  onStep(el) { countUp(el); },
+  notes: `<b>Agnes:</b> “Kelvin, I’m curious. What do we all have in common?” <b>Kelvin:</b> “We are 32 fellows from 11 different African countries, bringing together different professional backgrounds, experiences and perspectives… Some of us work in technology, others in finance, pharmaceutical, medicine, engineering, business… But despite our differences, we share a few things in common…”` });
+
+add({ sec: 3, title: "We are Millennials & Gen Z", cls: "cream", steps: 3,
+  html: () => `<div class="panel-r" style="width:700px"></div>
+    <div class="abs" style="left:110px;top:100px;width:1000px">
+      <div class="kick in">01 · What brings us together</div>
+      <div class="h l in" style="--d:.25s;margin-top:22px">We are Millennials <span class="gold">&</span> Gen Z.</div>
+      <div class="lead" data-s="1" style="margin-top:28px">We remember life before smartphones… and some of us even remember life before Google!</div>
+      <div style="margin-top:34px;display:grid;gap:20px">
+        <div class="pillar" data-s="2"><h4>Millennial structure. Gen Z speed.</h4></div>
+        <div class="pillar" data-s="2" style="--d:.15s"><h4>Driven by purpose.</h4></div>
+        <div class="pillar" data-s="2" style="--d:.3s"><h4>Collaboration across cultures, time zones and hierarchies.</h4></div>
+      </div>
+    </div>
+    <div class="abs" style="right:70px;top:170px;width:560px;color:#fff">
+      <div class="kick" style="color:var(--gold-2)" data-s="3">Our strengths</div>
+      ${["Adaptability", "Collaboration", "A drive to grow"].map((x, i) => `<div class="h s" data-s="3" style="--d:${.15 + i * .15}s;margin-top:30px">${x}</div>`).join("")}
+    </div>${sec(3)}${brand()}`,
+  notes: `<b>Agnes:</b> “We are Millennials & Gen Zs.” <i>(joke about some of us looking a bit old)</i> “We grew up in a world that was becoming increasingly connected. We remember life before smartphones… and some of us even remember life before Google!”` });
+
+add({ sec: 3, title: "We are the Tech & AI generation", cls: "dark", steps: 6,
+  html: () => {
+    const nodes = [["Nokia 3310", "2000", 250], ["M-Pesa", "2007", 600], ["Smartphones", "& social media", 960], ["The cloud", "2010s", 1320], ["Gen AI", "2022 →", 1670]];
+    return `<canvas class="fx" data-fx="dust"></canvas>
+    <div class="abs" style="left:110px;top:110px;width:1500px">
+      <div class="kick in">02 · What brings us together</div>
+      <div class="h l in" style="--d:.25s;margin-top:22px">We grew up with the internet.<br><span style="color:var(--gold-2)">AI is changing our lives.</span></div>
+    </div>
+    <div class="abs" style="left:140px;top:640px;width:1640px;height:6px;background:rgba(255,255,255,.15);border-radius:3px"><div class="tlbar" style="height:100%;width:0;background:var(--gold-2);border-radius:3px;transition:width 1s cubic-bezier(.6,0,.2,1)"></div></div>
+    ${nodes.map((n, i) => `<div class="tl-node" data-s="${i + 1}" data-fx="pop" style="left:${n[2]}px;top:660px"><div class="dot"></div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}
+    <div class="abs" data-s="6" style="left:0;right:0;top:880px;display:flex;gap:20px;justify-content:center"><span class="chip">Tech is how we solve problems</span><span class="chip">We’ll bring AI to your business</span></div>
+    ${sec(3)}${brand()}`; },
+  onStep(el, s) { el.querySelector(".tlbar").style.width = Math.min(100, s * 20) + "%"; },
+  notes: `<b>Kelvin / Agnes:</b> “We grew up with the internet, adapted to a world of smartphones and social media, and today we’re navigating another major transformation, one where artificial intelligence is changing how we work, think and live. Through all these changes, one thing has remained constant: our ability to adapt, to learn and to embrace new possibilities.” Each click lights the next point on the timeline.` });
+
+add({ sec: 3, title: "Shaped by disruption: COVID-19", cls: "cream", steps: 2,
+  html: () => `<canvas class="fx" data-fx="freeze"></canvas>
+    <div class="abs" style="left:110px;top:130px;width:1300px">
+      <div class="kick in">03 · What brings us together</div>
+      <div class="h l in" style="--d:.25s;margin-top:22px">We started our careers<br>when the world <span class="gold">stopped.</span></div>
+      <div class="lead" data-s="1" style="margin-top:40px;max-width:1150px">COVID-19 interrupted studies, careers and the very beginnings of our professional journeys.</div>
+      <div class="h s g" data-s="2" style="margin-top:46px">We kept going. We learnt resilience. We learnt to pivot fast.</div>
+    </div>${sec(3)}${brand()}`,
+  onStep(el, s) { const c = el.querySelector("canvas.fx"); if (c) c.dataset.state = s >= 2 ? "go" : "stop"; },
+  notes: `<b>Kelvin:</b> “We also came of age during a time that changed the world. COVID-19 disrupted our lives, our plans and the way we connected with one another… But through the uncertainty, we found the strength to keep going. We faced setbacks, overcame challenges, and emerged more resilient. And here we are.” The dots freeze, then move again on click 2.` });
+
+add({ sec: 3, title: "We are Africans", cls: "green", steps: 4,
+  html: () => `<div class="abs" style="left:110px;top:140px;width:960px">
+      <div class="kick in" style="color:var(--gold-2)">04 · What brings us together</div>
+      <div class="h xl in" style="--d:.25s;margin-top:22px">We are<br>Africans.</div>
+      <div class="lead" data-s="1" style="margin-top:36px">11 countries. Different cultures, languages, traditions, and ways of seeing the world.</div>
+    </div>
+    <div class="abs" style="left:1130px;top:150px;width:700px;display:grid;gap:44px">
+      <div data-s="2"><div class="stat">19</div><div class="stat-l">median age in Nigeria: the youngest continent</div></div>
+      <div data-s="3"><div class="h s">Fastest-growing</div><div class="stat-l">population, markets, capital</div></div>
+      <div data-s="4"><div class="h s" style="color:var(--gold-2)">Limited resources = innovation</div><div class="stat-l">market knowledge · networks · cultural fluency</div></div>
+    </div>${sec(3)}${brand()}`,
+  notes: `<b>Agnes:</b> “And, of course, we are Africans. From 11 different countries, with different cultures, languages, traditions and ways of seeing the world, yet connected by a continent that continues to shape who we are and what we aspire to become.” Strengths: forward-thinking, resourceful, globally minded.` });
+
+add({ sec: 3, title: "We are AFRIKA KOMMT! 15", cls: "dark", steps: 3,
+  html: () => `<canvas class="fx" data-fx="converge"></canvas>
+    <div class="abs" style="left:0;right:0;top:120px;text-align:center">
+      <div class="kick in">05 · And finally</div>
+      <div class="h l" data-s="1" data-fx="blur" style="margin-top:30px">We are</div>
+      <div class="h xl" data-s="2" data-fx="pop" style="font-size:200px;margin-top:10px">AFRIKA KOMMT<span style="color:var(--red)">!</span> <span style="color:var(--gold-2)">15</span></div>
+      <div data-s="3" style="margin-top:56px;display:flex;gap:18px;justify-content:center"><span class="chip">Chosen through a competitive process</span><span class="chip">The 15th cohort</span><span class="chip">Building on 400+ alumni since 2008</span></div>
+      <div data-s="3" style="--d:.4s;margin-top:70px">${akLogo(true)}</div>
+    </div>${brand()}`,
+  onStep(el, s) { const c = el.querySelector("canvas.fx"); if (c) c.dataset.state = s >= 2 ? "go" : "stop"; if (s === 2) ding(.75); },
+  notes: `<b>Kelvin:</b> “And finally, there is one thing that brings all these different journeys together…” <i>(open TODO in the doc: add a few lines on what it means to be AK15)</i> <b>Agnes & Kelvin:</b> “We are AFRIKA KOMMT! Cohort 15!” Round of applause. <i>Kelvin’s doc comment: ending the section on applause can feel like a premature end; keep it short.</i>` });
+
+add({ sec: 3, title: "Segue: the map (no text)", cls: "cream", steps: 0,
+  html: () => `<div class="abs" style="left:510px;top:30px;width:900px;height:1020px">${mapSVG({ w: 900, h: 1020, hl: COUNTRIES, pins: true, labels: true })}</div>${brand()}`,
+  notes: `<b>No text on screen</b>: the map stays up while Kelvin and Agnes have a short dialogue. <b>Kelvin:</b> “Now, we’ve taken you through some of Africa’s stories. You’ve had a glimpse of who we are, our backgrounds, our experiences, and the journeys that have brought us here. But perhaps you’re now wondering: ‘That’s all very interesting… but what do these people actually bring to the table?’ Well, that’s exactly what we’d like to show you.” <b>Daphine</b> comes in.` });
+
+/* ---------- 4 · What we offer (David & Daphine; 4 slides from the doc tab "What We Offer - David & Daphine", 27 Nov) ---------- */
+const FID = (id) => fellows.find((f) => f.id === id) || { id, short: id, name: id, photo: null };
+const ring = (f, size, extra = "") => `<div style="width:${size}px;height:${size}px;border-radius:50%;overflow:hidden;flex:none;background:var(--green-soft);display:grid;place-items:center;font:800 ${Math.round(size / 3)}px var(--head);color:var(--green);${extra}">${photo(f)}</div>`;
+const OFFER_CSS = `<style>.ofimg img{width:100%;height:100%;object-fit:cover;display:block}.ofimg .ini{width:100%;height:100%;display:grid;place-items:center}
+.ofstat{flex:1;text-align:center;padding:14px 10px;border-left:2px solid rgba(255,255,255,.18)}.ofstat:first-child{border-left:0}.ofstat b{display:block;font:900 120px/1 var(--head);letter-spacing:-.04em;color:var(--gold-2)}.ofstat span{font:700 30px var(--head);color:#fff;letter-spacing:.02em}
+.ofcard{background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:24px 30px;display:flex;gap:26px;align-items:center;color:var(--ink)}.ofcard h4{margin:0 0 8px;font:900 34px/1.05 var(--head);color:var(--green-2);letter-spacing:-.02em}.ofcard p{margin:0;font:500 25px/1.35 var(--body);color:var(--ink-2)}.ofcard .ofimg img,.ofcard .ofimg .ini{border-radius:50%}
+.oftile{background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(23,59,32,.12);padding:22px 20px 26px;text-align:center;opacity:.28;transform:scale(.96);transition:opacity .6s,transform .6s}.oftile.on{opacity:1;transform:scale(1.04)}.oftile .ofimg{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;overflow:hidden}.oftile.pt{padding:18px 14px 20px}.oftile.pt h5{font-size:23px;line-height:1.12;margin-bottom:6px}.oftile.pt h5 small{font:600 18px var(--body);color:var(--gold)}.oftile.pt div.l{font-size:18px}.ofcard.sm{padding:16px 22px;gap:18px;border-radius:22px}.ofcard.sm h4{font-size:27px;margin-bottom:4px}.ofcard.sm p{font-size:20px;line-height:1.3}.oftile h5{margin:0 0 8px;font:900 32px var(--head);color:var(--green-2)}.oftile div.l{font:600 21px/1.3 var(--body);color:var(--ink-2)}
+svg.net line{stroke:rgba(216,191,106,.3);stroke-width:1.6}svg.net circle{fill:rgba(255,255,255,.75)}@keyframes netp{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}
+svg.arcs path.arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}.on-arcs svg.arcs path.arc{stroke-dashoffset:0}</style>`;
+
+const GO = (id) => { const f = FID(id); return f.goes || f.short; };
+add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
+  html: () => `${OFFER_CSS}<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);opacity:.55">${fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f) => `<div class="ofimg" style="overflow:hidden;background:var(--green-3);font:800 54px var(--head);color:rgba(255,255,255,.5)">${photo(f)}</div>`).join("")}</div>
+    <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(14,32,18,.55) 0%,rgba(14,32,18,.25) 40%,rgba(14,32,18,.92) 78%)"></div>
+    <div class="abs" style="left:110px;top:120px"><div class="kick in" style="color:var(--gold-2)">What we offer</div><div class="h l in" style="--d:.2s;margin-top:18px;color:#fff">What do we offer?</div><div class="lead in" style="--d:.4s;color:rgba(255,255,255,.85);margin-top:22px">Short answer: a lot.</div></div>
+    <div class="abs" style="left:110px;right:110px;bottom:120px;display:flex">
+      <div class="ofstat" data-s="1"><b>32</b><span>fellows</span></div>
+      <div class="ofstat" data-s="2"><b>11</b><span>countries</span></div>
+      <div class="ofstat" data-s="3"><b>8</b><span>areas of expertise</span></div></div>${sec(4)}`,
+  notes: `<b>Daphine / David.</b> Group photo with three numbers, one per click: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The background is a mosaic of all 32 photos until the official group photo arrives (and Randy’s work image, due this evening).</i>` });
+
+const EXPERT = [
+  [1, ["F23", "F09", "F25"], "Health + AI", "Luciana, Randy + Debby: healthcare delivery designed with technology from day one."],
+  [1, ["F08"], "Health systems + market access", "Akudo: large-scale USAID and US-CDC projects across clinics and hospitals. Mandela Washington Fellow."],
+  [1, ["F24"], "Payments + Sustainability", "Hanna: a payments mind on a sustainability challenge."],
+  [2, ["F13"], "Energy, engineering + SAP", "Iredia: Shell’s Nigerian operations (now Renaissance Africa Energy). Concrete to code."],
+  [2, ["F10", "F07"], "Cloud + global tech", "Udoka + Chikaodiri: Microsoft cloud solutions across the US, Nigeria and Ghana."],
+  [2, ["F05"], "Enterprise systems", "Joseph: hands-on SAP implementations across large corporations."],
+  [3, ["F32", "F09", "F07"], "Founders", "Agnes, Randy + Chikaodiri: SmartShelf AI, KiDaFlow, KoreAxis. Some of us build the companies too."],
+];
+add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 3,
+  html: () => { seed(15); const N = 40, P = Array.from({ length: N }, () => [60 + rnd() * 1800, 60 + rnd() * 960]); let L = "";
+    P.forEach((a, i) => P.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 300) L += `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}"/>`; }));
+    const card = ([s, ids, t, line]) => `<div class="ofcard sm" data-s="${s}"><div style="display:flex">${ids.map((id, k) => ring(FID(id), 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
+    return `${OFFER_CSS}<svg class="net abs" style="left:0;top:0;opacity:.5" width="1920" height="1080">${L}${P.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5"/>`).join("")}</svg>
+    <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:rgba(14,32,18,.72)"></div>
+    <div class="abs" style="left:110px;top:70px;width:1700px"><div class="kick in" style="color:var(--gold-2)">Connected expertise</div>
+      <div class="h s in" style="--d:.2s;margin-top:16px;color:#fff;line-height:1.05"><span style="color:var(--gold-2)">31 of 32</span> of us share a skill with someone from a different field.</div></div>
+    <div class="abs" style="left:110px;top:270px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px">${EXPERT.map(card).join("")}
+      <div class="h xs" data-s="3" style="align-self:center;color:var(--gold-2);padding-left:10px">A challenge never sits in one corner of the room.</div></div>${sec(4)}`; },
+  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” Three clicks:<br>1 · <b>Health + AI</b>: Luciana, Randy + Debby (Debby helped roll out the first telemedicine portal of West Africa’s largest retail pharmacy chain, 160+ stores, and an AI assistant for medication questions and smarter restocking) · <b>Akudo</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs); Mandela Washington Fellow · <b>Hanna</b>: payments + sustainability.<br>2 · <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP) · <b>Cloud</b>: Udoka + Chikaodiri, Microsoft cloud across the US, Nigeria and Ghana · <b>Enterprise systems</b>: Joseph, SAP implementations.<br>3 · <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). “A challenge never sits in one corner of the room.”` });
+
+const PASS = [[["F16"], "Payments infrastructure: 11 sub-Saharan markets + the UK (Citi)"], [["F14"], "Africa CDC HQ, Addis Ababa"], [["F22"], "Gates Foundation Scholar"], [["F17"], "A central bank; digital transformation across sectors: Rwanda, Ethiopia"], [["F02"], "World Bank policy paper"],
+  [["F11"], "~1M users, 70+ stores"], [["F28"], "Erasmus Mundus, 3 countries"], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "HTAi Jill Sanders Memorial Scholar"]];
+const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
+add({ sec: 4, title: "CVs that read like passports (10 tiles, one click)", cls: "cream", steps: 1,
+  html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:70px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick in">International experience</div><div class="h s in" style="--d:.2s;margin-top:14px">Some of our CVs read like passports.</div></div>
+      <div class="lead" data-s="1" style="font-size:30px;text-align:right;max-width:560px">The international experience is already in the room.</div></div>
+    <div class="abs in" style="--d:.4s;left:110px;top:250px;display:flex;gap:12px">${["London", "Johannesburg", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
+    <div class="abs" style="left:110px;right:110px;top:320px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
+  onStep(el, s) { el.querySelectorAll(".oftile").forEach((t) => t.classList.toggle("on", s >= 1)); },
+  notes: `<b>Daphine / David.</b> One click lights all ten; the presenter says the detail: <b>Annie</b> payments infrastructure (Citi) in 11 sub-Saharan markets and the UK · <b>Praise</b> Africa CDC HQ, Addis Ababa · <b>Daphine</b> Gates Foundation Scholar · <b>Vivian</b> a central bank, digital transformation across sectors in Rwanda and Ethiopia · <b>Kelvin</b> World Bank policy paper · <b>Mwai</b> ~1M users, 70+ stores · <b>David (Busayomi)</b> Erasmus Mundus, 3 countries · <b>Agnes & Joseph</b> Big 4 (PwC & EY) regional management and leadership · <b>Akudo</b> Mandela Washington Fellow, Louisiana State University · <b>Luciana</b> HTAi Jill Sanders Memorial Scholar: awarded by Health Technology Assessment international in honour of Dr Jill Sanders (former HTAi Vice President, CEO of CADTH); it builds health technology assessment capacity in Africa and funded her MSc in Health Economics and Policy. Message: “The international experience is already in the room.”` });
+
+add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", steps: 3,
+  html: () => { const W = 700, H = 760, L = 120, T = 260, p = proj(W, H, 10), G = p([10.4, 51.2]), gx = L + G[0], gy = T + G[1]; let arcs = "", dots = "";
+    COUNTRIES.forEach((c, i) => { const cc = CENTER_FIX[c]; if (!cc) return; const n = COUNT(c), [x0, y0] = p(cc), sx = L + x0, sy = T + y0, mx = (sx + gx) / 2 + (sx - gx) * .45, my = (sy + gy) / 2 - 60, d = `M${sx.toFixed(0)},${sy.toFixed(0)} Q${mx.toFixed(0)},${my.toFixed(0)} ${gx.toFixed(0)},${gy.toFixed(0)}`;
+      arcs += `<path class="arc" pathLength="1" d="${d}" style="stroke-width:${(2 + n * .7).toFixed(1)};transition-delay:${(i * 0.08).toFixed(2)}s"/><path class="flow" d="${d}" style="animation-delay:${(i * .3).toFixed(1)}s"/><path class="flow back" d="${d}" style="animation-delay:${(i * .3 + 1.2).toFixed(1)}s"/>`;
+      dots += `<g class="cnt" data-s="2"><circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="19"/><text x="${sx.toFixed(0)}" y="${(sy + 1).toFixed(0)}">${n}</text></g>`; });
+    return `${baoWM(1560, 620, 520, .05)}${OFFER_CSS}<style>svg.arcs path.flow{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-dasharray:.04 .96;stroke-dashoffset:1;opacity:0}.on-arcs svg.arcs path.flow{opacity:.9;animation:flowb 3.6s linear infinite}svg.arcs path.flow.back{stroke:var(--gold-2);animation-direction:reverse!important}@keyframes flowb{to{stroke-dashoffset:0}}.still svg.arcs path.flow{animation:none}
+      svg.arcs .cnt circle{fill:var(--green);stroke:#fff;stroke-width:3}svg.arcs .cnt text{fill:#fff;font:800 18px var(--head);text-anchor:middle;dominant-baseline:middle}.brline{font:900 60px/1.05 var(--head);letter-spacing:-.03em;color:var(--green-2)}</style>
+    <div class="abs" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">${mapSVG({ w: W, h: H, hl: COUNTRIES })}</div>
+    <svg class="arcs abs" style="left:0;top:0" width="1920" height="1080">${arcs.replace(/<path class="flow/g, '<path pathLength="1" class="flow')}${dots}<circle cx="${gx.toFixed(0)}" cy="${gy.toFixed(0)}" r="18" fill="var(--green)" stroke="#fff" stroke-width="4"/></svg>
+    <div class="abs" style="left:${(gx - 70).toFixed(0)}px;top:${(gy - 74).toFixed(0)}px;font:900 36px var(--head);color:var(--green-2)">Germany</div>
+    <div class="abs" style="left:1060px;top:150px;width:780px"><div class="kick in">What we offer</div>
+      <div class="brline" data-s="1" style="margin-top:34px">Mutual exchange.</div>
+      <div class="lead" data-s="1" style="margin-top:14px;font-size:28px">Knowledge, business and ideas, travelling in both directions.</div>
+      <div class="brline" data-s="2" style="margin-top:54px"><span style="color:var(--gold)">32</span> bridges between Germany and Africa.</div>
+      <div data-s="2" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">${SIX.map((x) => `<span class="chip" style="font-size:19px;padding:7px 16px">${esc(x[1])}</span>`).join("")}</div>
+      <div class="brline" data-s="3" style="margin-top:60px;color:var(--gold)">That is what we offer.</div></div>${sec(4)}${brand()}`; },
+  onEnter(el) { el.classList.remove("on-arcs"); setTimeout(() => el.classList.add("on-arcs"), 300); },
+  notes: `<b>Daphine / David.</b> One bridge per country, thicker where more fellows come from; dots of green and gold travel both ways. Click 1: <b>Mutual exchange</b>: knowledge, business and ideas, travelling in both directions. Click 2: <b>32 bridges</b> between Germany and Africa (the number of fellows per country appears) and the six host companies. Click 3: <b>“That is what we offer.”</b>` });
+
+/* ---------- 5 · Business culture (Mwai; rebuilt 29 Nov to the doc: editorial, bold type, negative space, one idea per beat) ---------- */
+const BC_CSS = `<style>.bc-k{font:800 22px var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.bc-h{font:900 92px/0.98 var(--head);letter-spacing:-.045em;color:var(--green-2)}.dark .bc-h{color:#fff}
+.bc-tick{display:flex;gap:18px;align-items:center;font:700 34px var(--head);color:var(--green-2);margin-top:18px}.bc-tick i{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 26px var(--head);font-style:normal}
+.meet *{fill:none;stroke:var(--green-2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.meet .fill{fill:#fff}.meet .gold{stroke:var(--gold);stroke-dasharray:8 10}.meet text{fill:var(--gold);stroke:none;font:700 15px var(--head);letter-spacing:.1em}
+.bcl{list-style:none;margin:0;padding:0}.bcl li{padding:12px 0 14px;border-top:2px solid rgba(23,59,32,.12);transition:opacity .5s}.bcl li h4{margin:0;font:900 34px var(--head);letter-spacing:-.025em;color:var(--green-2)}.bcl li p{margin:6px 0 0;font:500 21px/1.32 var(--body);color:var(--ink-2)}
+.bcl li.past{opacity:.35}.bcl li .n{font:800 16px var(--head);color:var(--gold);letter-spacing:.12em;margin-bottom:2px}
+.bcv{position:absolute;left:1060px;top:180px;width:760px;height:760px}.bcv>div{position:absolute;inset:0;display:grid;place-items:center}
+.bcv svg *{vector-effect:non-scaling-stroke}.bcv .lbl{font:800 26px var(--head);fill:var(--green-2)}.bcv .sub{font:600 20px var(--body);fill:var(--ink-2)}
+.bubble{background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(23,59,32,.1);padding:18px 30px;font:800 40px var(--head);color:var(--green-2);display:inline-block}</style>`;
+
+const MEETING = `<svg class="meet" viewBox="0 0 700 520" width="760" height="565">
+  <rect x="200" y="95" width="70" height="40" rx="14" class="fill"/><rect x="315" y="95" width="70" height="40" rx="14" class="fill"/><rect x="430" y="95" width="70" height="40" rx="14" class="fill"/>
+  <rect x="200" y="385" width="70" height="40" rx="14" class="fill"/><rect x="315" y="385" width="70" height="40" rx="14" class="fill"/><rect x="430" y="385" width="70" height="40" rx="14" class="fill"/>
+  <rect x="100" y="225" width="40" height="70" rx="14" class="fill"/><rect x="560" y="225" width="40" height="70" rx="14" class="fill"/>
+  <rect x="160" y="150" width="380" height="220" rx="34" class="fill"/>
+  <path d="M205 300 h110 l-12 -62 h-86 z" class="fill"/><path d="M190 300 h140" /><path d="M228 252 h60 M228 268 h40"/>
+  <rect x="380" y="185" width="90" height="118" rx="6" class="fill" transform="rotate(8 425 244)"/><path d="M392 215 h55 M392 232 h62 M392 249 h40" transform="rotate(8 425 244)"/>
+  <path d="M396 286 h58" class="gold" transform="rotate(8 425 244)"/><text x="390" y="330" transform="rotate(8 425 244)">SIGN HERE</text>
+  <circle cx="490" cy="330" r="15" class="fill"/><circle cx="250" cy="185" r="15" class="fill"/></svg>`;
+
+add({ sec: 5, title: "Business culture in Africa: understand the room", cls: "cream", steps: 2,
+  html: () => `${BC_CSS}<div class="abs" style="left:110px;top:150px;width:880px">
+      <div class="bc-k in">Business culture in Africa</div>
+      <div class="bc-h in" style="--d:.2s;margin-top:26px;font-size:78px">Imagine you’re a German company entering the African market.</div>
+      <div data-s="1" style="margin-top:50px"><div class="bc-tick"><i>✓</i>Market research</div><div class="bc-tick" style="margin-top:14px"><i>✓</i>Business proposal</div>
+        <div class="lead" style="margin-top:28px">You expect to leave with a signed agreement.</div></div>
+    </div>
+    ${baoWM(1450, 560, 620, .05)}<div class="abs in" style="--d:.3s;left:1040px;top:200px">${MEETING}</div>
+    <div class="abs" data-s="2" style="left:110px;top:800px;width:1700px"><div class="bc-h" style="color:var(--gold);font-size:66px">Have you understood the room you’re walking into?</div></div>${sec(5)}${brand()}`,
+  notes: `<b>Mwai:</b> “Let me start with a question. Imagine you’re a German company looking to enter an African market. You’ve done your market research, you’ve identified your potential customers, you’ve prepared your proposal, and you’ve booked a meeting.” <i>Click:</i> “You arrive, open your laptop, get straight to business and expect to leave with a signed agreement.” <i>Click:</i> “But there’s one small problem. Have you understood the room you’re walking into? Because in many African business environments, doing business isn’t just about what you know, what you’re selling or even how good your proposal is. It’s also about who you know, how you build trust and how well you understand the context.”` });
+
+const BC5 = [
+  ["Relationships & trust", "Who you know. Who introduces you. Who trusts you."],
+  ["Hierarchy & decisions", "Who decides? Who influences? Who needs to be involved?"],
+  ["Time & negotiation", "Different timelines, processes and expectations. The first price isn’t always the final price."],
+  ["Informal & digital economies", "How people actually earn, spend, trade and pay. Often mobile-first."],
+  ["Language & context", "Meaning, tone, respect and expressions follow local norms."],
+];
+const BCV = [
+  `<svg viewBox="0 0 760 520" width="760" height="520"><path d="M120 300 Q250 150 380 300 T640 300" fill="none" stroke="var(--gold)" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>${[[120, "You"], [380, "Who introduces you"], [640, "Who trusts you"]].map(([x, t], i) => `<circle cx="${x}" cy="300" r="${i === 2 ? 62 : 48}" fill="${i === 2 ? "var(--green)" : "#fff"}" stroke="var(--green)" stroke-width="5"/><text x="${x}" y="${i ? 410 : 400}" text-anchor="middle" class="lbl">${t}</text>`).join("")}</svg>`,
+  `<svg viewBox="0 0 760 560" width="760" height="560">${[[380, 110, 1], [230, 280, 0], [530, 280, 0], [140, 440, 2], [300, 440, 2], [460, 440, 2], [620, 440, 2]].map(([x, y, k]) => `<line x1="380" y1="110" x2="${x}" y2="${y}" stroke="rgba(23,59,32,.18)" stroke-width="3"/>`).join("")}${[[380, 110, 1], [230, 280, 0], [530, 280, 0], [140, 440, 2], [300, 440, 2], [460, 440, 2], [620, 440, 2]].map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="${k === 1 ? 52 : 38}" fill="${k === 1 ? "var(--gold)" : k === 0 ? "var(--green)" : "#fff"}" stroke="var(--green)" stroke-width="4"/>`).join("")}<text x="460" y="120" class="lbl">Decides</text><text x="600" y="290" class="lbl">Influences</text><text x="380" y="530" text-anchor="middle" class="lbl">Needs to be involved</text></svg>`,
+  `<div style="text-align:center">${[["€100", 1], ["€85", 1], ["€78", 0]].map(([v, x], i) => `<div style="font:900 ${110 - i * 6}px/1.05 var(--head);letter-spacing:-.04em;color:${x ? "rgba(23,59,32,.3)" : "var(--green)"};${x ? "text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--gold)" : ""}">${v}</div>`).join("")}<div class="lead" style="margin-top:24px">The first price isn’t always the final price.</div></div>`,
+  `<div style="display:grid;gap:56px"><div><div class="stat"><span data-count="85" data-suf="%+">0</span></div><div class="stat-l">of employment in Africa is informal<br><small style="opacity:.7">Source: International Labour Organization</small></div></div><div><div class="stat"><span data-count="1" data-suf=" bn+">0</span></div><div class="stat-l">registered mobile money accounts in Sub-Saharan Africa (2024)<br><small style="opacity:.7">Source: GSMA</small></div></div></div>`,
+  `<div style="display:grid;gap:26px;justify-items:start;width:640px">${["Karibu", "Ẹ káàbọ̀", "Bienvenue", "أهلاً وسهلاً", "Akwaaba"].map((w, i) => `<span class="bubble" style="margin-left:${[0, 180, 60, 240, 110][i]}px${i === 3 ? ";direction:rtl" : ""}">${w}</span>`).join("")}<div class="lead" style="margin-top:10px">Same welcome. Different words, tone and rules.</div></div>`,
+];
+add({ sec: 5, title: "One continent. Many business realities.", cls: "", steps: 5,
+  html: () => `${BC_CSS}<div class="abs" style="left:110px;top:70px;width:1700px"><div class="bc-k in">Business culture in Africa</div><div class="bc-h in" style="--d:.2s;margin-top:16px;font-size:70px">One continent. <span style="color:var(--gold)">Many business realities.</span></div></div>
+    ${baoWM(1500, 600, 560, .045)}<ul class="bcl abs" style="left:110px;top:230px;width:860px">${BC5.map((x, i) => `<li data-s="${i + 1}" data-i="${i + 1}"><div class="n">0${i + 1}</div><h4>${x[0]}</h4><p>${x[1]}</p></li>`).join("")}</ul>
+    <div class="bcv">${BCV.map((v, i) => `<div data-s="${i + 1}" data-x="${i + 2}">${v}</div>`).join("")}</div>${sec(5)}${brand()}`,
+  onStep(el, s) { el.querySelectorAll(".bcl li").forEach((li) => li.classList.toggle("past", +li.dataset.i < s)); countUp(el); },
+  notes: `<b>Mwai:</b> one point per click; the right side shows only that point.<br>1 · <b>Relationships matter. A lot.</b> “Before getting into the numbers… people may want to know who you are, who introduced you, and whether you’re someone they can trust. Sometimes that scenic route is actually the fastest way to get somewhere.”<br>2 · <b>Understand the hierarchy.</b> “Don’t assume that the person you’re speaking to has the final say, even if they’re the most enthusiastic person in the room!”<br>3 · <b>Time and negotiation.</b> “If you’ve ever been to an African marketplace, you know that the first price isn’t necessarily the final price!” Pricing, purchasing power, different price points.<br>4 · <b>Informal and digital economies.</b> “According to the ILO, more than 85% of employment in Africa is informal… According to the GSMA, Sub-Saharan Africa had more than one billion registered mobile money accounts in 2024. A mobile-first approach may not simply be a nice feature. It could be essential.”<br>5 · <b>Language and context.</b> “Africa is not one market. It is not one culture, one language or one way of doing business.”` });
+
+const BC4 = [["Morocco", "North Africa"], ["Nigeria", "West Africa"], ["Kenya", "East Africa"], ["Malawi", "Southern Africa"]];
+add({ sec: 5, title: "Africa is not one market. Listen. Understand. Adapt.", cls: "dark", steps: 2,
+  html: () => { const W = 620, H = 680, L = 1180, T = 230, p = proj(W, H, 10);
+    const lab = BC4.map(([c, r], i) => { const [x, y] = p(CENTER_FIX[c]); const lx = c === "Nigeria" ? L - 300 : L + x + (c === "Morocco" ? -330 : 60), ly = T + y - 30; return (c === "Nigeria" ? `<div class="abs" data-s="1" style="--d:${(i * .35).toFixed(2)}s;left:${(L - 20).toFixed(0)}px;top:${(T + y).toFixed(0)}px;width:${(x + 20).toFixed(0)}px;height:2px;background:var(--gold-2)"></div>` : "") + `<div class="abs" data-s="1" style="--d:${(i * .35).toFixed(2)}s;left:${lx.toFixed(0)}px;top:${ly.toFixed(0)}px;width:270px;${c === "Morocco" || c === "Nigeria" ? "text-align:right" : ""}"><div style="font:900 34px var(--head);color:#fff">${c}</div><div style="font:700 18px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)">${r}</div></div>`; }).join("");
+    const ring = fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f, i, A) => { const t = i / (A.length - 1), x = 260 + t * 1400, y = 900 - Math.sin(t * Math.PI) * 190; return `<div class="ofimg" style="position:absolute;left:${(x - 28).toFixed(0)}px;top:${(y - 28).toFixed(0)}px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--gold-2);background:var(--green-3);transition-delay:${(i * .03).toFixed(2)}s">${photo(f)}</div>`; }).join("");
+    return `${BC_CSS}<div class="abs" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px" data-x="2">${mapSVG({ w: W, h: H, hl: [] })}</div>
+    <div class="abs" data-s="1" data-x="2" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">${mapSVG({ w: W, h: H, hl: BC4.map((x) => x[0]) })}</div>
+    <div data-x="2">${lab}</div>
+    <div class="abs" data-x="2" style="left:110px;top:230px;width:760px"><div class="bc-k in">Business culture in Africa</div><div class="bc-h in" style="--d:.2s;margin-top:24px;font-size:104px">Africa is not one market.</div>
+      <div class="lead" data-s="1" style="--d:1.2s;margin-top:40px;color:rgba(255,255,255,.85)">Not one culture, one language or one way of doing business. Even within one country, it changes by industry, place and organisation.</div></div>
+    <div class="abs" data-s="2" style="left:0;right:0;top:170px;text-align:center"><div class="bc-h" style="font-size:120px">Listen. Understand. <span style="color:var(--gold-2)">Adapt.</span></div>
+      <div class="lead" style="margin-top:30px;color:rgba(255,255,255,.85)">32 fellows, one bridge between German business and African markets.</div></div>
+    <div class="abs" data-s="2" style="left:0;top:0;width:1920px;height:1080px;pointer-events:none">${ring}
+      <div style="position:absolute;left:160px;top:950px;font:900 36px var(--head);color:#fff">Germany</div><div style="position:absolute;right:170px;top:950px;font:900 36px var(--head);color:#fff">Africa</div></div>${sec(5)}${brand()}`; },
+  notes: `<b>Mwai:</b> click 1 lights up four countries in four regions. “Africa is not one market. It is not one culture, one language or one way of doing business. The business environment in Malawi may look very different from that in Nigeria, Kenya or Morocco. Even within the same country, business practices can vary depending on the industry, location and organisation.” Click 2: <b>Listen. Understand. Adapt.</b> with the 32 fellows forming a bridge. “This is where we, as AFRIKA KOMMT! fellows, have an opportunity to contribute… We’re not here to suggest that we know everything about Africa. But we are here to help ask better questions, challenge assumptions and build bridges… Successful international collaboration isn’t about expecting everyone to do business the same way. It’s about understanding each other well enough to do business together.”` });
+
+/* ---------- 6 · Why we take part (Hannah) ---------- */
+add({ sec: 6, title: "Dreaming bigger: from seed to baobab", cls: "dark", steps: 4,
+  html: () => `<canvas class="fx" data-fx="sun"></canvas>
+    <div class="abs" style="left:110px;top:120px;width:760px">
+      <div class="kick in">Why we take part</div>
+      <div class="h l in" style="--d:.25s;margin-top:22px">Dreaming bigger.</div>
+      <div class="lead" data-s="4" style="margin-top:40px">Our talent and potential have always existed. AFRIKA KOMMT! gives us the environment to nurture it.</div>
+    </div>
+    <div class="abs" style="left:420px;top:40px;width:1400px;height:1000px">${baobabSVG({ id: "bb4", w: 1400, h: 1000 })}</div>
+    <div class="ground-line" style="top:796px;left:700px;right:0"></div>
+    <div class="abs" style="left:1120px;top:870px;display:flex;gap:14px">${["Seed", "Sprout", "Young tree", "Baobab"].map((x, i) => `<span class="chip stg" data-i="${i}" style="font-size:20px;padding:8px 18px;opacity:.35">${x}</span>`).join("")}</div>
+    ${sec(6)}${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb4"); s.dataset.p = 0; grow(s, 0); s.style.transform = "translate(120px,0)"; },
+  onStep(el, s) { tweenGrow(el.querySelector("#bb4"), [0.02, 0.1, 0.32, 0.6, 1][s], 2400); el.querySelectorAll(".stg").forEach((c) => (c.style.opacity = +c.dataset.i === Math.max(0, s - 1) || (s === 0 && c.dataset.i === "0") ? 1 : .35)); },
+  notes: `<b>Hannah.</b> Each click grows the tree: seed → sprout → young tree → full baobab (with roots spreading and sunlight). Message: “Our talent and potential have always existed. We take part because AFRIKA KOMMT! provides an environment in which we can nurture that potential.”` });
+
+add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
+  html: () => `<div class="abs" style="left:110px;top:100px;width:1700px">
+      <div class="kick in">Alumni inspiration</div>
+      <div class="h m g in" style="--d:.2s;margin-top:20px">Inspired by the trees that came before us.</div>
+      <div style="display:flex;gap:80px;margin-top:70px">
+        <div data-s="1"><div class="stat"><span data-count="400" data-suf="+">0</span></div><div class="stat-l">alumni across 31 African<br>countries since 2008</div></div>
+        <div data-s="2"><div class="stat"><span data-count="50" data-suf="%+">0</span></div><div class="stat-l">still with partner companies<br>in Africa or Germany</div></div>
+        <div data-s="3"><div class="stat"><span data-count="203">0</span></div><div class="stat-l">share knowledge in their<br>countries of origin</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:70px">
+        ${[["Petty Tanghanwaye", "Togo. B. Braun fellow in 2015; now leads B. Braun Medical Ghana.", "petty"], ["Diana Njeri Waithanji", "Kenya. Joined SAP through the programme in 2021; now a senior cybersecurity engineer in Munich.", "diana"]].map((a, i) => `<div class="card" data-s="4" style="--d:${i * .15}s;padding:30px 34px;display:flex;gap:28px;align-items:center"><div style="width:110px;height:110px;flex:none;border-radius:50%;overflow:hidden;background:var(--green-soft)"><img src="alumni/${a[2]}.jpg" alt="${a[0]}" style="width:100%;height:100%;object-fit:cover"></div><div><div class="h xs g">${a[0]}</div><div class="lead" style="font-size:24px;margin-top:8px">${a[1]}</div></div></div>`).join("")}
+      </div></div>${sec(6)}${brand()}`,
+  onStep(el) { countUp(el); },
+  notes: `<b>Hannah:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos from the doc (29 Nov).</i>` });
+
+
+/* Germany with the six host companies at their headquarters (fellows may work at other sites of the same company) */
+const DE = [[7.2,53.3],[7.0,52.6],[6.7,52.5],[7.05,52.25],[6.7,51.95],[5.97,51.8],[6.2,51.4],[5.95,51.05],[6.1,50.75],[6.4,50.33],[6.13,50.13],[6.5,49.8],[6.36,49.47],[6.73,49.17],[7.3,49.12],[8.1,48.98],[7.8,48.5],[7.55,47.97],[7.6,47.58],[8.2,47.62],[8.6,47.65],[9.5,47.55],[9.75,47.55],[10.2,47.3],[10.5,47.55],[11.0,47.4],[12.2,47.6],[13.0,47.47],[12.9,47.75],[13.0,48.0],[12.75,48.12],[13.4,48.58],[13.85,48.77],[12.7,49.35],[12.4,49.75],[12.1,50.3],[12.5,50.4],[13.3,50.6],[14.3,50.9],[14.8,50.85],[14.98,51.1],[14.7,51.6],[14.75,52.1],[14.55,52.6],[14.2,53.0],[14.4,53.3],[14.2,53.9],[13.8,54.1],[13.4,54.6],[12.5,54.45],[11.9,54.2],[11.1,54.0],[10.85,54.35],[10.2,54.4],[9.9,54.8],[9.4,54.83],[8.6,54.9],[8.6,54.4],[8.9,54.3],[8.8,54.0],[8.6,53.9],[8.5,53.55],[8.0,53.7],[7.2,53.7]];
+const HQ = [["SAP", "Walldorf", 8.64, 49.31], ["Boehringer Ingelheim", "Ingelheim am Rhein", 8.06, 49.97], ["Merck", "Darmstadt", 8.65, 49.87], ["B. Braun", "Melsungen", 9.54, 51.13], ["Bosch", "Gerlingen, near Stuttgart", 9.06, 48.8], ["ODDO BHF", "Frankfurt am Main", 8.68, 50.11]];
+function germanyMap(L, T) {
+  const k = 46, cx = Math.cos(51 * Math.PI / 180), X = (lon) => (lon - 5.8) * k * cx, Y = (lat) => (55.1 - lat) * k;
+  const n = (h) => fellows.filter((f) => f.host === h).length;
+  const pins = HQ.map(([c, city, lon, lat]) => ({ c, city, x: X(lon), y: Y(lat), n: n(c) })).sort((a, b) => a.y - b.y);
+  const lab = pins.map((q, i) => {
+    const ly = 40 + i * 60, lx = 300;
+    return `<path d="M${q.x.toFixed(0)},${q.y.toFixed(0)} L${(lx - 26).toFixed(0)},${ly}" class="lead"/><text x="${lx}" y="${ly - 4}" class="co">${esc(q.c)}<tspan class="nn"> · ${q.n}</tspan></text><text x="${lx}" y="${ly + 19}" class="ci">${esc(q.city)}</text>`;
+  }).join("");
+  const dots = pins.map((q) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7" class="pin"/>`).join("");
+  const d = "M" + DE.map(([a, b]) => X(a).toFixed(1) + "," + Y(b).toFixed(1)).join(" L") + "Z";
+  return `<svg class="abs demap" style="left:${L}px;top:${T}px;overflow:visible" width="480" height="460"><style>.demap .land{fill:rgba(255,255,255,.1);stroke:var(--gold-2);stroke-width:2.5;stroke-linejoin:round}.demap .pin{fill:var(--gold-2);stroke:#0e2012;stroke-width:3}.demap .lead{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none}.demap .co{fill:#fff;font:800 21px var(--head)}.demap .nn{fill:var(--gold-2)}.demap .ci{fill:rgba(255,255,255,.7);font:500 16px var(--body)}.demap .tt{fill:#fff;font:900 44px var(--head);letter-spacing:-.02em}</style>
+    <text x="40" y="420" class="tt">Germany</text><path d="${d}" class="land"/>${lab}${dots}</svg>`;
+}
+add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
+  html: () => `<canvas class="fx" data-fx="exchange"></canvas>
+    <div class="abs" style="left:0;right:0;top:90px;text-align:center"><div class="kick in">Knowledge & cultural exchange</div><div class="h m in" style="--d:.2s;margin-top:18px">Growing through each other.</div></div>
+    <style>svg.link path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:4 22;animation:flow 1.6s linear infinite}svg.link path.g{stroke:var(--gold-2)}svg.link path.r{stroke:#7fc28a;animation-direction:reverse}@keyframes flow{to{stroke-dashoffset:-52}}.still svg.link path{animation:none}</style>
+    <div class="abs in" style="left:0;right:0;top:262px;text-align:center;font:600 28px var(--body);color:rgba(255,255,255,.75)">AFRIKA KOMMT!: an initiative of German industry for future leaders from Africa</div>
+    <div class="abs" style="left:130px;top:340px;width:360px;height:390px">${mapSVG({ w: 360, h: 390, hl: COUNTRIES })}</div>
+    <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
+    ${germanyMap(1290, 345)}
+    <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1200,270 1305,455"/><path class="r" d="M480,760 C820,840 1080,840 1310,680"/></svg>
+    <div class="abs" style="left:560px;top:372px;width:800px;display:grid;gap:18px;text-align:center">
+      ${["Business & professional knowledge", "Cultural understanding", "Different approaches to problem-solving", "Language & communication", "Personal experiences & perspectives"].map((x, i) => `<div data-s="${i < 3 ? 1 : 2}" style="--d:${i * .12}s"><span class="chip" style="font-size:26px">${x}</span></div>`).join("")}
+    </div>
+    <div class="abs" data-s="3" style="left:0;right:0;top:850px;text-align:center"><div class="h s" style="color:var(--gold-2)">When you look towards Africa, we’ll be beside you saying: let me show you.</div></div>
+    ${sec(6)}${brand()}`,
+  notes: `<b>Hannah:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom). The map of Germany shows the six host companies at their headquarters with the number of fellows each hosts: SAP (Walldorf) 10, Boehringer Ingelheim (Ingelheim am Rhein) 8, Merck (Darmstadt) 5, B. Braun (Melsungen) 4, Bosch (Gerlingen, near Stuttgart) 3, ODDO BHF (Frankfurt am Main) 2, under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
+
+/* ---------- 7 · What we expect (Udoka; rebuilt 29 Nov from her brief: black, white and forest green; every reveal on click; no standalone 618 slide) ---------- */
+const WG = "#6cc08b"; // forest-green accent that reads on black
+const WE_CSS = `<style>.we-k{font:800 22px var(--head);letter-spacing:.24em;text-transform:uppercase;color:${WG}}
+.we-h{font:900 96px/1 var(--head);letter-spacing:-.045em;color:#fff}.we-h g,.we-h .g{color:${WG}}
+.cur{display:inline-block;width:.08em;height:.9em;background:${WG};margin-left:.08em;vertical-align:-.08em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.wq{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}.wq.dim{opacity:.16;transform:translateY(-170px) scale(.72)}
+.ln-w path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ln-w .g{stroke:${WG}}
+.wind path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:4;stroke-linecap:round;stroke-dasharray:120 900;stroke-dashoffset:1020;opacity:0}.on-wind .wind path{opacity:1;animation:gust 2.2s linear infinite}@keyframes gust{to{stroke-dashoffset:0}}.still .wind path{animation:none;stroke-dashoffset:500}
+.leafy{opacity:0}.on-wind .leafy{opacity:1;animation:leafx 3s linear infinite}@keyframes leafx{from{transform:translate(0,0) rotate(0)}to{transform:translate(-900px,-120px) rotate(-540deg)}}.still .leafy{animation:none}
+</style>`;
+const typeIn = (el) => { if (!el) return; const t = el.dataset.type; clearInterval(el._ti); if (STILL) { el.textContent = t; return; } el.textContent = ""; let i = 0; el._ti = setInterval(() => { el.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(el._ti); }, 42); };
+
+add({ sec: 7, title: "How many times have things turned out as you expected?", cls: "black", steps: 1,
+  html: () => `${WE_CSS}<div class="abs wq" style="left:200px;right:200px;top:330px;text-align:center"><span class="we-h" style="font-size:80px;line-height:1.12" data-type="How many times in life have things turned out exactly as you expected?"></span><span class="cur" style="font-size:80px"></span></div>
+    <div class="abs" data-s="1" data-fx="blur" style="--d:.5s;left:150px;right:150px;top:480px;text-align:center"><div class="we-h" style="font-size:104px">WHAT WE <span class="g">EXPECT</span> IS NOT ALWAYS WHAT WE <span class="g">EXPERIENCE.</span></div></div>`,
+  onEnter(el) { typeIn(el.querySelector("[data-type]")); },
+  onStep(el, s) { el.querySelector(".wq").classList.toggle("dim", s >= 1); },
+  notes: `<b>Udoka.</b> Black screen; the question types itself in. Let the room reflect. <i>Click:</i> the question drops back and “What we expect is not always what we experience” appears.` });
+
+add({ sec: 7, title: "What do we expect?", cls: "", steps: 0,
+  html: () => `${WE_CSS}<div class="abs in" style="left:0;right:0;top:250px;text-align:center"><div class="we-k" style="color:var(--green);opacity:.55">Expect · Experience</div></div>
+    <div class="abs in" style="--d:.3s;left:0;right:0;top:360px;text-align:center"><div style="font:900 190px/1 var(--head);letter-spacing:-.05em;color:#111">What do we expect<span style="color:var(--green)">?</span></div></div>${sec(7)}`,
+  notes: `<b>Udoka:</b> introduces the expectations of the 32 fellows. The question stands alone.` });
+
+const COLD = (calm) => `<svg class="ln-w" viewBox="0 0 900 640" width="900" height="640" style="overflow:visible">
+  <path d="M60 600 V120 H840 V600"/><path d="M60 120 L450 40 L840 120"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${190 + i * 104} 160 V600"/>`).join("")}<path d="M330 600 V230 H570 V600" class="g"/><path d="M450 230 V600" class="g"/>
+  <text x="450" y="98" text-anchor="middle" style="fill:#fff;font:800 26px var(--head);letter-spacing:.3em">ANKUNFT · ARRIVALS</text>
+  ${[[150, 520, 70, 90], [250, 545, 55, 65], [640, 510, 75, 100], [745, 540, 55, 70]].map(([x, y, w, h]) => `<path d="M${x} ${y} h${w} v${h - 10} q0 10 -10 10 h${-w + 20} q-10 0 -10 -10 z"/><path d="M${x + w * .3} ${y} v-18 h${w * .4} v18"/>`).join("")}
+  ${calm ? `<circle cx="760" cy="40" r="34" class="g"/>` : `<g class="wind">${[180, 260, 330, 420, 500].map((y, i) => `<path d="M${980 - i * 40} ${y} C700 ${y - 60}, 420 ${y + 50}, -80 ${y - 20}" style="animation-delay:${(i * .35).toFixed(2)}s"/>`).join("")}</g>${[[860, 200], [900, 330], [840, 450]].map(([x, y], i) => `<path class="leafy g" d="M${x} ${y} q18 -18 36 0 q-18 18 -36 0z" style="animation-delay:${i * .8}s;transform-box:fill-box;transform-origin:center"/>`).join("")}`}</svg>`;
+add({ sec: 7, title: "The unexpected German cold", cls: "black", steps: 3,
+  html: () => `${WE_CSS}<div class="abs" style="left:880px;top:200px">${COLD(false)}</div>
+    <div class="abs" style="left:110px;top:150px;width:760px"><div class="we-k in">Day one</div><div class="we-h in" style="--d:.2s;margin-top:22px;font-size:80px">Day one in Germany.</div></div>
+    <div class="abs" data-s="2" data-fx="pop" style="left:110px;top:560px;width:800px"><div class="we-h" style="font-size:88px">FREEZING FROM DAY ONE?!</div></div>
+    <div class="abs" data-s="3" data-fx="pop" style="left:110px;top:780px;width:800px"><div class="we-h" style="font-size:60px;color:${WG}">MOTHER NATURE, WE NEED TO TALK!</div></div>`,
+  onStep(el, s) { el.classList.toggle("on-wind", s >= 1); },
+  notes: `<b>Udoka:</b> the joke about none of the 32 expecting to freeze from day one. Click 1: the wind picks up. Click 2: “Freezing from day one?!” Click 3 (Mother Nature): “Mother Nature, we need to talk!” <i>Line-art stand-in until a photo is chosen; no people are shown so no one is mistaken for a fellow.</i>` });
+
+const WE5 = ["Professional growth", "Industry experience", "Leadership", "Networks", "Sustained impact"], WA3 = ["GROW", "CONNECT", "CONTRIBUTE"], WO5 = ["Expertise", "Opportunity", "Innovation", "Sustainability", "Impact"];
+add({ sec: 7, title: "Our expectations become three ambitions, and meet yours", cls: "", steps: 6,
+  html: () => `${WE_CSS}<style>
+    .wl{position:absolute;left:150px;top:0;width:820px;height:1080px;transform:translateX(450px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.s3 .wl{transform:none}.s4 .wl{transform:translateX(50px)}
+    .wl .e{position:absolute;left:0;font:800 60px var(--head);letter-spacing:-.03em;color:#111;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+    ${WE5.map((_, i) => `.wl .e${i}{top:${230 + i * 108}px}.s2 .wl .e${i}{top:${590 + i * 42}px;font-size:28px;color:#666}`).join("")}
+    .wl .a{position:absolute;left:0;font:900 112px/1 var(--head);letter-spacing:-.05em;color:#111}.wl .a:nth-of-type(odd){color:var(--green)}
+    .wr{position:absolute;left:1100px;top:0;width:700px;height:1080px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.s4 .wr{transform:translateX(-50px)}
+    .wr .o{position:absolute;left:0;font:800 56px var(--head);letter-spacing:-.03em;color:#111;transition:color .6s}
+    .s4 .wr .o,.s4 .wl .a{color:var(--green)}.glow{position:absolute;left:760px;top:180px;width:420px;height:620px;background:radial-gradient(closest-side,rgba(46,125,79,.28),transparent);opacity:0;transition:opacity 1s}.s4 .glow{opacity:1}
+    .links path{fill:none;stroke:var(--green);stroke-width:2;opacity:0;transition:opacity 1s}.s4 .links path{opacity:.45}</style>
+    <div class="glow"></div>
+    <svg class="abs links" style="left:0;top:0" width="1920" height="1080">${[0, 1, 2].flatMap((i) => [0, 1, 2, 3, 4].filter((j) => (i + j) % 2 === 0 || j === i + 1).map((j) => `<path d="M${(i === 2 ? 900 : 690) + 50} ${275 + i * 112} C960 ${275 + i * 112}, 960 ${420 + j * 90}, 1040 ${420 + j * 90}"/>`)).join("")}</svg>
+    <div class="wl"><div class="we-k" style="position:absolute;top:150px;color:var(--green)">Our expectations</div>
+      ${WE5.map((x, i) => `<div class="e e${i}" data-s="1" style="--d:${(i * .25).toFixed(2)}s">${x}</div>`).join("")}
+      ${WA3.map((x, i) => `<div class="a" data-s="2" style="--d:${(.6 + i * .3).toFixed(2)}s;top:${225 + i * 112}px">${x}</div>`).join("")}</div>
+    <div class="wr"><div class="we-k" data-s="3" style="position:absolute;top:330px;color:var(--green)">What our partner organisations value</div>
+      ${WO5.map((x, i) => `<div class="o" data-s="3" style="--d:${(.5 + i * .25).toFixed(2)}s;top:${385 + i * 90}px">${x}</div>`).join("")}</div>
+    <div class="abs" data-s="4" style="--d:.6s;left:0;right:0;top:830px;text-align:center;font:800 36px var(--head);letter-spacing:.06em;color:#111">THEY COMPLEMENT EACH OTHER.</div>
+    <div class="abs" style="left:0;right:0;top:885px;text-align:center;font:900 66px/1.1 var(--head);letter-spacing:-.03em"><span class="t5" data-type="MUTUAL BENEFIT." style="color:#111"></span> <span class="t6" data-type="GREAT IMPACT." style="color:var(--green)"></span></div>${sec(7)}`,
+  onStep(el, s) { for (let k = 1; k <= 6; k++) el.classList.toggle("s" + k, s >= k);
+    [["t5", 5], ["t6", 6]].forEach(([c, k]) => { const e = el.querySelector("." + c); if (s >= k && !e.textContent) typeIn(e); if (s < k) { clearInterval(e._ti); e.textContent = ""; } }); },
+  notes: `<b>Udoka:</b> click 1: our five expectations (professional growth, industry experience, leadership, networks, sustained impact). Click 2 (“Beneath these different expectations, three ambitions stood out…”): they move into a supporting row and <b>Grow · Connect · Contribute</b> take over. Click 3: the composition moves left and <b>what our partner organisations value</b> appears: expertise, opportunity, innovation, sustainability, impact. Click 4 (“These are not competing expectations. They complement each other.”): the two sides move closer and connect. Click 5: “Mutual benefit.” Click 6: “Great impact.” While explaining, link expertise ↔ professional growth, innovation ↔ fresh perspectives, African markets ↔ connection and opportunity, lasting impact ↔ sustainability and contribution.` });
+
+add({ sec: 7, title: "The story that planted a seed", cls: "black", steps: 2,
+  html: () => `${WE_CSS}<style>.seedmv{transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity .6s;transform:translate(0,0)}.s1 .seedmv{transform:translate(0,310px)}.idea{animation:idea 3.2s ease-in-out infinite}@keyframes idea{50%{transform:translateY(-12px)}}.still .idea{animation:none}</style>
+    <svg class="abs ln-w" style="left:360px;top:110px;overflow:visible" width="1200" height="660">
+      <path d="M600 470 Q470 420 330 450 V250 Q470 220 600 270 Q730 220 870 250 V450 Q730 420 600 470 Z"/><path d="M600 270 V470"/>${[0, 1, 2, 3].map((i) => `<path d="M370 ${290 + i * 36} Q470 ${270 + i * 36} 570 ${305 + i * 36} M630 ${305 + i * 36} Q730 ${270 + i * 36} 830 ${290 + i * 36}" style="stroke-width:2;opacity:.6"/>`).join("")}
+      <g class="idea" style="transform-box:fill-box"><circle cx="470" cy="120" r="44" class="g"/><path d="M470 90 v-12 M470 150 v12 M440 120 h-12 M500 120 h12 M449 99 l-9 -9 M491 141 l9 9 M491 99 l9 -9 M449 141 l-9 9" class="g"/></g>
+      <g class="idea" style="animation-delay:1s;transform-box:fill-box"><path d="M640 90 h90 l20 30 h20 v34 h-150 v-34 h20 z" class="g"/><circle cx="665" cy="158" r="12" class="g"/><circle cx="745" cy="158" r="12" class="g"/></g>
+      <path d="M200 620 H1000" style="stroke:rgba(255,255,255,.4)"/>
+      <g class="seedmv"><ellipse cx="600" cy="300" rx="16" ry="11" style="fill:${WG};stroke:none"/></g>
+      <g data-s="2"><path d="M600 610 C600 570 600 560 600 540 M600 560 Q570 535 560 545 Q575 565 600 560 M600 550 Q630 520 645 530 Q628 555 600 550" class="g" style="stroke-width:4"/>
+        <g class="idea"><circle cx="400" cy="560" r="9" class="g"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g" transform="rotate(60 400 560)"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g" transform="rotate(-60 400 560)"/></g>
+        <g class="idea" style="animation-delay:.8s"><path d="M790 520 v38 l-26 48 h72 l-26 -48 v-38" class="g"/></g></g>
+    </svg>
+    <div class="abs" data-s="1" style="left:0;right:0;top:820px;text-align:center"><div class="we-h" style="font-size:66px">A STORY PLANTED A SEED.</div></div>
+    <div class="abs" data-s="2" style="left:0;right:0;top:910px;text-align:center"><div class="we-h" style="font-size:54px;color:${WG}">CURIOSITY BECAME POSSIBILITY.</div></div>`,
+  onStep(el, s) { el.classList.toggle("s1", s >= 1); },
+  notes: `<b>Udoka:</b> the story of her late father, a mechanical engineer who learned from German engineers and spoke passionately about German engineering, precision and things built to last. Ideas from his stories (a gear, a car) rise from an open book. Click 1: a seed falls from the book into the soil, “A story planted a seed.” Click 2: it sprouts, with science around it, “Curiosity became possibility.” <i>Symbolic line art; a photo of a father and daughter can replace it if the team chooses one.</i>` });
+
+const ICONS = { gear: `<circle cx="0" cy="0" r="16"/><path d="M0 -30 v10 M0 30 v-10 M-30 0 h10 M30 0 h-10 M-21 -21 l7 7 M21 21 l-7 -7 M21 -21 l-7 7 M-21 21 l7 -7"/>`, cross: `<path d="M-10 -28 h20 v18 h18 v20 h-18 v18 h-20 v-18 h-18 v-20 h18 z"/>`, flask: `<path d="M-10 -28 h20 M-6 -28 v18 l-20 34 h52 l-20 -34 v-18"/>`, chip: `<rect x="-20" y="-20" width="40" height="40" rx="4"/><path d="M-10 -28 v8 M0 -28 v8 M10 -28 v8 M-10 28 v-8 M0 28 v-8 M10 28 v-8 M-28 -10 h8 M-28 10 h8 M28 -10 h-8 M28 10 h-8"/>`, leaf: `<path d="M-24 24 C-24 -20 10 -28 26 -28 C26 0 10 26 -24 24 Z M-24 24 L12 -12"/>`, people: `<circle cx="-12" cy="-14" r="9"/><circle cx="14" cy="-14" r="9"/><path d="M-30 22 q18 -28 36 0 M-2 22 q18 -28 36 0"/>` };
+const EXC = [["gear", "Engineering & manufacturing"], ["cross", "Healthcare & medical technology"], ["flask", "Scientific research"], ["chip", "Digital technology & innovation"], ["leaf", "Sustainable industry"], ["people", "Leadership & collaboration"]];
+add({ sec: 7, title: "German excellence and a changing world", cls: "black", steps: 3,
+  html: () => { seed(7); const dots = Array.from({ length: 22 }, (_, i) => [i < 11 ? 1100 + rnd() * 220 : 1500 + rnd() * 260, 300 + rnd() * 420]);
+    return `${WE_CSS}<div class="abs" data-x="2" style="left:110px;top:120px;width:1700px"><div class="we-k in">What we came to learn</div><div class="we-h in" style="--d:.2s;margin-top:20px;font-size:84px">EXPERIENCING GERMAN EXCELLENCE</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin-top:60px">${EXC.map(([ic, t], i) => `<div class="in" style="--d:${(.4 + i * .15).toFixed(2)}s;display:flex;gap:22px;align-items:center"><svg class="ln-w" width="74" height="74" viewBox="-37 -37 74 74"><g class="g">${ICONS[ic]}</g></svg><div style="font:700 28px var(--head);color:#fff">${t}</div></div>`).join("")}</div>
+      <div class="we-h" data-s="1" style="margin-top:70px;font-size:50px;color:${WG}">LEARNING FROM IT. CONTRIBUTING TO IT. BUILDING ON IT.</div></div>
+    <div class="abs" data-s="2" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" style="position:absolute;left:0;top:0">${dots.slice(0, 11).flatMap((a, i) => dots.slice(11).filter((_, j) => (i * 3 + j) % 4 === 0).map((b) => `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}" stroke="rgba(108,192,139,.35)" stroke-width="1.5"/>`)).join("")}${dots.map((d, i) => `<circle cx="${d[0].toFixed(0)}" cy="${d[1].toFixed(0)}" r="7" fill="${i < 11 ? "#fff" : WG}"/>`).join("")}<text x="1210" y="770" text-anchor="middle" style="fill:#fff;font:800 26px var(--head)">Germany</text><text x="1630" y="770" text-anchor="middle" style="fill:${WG};font:800 26px var(--head)">Africa</text></svg>
+      <div style="position:absolute;left:110px;top:220px;width:900px;display:grid;gap:26px">${["MARKETS ARE EVOLVING.", "RELATIONSHIPS ARE EVOLVING.", "NEW OPPORTUNITIES ARE EMERGING."].map((x, i) => `<div class="we-h" data-s="2" style="--d:${(i * .6).toFixed(1)}s;font-size:62px${i === 2 ? `;color:${WG}` : ""}">${x}</div>`).join("")}</div></div>
+    <div class="abs" data-s="3" style="left:110px;top:780px;width:1700px"><div class="we-h" style="font-size:76px">TWO PERSPECTIVES. <span class="g">SHARED OPPORTUNITY.</span></div></div>`; },
+  notes: `<b>Udoka:</b> from her father’s story to German excellence beyond engineering: manufacturing, medtech, research, digital, sustainability, leadership. Click 1: “Learning from it. Contributing to it. Building on it.” Click 2 (global economic change): markets are evolving, relationships are evolving, new opportunities are emerging. Click 3: “Two perspectives. Shared opportunity.” The programme creates value for both sides.` });
+
+add({ sec: 7, title: "Bring us into the rooms", cls: "black", steps: 5,
+  html: () => `${WE_CSS}<style>.door .beam{fill:rgba(108,192,139,.16);transition:all 1s}${[1, 2, 3, 4, 5].map((k) => `.d${k} .door .beam{transform:scaleX(${1 + k * .5})}`).join("")}</style>
+    <svg class="abs door ln-w" style="left:1260px;top:160px;overflow:visible" width="520" height="760"><path class="beam" d="M80 740 L-420 900 L-420 1000 L440 1000 L440 740 Z" style="transform-origin:260px 740px;stroke:none"/><path d="M80 740 V40 H440 V740"/><path d="M80 740 L250 690 V90 L80 40" class="g"/><circle cx="230" cy="400" r="9" class="g"/></svg>
+    <div class="abs" style="left:110px;top:170px;width:1100px;display:grid;gap:30px">
+      ${["BRING US INTO THE ROOMS.", "CHALLENGE OUR THINKING.", "TRUST US WITH REAL PROBLEMS.", "LET US CONTRIBUTE."].map((x, i) => `<div class="we-h" data-s="${i + 1}" style="font-size:76px">${x}</div>`).join("")}
+      <div class="we-h" data-s="5" data-fx="pop" style="font-size:120px;color:${WG};margin-top:20px">WE ARE READY.</div></div>`,
+  onStep(el, s) { for (let k = 1; k <= 5; k++) el.classList.toggle("d" + k, s >= k); },
+  notes: `<b>Udoka:</b> the call to action, a partnership invitation rather than a demand. One line per click: bring us into the rooms · challenge our thinking · trust us with real problems · let us contribute · <b>we are ready</b>. The door opens a little more with each line.` });
+
+add({ sec: 7, title: "The tree and the seeds of possibility", cls: "black", steps: 4,
+  html: () => `${WE_CSS}<style>.mini{opacity:0;transform:scale(.2);transition:all 1.2s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:bottom center}.s3 .mini{opacity:1;transform:none}.fly{opacity:0;transition:all 1.6s ease}.s3 .fly{opacity:1}.sun{opacity:0;transition:opacity 1.4s}.s4 .sun{opacity:1}</style>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><circle class="sun" cx="1500" cy="170" r="260" fill="url(#sunG)"/><defs><radialGradient id="sunG"><stop offset="0" stop-color="rgba(255,230,150,.35)"/><stop offset="1" stop-color="rgba(255,230,150,0)"/></radialGradient></defs>
+      ${[[220, 900, .7], [470, 930, .5], [1560, 920, .6], [1780, 900, .45]].map(([x, y, k], i) => `<g class="mini" style="transition-delay:${(.6 + i * .3).toFixed(1)}s"><path d="M${x} ${y} v${-90 * k}" stroke="#c9b48a" stroke-width="${10 * k}" stroke-linecap="round"/><circle cx="${x}" cy="${y - 110 * k}" r="${46 * k}" fill="${WG}" opacity=".85"/></g>`).join("")}
+      ${[[960, 520, 230, 890], [960, 520, 480, 910], [960, 520, 1560, 900], [960, 520, 1780, 885]].map(([x1, y1, x2, y2], i) => `<path class="fly" d="M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 - 200} ${x2} ${y2}" fill="none" stroke="${WG}" stroke-width="2" stroke-dasharray="3 10" style="transition-delay:${(i * .2).toFixed(1)}s"/>`).join("")}</svg>
+    <div class="abs" style="left:540px;top:190px;width:840px;height:720px">${baobabSVG({ id: "bbW", w: 840, h: 720, fruits: 32 })}</div>
+    <div class="abs" data-s="2" style="left:110px;top:120px;width:470px"><div class="we-h" style="font-size:62px">WHAT GROWS BECAUSE WE WERE HERE?</div></div>
+    <div class="abs" data-s="4" style="left:0;right:0;top:900px;text-align:center"><div class="we-k" style="font-size:24px">Potential needs nurturing</div><div class="we-h" style="font-size:56px;margin-top:10px;color:${WG}">IMPACT THAT TRANSCENDS GENERATIONS.</div></div>`,
+  onEnter(el) { const t = el.querySelector("#bbW"); t.dataset.p = 0.02; grow(t, 0.02); },
+  onStep(el, s) { for (let k = 1; k <= 4; k++) el.classList.toggle("s" + k, s >= k); tweenGrow(el.querySelector("#bbW"), [0.02, 0.45, 1, 1, 1][s], 2400, s >= 2 ? 1 : 0); },
+  notes: `<b>Udoka:</b> connects the baobab, her father’s seed and the 32 fellows. Start: a seed in the soil. Click 1: it grows, roots spread, a trunk and branches. Click 2: a mature tree with fruit and shade, “What grows because we were here?” Click 3: seeds travel and new trees start elsewhere. Click 4: sunlight; “Potential needs nurturing. Impact that transcends generations.” Everyone in the room has a role in nurturing it.` });
+
+add({ sec: 7, title: "Expectation meets reality", cls: "black", steps: 4,
+  html: () => `${WE_CSS}<div class="abs" style="left:880px;top:200px;opacity:.55">${COLD(true)}</div>
+    <div class="abs" style="left:110px;top:120px;width:800px"><div class="we-k in">Back to day one</div></div>
+    <div class="abs" style="left:110px;top:230px;width:800px;display:grid;gap:26px">${["WE LEARN.", "WE ADAPT.", "WE GROW.", "WE CONTRIBUTE."].map((x, i) => `<div class="we-h" data-s="${i + 1}" style="font-size:110px${i === 3 ? `;color:${WG}` : ""}">${x}</div>`).join("")}</div>`,
+  notes: `<b>Udoka:</b> back to the German autumn from the start, now calm. Not about surviving the cold: about learning, adapting and turning the unexpected into opportunity. One click each: we learn · we adapt · we grow · we contribute.` });
+
+add({ sec: 7, title: "A shared vision, and what would that look like?", cls: "black", steps: 2,
+  html: () => { seed(3); const words = [...WE5, ...WA3, ...WO5, "German excellence", "African perspectives", "Shared expertise"];
+    return `${WE_CSS}<style>.cloud{transition:opacity 1.2s}.s2 .cloud{opacity:.12}</style><div class="cloud">${words.map((w, i) => { const a = i / words.length * Math.PI * 2, r = 330 + (i % 3) * 70; return `<div class="abs in" style="--d:${(i * .06).toFixed(2)}s;left:${(960 + Math.cos(a) * r * 1.5 - 150).toFixed(0)}px;top:${(520 + Math.sin(a) * r * .9).toFixed(0)}px;width:300px;text-align:center;font:700 26px var(--head);color:${i % 4 === 0 ? WG : "rgba(255,255,255,.55)"}">${esc(w)}</div>`; }).join("")}
+      <svg class="abs" style="left:900px;top:450px" width="120" height="150"><path d="M60 140 v-60" stroke="#c9b48a" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="58" r="50" fill="${WG}"/></svg></div>
+    <div class="abs" data-s="1" style="left:0;right:0;top:250px;text-align:center"><div class="we-h" style="font-size:80px">A SHARED VISION.</div></div>
+    <div class="abs" data-s="2" data-fx="pop" style="left:0;right:0;top:470px;text-align:center"><div class="we-h" style="font-size:112px;color:${WG}">AND WHAT WOULD<br>THAT LOOK LIKE?</div></div>`; },
+  onStep(el, s) { el.classList.toggle("s2", s >= 2); },
+  notes: `<b>Udoka:</b> everything from her section comes together. Click 1: “A shared vision.” Pause. Click 2: “And what would that look like?” Don’t answer it. Hand over to David, who brings it all together; leave this slide up during the handover.` });
+
+/* ---------- 8 · Outro (David) ---------- */
+add({ sec: 8, title: "The clinic under the baobab", cls: "cream", steps: 2,
+  html: () => `<div class="abs" style="left:110px;top:130px;width:760px">
+      <div class="kick in">Outro</div>
+      <div class="h l g in" style="--d:.2s;margin-top:20px">One nurse.<br>One tablet.</div>
+      <div class="lead" data-s="1" style="margin-top:40px">Everything we do ends with a person who needs one thing to arrive.</div>
+      <div class="h s" data-s="2" style="margin-top:40px;color:var(--gold)">For it to arrive, six things have to go right.</div>
+    </div>
+    <div class="abs" style="left:780px;top:60px;width:1100px;height:900px">${baobabSVG({ id: "bb5", w: 1100, h: 900, clinic: true, roots: false })}</div>
+    <div class="ground-line" style="left:780px;top:800px"></div>${sec(8)}${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb5"); s.dataset.p = 1; grow(s, 1); },
+  onStep(el, s) { const t = el.querySelector(".tab"); if (t) t.style.filter = s >= 1 ? "drop-shadow(0 0 14px #ffd75e)" : "none"; },
+  notes: `<b>David:</b> a calm, warm scene: the same baobab as the intro, a small clinic in its shade, a nurse beside a patient. The nurse is capable and only waits on the supply chain. Click 1 makes the tablet glow.` });
+
+const SIX = [
+  ["Someone designs how it’s made", "Boehringer Ingelheim", "Dashboard refresh cut from 3 hours to under 20 minutes", false],
+  ["Someone proves it’s safe", "Merck", "1,000+ safety reports; 600+ health workers trained across 86 facilities", false],
+  ["Someone makes sure it meets the standard", "B. Braun", "100+ procedures harmonised; ~90% of corrective actions closed on time", true],
+  ["Someone builds the machines & opens the market", "Bosch", "AI brought into 20+ businesses on 5 continents in 12 months", true],
+  ["Someone finances the shipment", "ODDO BHF", "$40M in letters of credit; straight-through processing 57% → 90%", false],
+  ["Someone moves it at scale", "SAP", "1,600+ telecom sites rolled out; platform costs cut 50%", false],
+];
+const SIX_CSS = `<style>.step6 .co{opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}.step6.co-on .co{opacity:1;transform:none}</style>`;
+add({ sec: 8, title: "Six things that have to go right", cls: "", steps: 12,
+  html: () => `${SIX_CSS}<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">Outro</div><div class="h m g in" style="--d:.2s;margin-top:18px">Six things that have to go right.</div></div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="sixpath" d="M200,435 C350,435 354,665 504,665 C654,665 658,435 808,435 C958,435 962,665 1112,665 C1262,665 1266,435 1416,435 C1566,435 1570,665 1720,665" fill="none" stroke="var(--line)" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/><path class="sixfill" d="M200,435 C350,435 354,665 504,665 C654,665 658,435 808,435 C958,435 962,665 1112,665 C1262,665 1266,435 1416,435 C1566,435 1570,665 1720,665" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="transition:stroke-dashoffset 1s"/></svg>
+    ${SIX.map((x, i) => `<div class="step6" data-i="${i + 1}" style="left:${200 + i * 304}px;top:${i % 2 ? 610 : 380}px"><div class="badge">${i + 1}</div><h5>${x[0]}</h5><div class="co">${x[1]}</div><div class="num">${x[2]}${x[3] ? '<span class="unv">unverified</span>' : ""}</div></div>`).join("")}
+    ${sec(8)}${brand()}`,
+  onStep(el, s) { el.querySelectorAll(".step6").forEach((x) => { const i = +x.dataset.i, on = s >= i * 2 - 1; x.classList.toggle("on", on); x.classList.toggle("co-on", s >= i * 2); x.style.opacity = on ? 1 : .5; }); el.querySelector(".sixfill").style.strokeDashoffset = 1 - Math.ceil(s / 2) / 6; }, // doc: two clicks per stop, the talking point then the company name as the reveal
+  notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number, the second reveals the company (the surprise). No fellow names on the slide. <b>Accuracy:</b> the SAP figure is corrected to 1,600+ sites (source says 1,600+, not 2,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
+
+add({ sec: 8, title: "Thirty-two of us. One nurse.", cls: "dark", steps: 2,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas>
+    <div class="abs" style="left:110px;top:150px;width:760px">
+      <div class="kick in">Outro</div>
+      <div class="h l in" style="--d:.2s;margin-top:20px">Thirty-two of us.<br><span style="color:var(--gold-2)">One nurse.</span></div>
+      <div class="h m" data-s="2" data-fx="blur" style="margin-top:60px">“Show us where your tablet gets stuck.”</div>
+    </div>
+    <div class="abs" style="left:780px;top:60px;width:1100px;height:900px">${baobabSVG({ id: "bb6", w: 1100, h: 900, fruits: 32, clinic: true, roots: false })}</div>
+    ${sec(8)}${brand()}`,
+  onEnter(el) { const s = el.querySelector("#bb6"); s.dataset.p = 1; grow(s, 1, 0); },
+  onStep(el, s) { grow(el.querySelector("#bb6"), 1, s >= 1 ? 1 : 0); if (s === 1) ding(.75); },
+  notes: `<b>David:</b> the same baobab, now in full fruit: the “finally, fruits” moment promised in the introduction. 32 fruits, one per fellow. Click 1: fruits appear. Click 2: the closing line. Our offer is practical: bring us the place where your work gets stuck on its way to the person who needs it.` });
+
+const MEDIA = window.DECK_MEDIA || [];
+add({ sec: 8, title: "Blooper reel", cls: "black", steps: 1,
+  html: () => MEDIA.includes("bloopers.mp4")
+    ? `<video class="abs" src="media/bloopers.mp4" playsinline preload="auto" style="left:0;top:0;width:1920px;height:1080px;object-fit:contain;background:#000"></video>`
+    : `<div class="abs" style="left:0;right:0;top:330px;text-align:center"><div class="kick" style="color:var(--gold-2)">Coming up</div><div class="h xl" style="color:#fff;margin-top:20px">The blooper reel</div><div class="lead" style="margin-top:30px;color:rgba(255,255,255,.7)">45 seconds of everything that went into this “mockumentary”.</div></div>`,
+  onStep(el, s) { const v = el.querySelector("video"); if (v) { if (s >= 1) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); } },
+  onEnter(el) { const v = el.querySelector("video"); if (v) { v.pause(); v.currentTime = 0; } },
+  notes: `<b>Blooper reel (about 1½ minutes).</b> Click once to play; let it finish, then click on. A fun look at the work behind this mockumentary. Sound comes from the video, so make sure the laptop audio is on.` });
+
+add({ sec: 8, title: "Take this presentation with you", cls: "cream", steps: 0,
+  html: () => `<div class="abs" style="left:110px;top:220px;width:900px"><div class="kick in">Take it with you</div><div class="h l g in" style="--d:.2s;margin-top:22px">Scan to keep this presentation.</div>
+      <div class="lead in" style="--d:.4s;margin-top:36px">Every fellow’s profile, at your own pace.</div>
+      <div class="in" style="--d:.5s;margin-top:40px;font:700 30px var(--head);color:var(--green-2)">randy-kip.github.io/afrika-kommt-15-brain/deck</div></div>
+    <div class="abs in" style="--d:.3s;left:1180px;top:200px;width:620px;height:620px;background:#fff;border-radius:36px;box-shadow:0 20px 60px rgba(23,59,32,.18);padding:40px"><img src="media/qr-deck.svg" alt="QR code linking to this presentation" style="width:100%;height:100%;display:block;image-rendering:pixelated"></div>${sec(8)}${brand()}`,
+  notes: `<b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” Then call the presenters back to the stage for the thank-you and a round of applause.` });
+
+add({ sec: 8, title: "Danke", cls: "green", steps: 0,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas><div class="abs" style="left:0;right:0;top:300px;text-align:center"><div class="h xl in">Danke<span style="color:var(--gold-2)">!</span></div><div class="lead in" style="--d:.3s;margin-top:30px">Thank you · Asante · Ẹ ṣé · Shukran · Merci · Zikomo · Ameseginalehu</div><div class="in" style="--d:.5s;margin-top:70px">${akLogo(true)}</div></div>`,
+  notes: `<b>All presenters back on stage.</b> Thank you, and a round of applause from the audience. Next click rolls the credits while everyone takes a bow.` });
+
+/* ---------- End credits: a nod to film credits (29 Nov) ---------- */
+const STAR = [["The opening", ["F32", "F02"]], ["What we offer", ["F28", "F22"]], ["Business culture", ["F11"]], ["Why we take part", ["F24"]], ["What we expect", ["F10"]], ["The clinic under the baobab", ["F28"]]];
+const ROLL_S = 58; // seconds the roll takes; presenters walk back on stage while it runs. ?still&sy=-2000#<n> shows one frame of the roll
+add({ sec: 8, title: "End credits", cls: "black", steps: 1,
+  html: () => { const nm = (f) => `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <i>(${esc(f.goes)})</i>` : ""}`;
+    const cast = fellows.slice().sort((a, b) => a.full.localeCompare(b.full));
+    return `<style>
+      .roll{position:absolute;left:0;right:0;top:0;text-align:center;color:#fff;transform:translateY(300px)}
+      .slide.active .roll{animation:roll ${ROLL_S}s linear forwards}@keyframes roll{from{transform:translateY(300px)}to{transform:translateY(-100%)}}
+      .still .roll{animation:none!important;transform:translateY(var(--sy,0px))}
+      .roll .ck{font:800 22px var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);margin:150px 0 34px}
+      .roll .ln{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:1240px;margin:0 auto 22px;align-items:center}
+      .roll .ln .r{text-align:right;font:500 26px var(--body);color:rgba(255,255,255,.62);font-style:italic}
+      .roll .ln .n{text-align:left;font:800 34px var(--head);display:flex;flex-direction:column;gap:6px}.roll i{font-style:normal;color:var(--gold-2);font-weight:600}
+      .roll .cast{display:grid;grid-template-columns:repeat(4,330px);gap:34px 30px;justify-content:center}
+      .roll .cast div{font:700 22px/1.25 var(--head)}.roll .cast .ofimg{width:110px;height:110px;margin:0 auto 12px;border-radius:50%;overflow:hidden}.roll .ofimg img{width:100%;height:100%;object-fit:cover}
+      .roll .big{font:900 120px/1 var(--head);letter-spacing:-.04em}.roll .t{font:600 30px/1.5 var(--body);color:rgba(255,255,255,.85)}.roll .sm{font:500 24px/1.6 var(--body);color:rgba(255,255,255,.6);font-style:italic}
+      .endcard{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;animation:none}
+      .slide.active .endcard{animation:ecin 1.2s ease ${ROLL_S - 2}s forwards}.endcard.on{opacity:1!important;animation:none!important}@keyframes ecin{to{opacity:1}}
+      .slide.active .endcard.on ~ .roll,.endcard.on + .roll{opacity:0;transition:opacity .6s}
+    </style>
+    <div class="endcard" data-s="1" style="transform:none"><div><div class="h l" style="color:#fff">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div><div style="margin-top:60px;color:#fff;opacity:.85">${baoMark(70)}</div></div></div>
+    <div class="roll">
+      <div class="ck" style="margin-top:0">AFRIKA KOMMT! 15 presents</div>
+      <div class="big">From Seed<br>to Baobab</div>
+      <div class="sm" style="margin-top:30px">a story in seven chapters, told by 32 fellows from 11 countries</div>
+      <div class="ck">Starring, in order of appearance</div>
+      ${STAR.map(([r, ids]) => `<div class="ln"><div class="r">${esc(r)}</div><div class="n">${ids.map((id) => `<span>${nm(FID(id))}</span>`).join("")}</div></div>`).join("")}
+      <div class="ck">The cast, in alphabetical order</div>
+      <div class="cast">${cast.map((f) => `<div><div class="ofimg">${photo(f)}</div>${nm(f)}</div>`).join("")}</div>
+      <div class="ck">Opening greetings performed live by</div><div class="t">fellows across the room, in nine languages</div>
+      <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
+      <div class="ck">Deck, website and visual effects</div><div class="t">${nm(FID("F09"))}</div>
+      <div class="ck">Host companies</div><div class="t">${HQ.map((h) => esc(h[0])).join(" · ")}</div>
+      <div class="ck">With thanks to</div><div class="t">the AFRIKA KOMMT! team · our managers and mentors<br>our German teachers · our families back home</div>
+      <div class="ck">Filmed on location in</div><div class="t">Germany</div><div class="sm">Weather supplied by Mother Nature. We need to talk.</div>
+      <div class="sm" style="margin-top:150px">No baobabs were harmed in the making of this presentation.<br>Sleep was, briefly.<br>Any resemblance to a PowerPoint is purely coincidental.</div>
+      <div style="height:600px"></div>
+    </div>`; },
+  onEnter(el) { const r = el.querySelector(".roll"), e = el.querySelector(".endcard"); const sy = new URLSearchParams(location.search).get("sy"); if (STILL && sy !== null) { r.style.setProperty("--sy", (+sy || 0) + "px"); e.style.display = "none"; } [r, e].forEach((x) => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }); },
+  notes: `<b>End credits.</b> The roll starts by itself and takes about a minute; the presenters walk back on stage while it runs, then everyone takes a bow. It ends on “AFRIKA KOMMT! 15 will return.” One click skips straight to that end card.` });
+
+/* ================= render ================= */
+S.forEach((sl, i) => {
+  const el = document.createElement("section");
+  el.className = "slide " + (sl.cls || "");
+  el.dataset.i = i;
+  el.innerHTML = sl.html().replace(/<canvas class="fx"[^>]*><\/canvas>/g, ""); // ambient canvases removed (lag, 26 Nov feedback)
+  stage.appendChild(el);
+  sl.el = el;
+});
+
+/* ================= ambient canvases ================= */
+let fxLast = 0;
+function fxLoop(now = 0) {
+  if (document.hidden || now - fxLast < 33) return requestAnimationFrame(fxLoop); // 30 fps is plenty for ambient dust (perf, 29 Nov)
+  fxLast = now;
+  const cur = S[idx]; if (!cur) return requestAnimationFrame(fxLoop);
+  cur.el.querySelectorAll("canvas.fx").forEach((c) => {
+    if (!c._p) { c.width = 1920; c.height = 1080; seed(9); c._p = Array.from({ length: 140 }, () => ({ x: rnd() * 1920, y: rnd() * 1080, v: .2 + rnd() * .6, r: .8 + rnd() * 2.4, a: rnd() * 6.28, s: rnd() })); }
+    const g = c.getContext("2d"), kind = c.dataset.fx, t = performance.now() / 1000; g.clearRect(0, 0, 1920, 1080);
+    if (kind === "sun") { const gr = g.createRadialGradient(1600, 120, 10, 1600, 120, 700); gr.addColorStop(0, "rgba(255,214,120,.45)"); gr.addColorStop(1, "rgba(255,214,120,0)"); g.fillStyle = gr; g.fillRect(0, 0, 1920, 1080); }
+    if (kind === "spot") { for (let k = 0; k < 3; k++) { const x = 960 + Math.sin(t * .6 + k * 2.1) * 620, gr = g.createRadialGradient(x, 1080, 10, x, 400, 900); gr.addColorStop(0, "rgba(255,255,255,.16)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.beginPath(); g.moveTo(x - 60, 1080); g.lineTo(x - 420, 0); g.lineTo(x + 420, 0); g.lineTo(x + 60, 1080); g.fill(); } }
+    const stop = c.dataset.state === "stop";
+    for (const p of c._p) {
+      if (kind === "exchange") {
+        const dir = p.s > .5 ? 1 : -1, y = 470 + Math.sin(p.a + t) * 160 * p.s;
+        p.x += dir * (2 + p.v * 3); if (p.x > 1620) p.x = 300; if (p.x < 300) p.x = 1620;
+        g.fillStyle = dir > 0 ? "rgba(216,191,106,.85)" : "rgba(134,178,94,.85)"; g.beginPath(); g.arc(p.x, y, p.r + 1, 0, 6.28); g.fill(); continue;
+      }
+      if (kind === "converge") {
+        const k = c.dataset.state === "go" ? 1 : 0, tx = 960 + Math.cos(p.a) * 520 * (1 - k * .55), ty = 560 + Math.sin(p.a) * 300 * (1 - k * .55);
+        p.x += (tx - p.x) * .03; p.y += (ty - p.y) * .03; p.a += .002;
+        g.fillStyle = "rgba(216,191,106,.6)"; g.beginPath(); g.arc(p.x, p.y, p.r + .6, 0, 6.28); g.fill(); continue;
+      }
+      if (kind === "freeze") {
+        if (!stop) { p.x += Math.cos(p.a) * p.v * 1.6; p.y += Math.sin(p.a) * p.v * 1.6; p.a += (rnd() - .5) * .08; }
+        if (p.x < 0) p.x = 1920; if (p.x > 1920) p.x = 0; if (p.y < 0) p.y = 1080; if (p.y > 1080) p.y = 0;
+        g.fillStyle = stop ? "rgba(45,106,57,.18)" : "rgba(45,106,57,.35)"; g.beginPath(); g.arc(p.x, p.y, p.r * 2, 0, 6.28); g.fill(); continue;
+      }
+      p.y -= p.v * .5; p.x += Math.sin(t + p.a) * .25; if (p.y < -10) { p.y = 1090; p.x = rnd() * 1920; }
+      g.fillStyle = `rgba(216,191,106,${(.15 + .35 * Math.abs(Math.sin(t * .8 + p.a))).toFixed(2)})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.28); g.fill();
+    }
+  });
+  requestAnimationFrame(fxLoop);
+}
+
+/* ================= navigation ================= */
+let idx = 0, step = 0, started = false;
+// Presenter view (29 Nov, GIZ asked for a teleprompter): press P on the audience screen to open /deck/?presenter in a second window.
+// Both windows stay in step through a BroadcastChannel, so a clicker on either one drives both. Works offline, same computer.
+const PVIEW = /[?&]presenter/.test(location.search);
+const BCH = "BroadcastChannel" in window ? new BroadcastChannel("ak15-deck") : null;
+if (BCH) BCH.onmessage = (e) => { const m = e.data || {}; if (m.t !== "nav") return; if (!started) begin();
+  if (m.i === idx && m.s === step) return; const sound = !PVIEW && idx === 0 && m.i === 0 && m.s === 1 && step === 0; go(m.i, m.s); if (sound) deepNote(); };
+let pvT0 = Date.now();
+function pvUpdate() { if (!PVIEW) return; const sl = S[idx], nx = S[idx + 1];
+  document.getElementById("pvPos").textContent = `Slide ${idx + 1} / ${S.length}${sl.steps ? ` · click ${step}/${sl.steps}` : ""}`;
+  document.getElementById("pvNext").innerHTML = step < (sl.steps || 0) ? `<b>Next click:</b> ${step + 1} of ${sl.steps} on this slide` : nx ? `<b>Next slide:</b> ${idx + 2}. ${esc(nx.title)}` : "<b>End of the deck.</b>";
+  document.getElementById("pvNotes").innerHTML = `<h6>${esc(SECS[sl.sec])} · ${idx + 1}. ${esc(sl.title)}</h6><p>${sl.notes || ""}</p>`; }
+function fit() { const k = PVIEW ? Math.min(innerWidth * 0.6 / 1920, innerHeight * 0.62 / 1080) : Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; }
+addEventListener("resize", fit); fit();
+function applyStep(sl, s, fromEnter) {
+  sl.el.querySelectorAll("[data-s]").forEach((e) => e.classList.toggle("on", s >= +e.dataset.s));
+  sl.el.querySelectorAll("[data-x]").forEach((e) => e.classList.toggle("off", s >= +e.dataset.x));
+  countUp(sl.el);
+  if (sl.onStep) sl.onStep(sl.el, s, fromEnter);
+}
+function go(i, s = 0, dir = 1) {
+  i = Math.max(0, Math.min(S.length - 1, i));
+  const prev = S[idx];
+  if (i !== idx || !prev.el.classList.contains("active")) {
+    prev.el.classList.remove("active");
+    if (started && i !== idx) whoosh();
+    const sl = S[i];
+    resetCounts(sl.el);
+    sl.el.querySelectorAll(".in").forEach((e) => { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
+    sl.el.classList.add("active");
+    if (sl.onEnter) sl.onEnter(sl.el);
+  }
+  S.forEach((x, j) => { const near = Math.abs(j - i) <= 1; x.el.classList.toggle("near", near); if (near) x.el.querySelectorAll("iframe[data-src]:not([src])").forEach((f) => (f.src = f.dataset.src)); });
+  idx = i; step = Math.max(0, Math.min(S[i].steps || 0, s));
+  applyStep(S[i], step, true);
+  ui();
+}
+function next() { if (!started) return begin(); const sl = S[idx]; if (step < (sl.steps || 0)) { step++; applyStep(sl, step); if (idx === 0 && step === 1) deepNote(); ui(); } else if (idx < S.length - 1) go(idx + 1, 0); }
+function prev() { const sl = S[idx]; if (step > 0) { step--; applyStep(sl, step); ui(); } else if (idx > 0) go(idx - 1, S[idx - 1].steps || 0, -1); }
+function ui() {
+  const sl = S[idx];
+  document.getElementById("pos").textContent = `${idx + 1} / ${S.length}${sl.steps ? ` · ${step}/${sl.steps}` : ""}`;
+  document.getElementById("progress").style.width = ((idx + (sl.steps ? step / sl.steps : 1)) / S.length * 100).toFixed(2) + "%";
+  document.getElementById("notes").innerHTML = `<h6>${esc(SECS[sl.sec])} · ${idx + 1}. ${esc(sl.title)}</h6><p>${sl.notes || ""}</p>`;
+  history.replaceState(null, "", `#${idx + 1}${step ? "." + step : ""}`);
+  document.querySelectorAll("#grid button[data-i]").forEach((b) => b.classList.toggle("cur", +b.dataset.i === idx));
+  if (BCH) BCH.postMessage({ t: "nav", i: idx, s: step });
+  pvUpdate();
+}
+function begin() { if (started) return; started = true; document.getElementById("start")?.remove(); try { ac().resume(); } catch (e) {} }
+// grid of all slides
+(() => {
+  let h = `<h2>All slides</h2><p class="help">Click a slide to jump to it. G or Esc closes this.</p>`;
+  SECS.forEach((name, si) => {
+    const items = S.map((s, i) => [s, i]).filter(([s]) => s.sec === si);
+    if (!items.length) return;
+    h += `<section><h3>${String(si).padStart(2, "0")} · ${esc(name)}</h3><div class="items">${items.map(([s, i]) => `<button data-i="${i}">${i + 1}. ${esc(s.title)}</button>`).join("")}</div></section>`;
+  });
+  const g = document.getElementById("grid"); g.innerHTML = h;
+  g.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (!b) return; if (!started) begin(); document.body.classList.remove("grid-on"); go(+b.dataset.i, 0); });
+})();
+function toggle(c) { document.body.classList.toggle(c); }
+function fs() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }
+function mute() { muted = !muted; if (!muted) { try { ac().resume(); } catch (e) {} } document.getElementById("muteBtn").textContent = muted ? "Sound off" : "Sound on"; }
+if (muted) document.getElementById("muteBtn").textContent = "Sound off";
+addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight" || k === " " || k === "PageDown" || k === "Enter") { e.preventDefault(); next(); }
+  else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); prev(); }
+  else if (k === "Home") go(0); else if (k === "End") go(S.length - 1);
+  else if (k === "f" || k === "F") fs();
+  else if ((k === "p" || k === "P") && !PVIEW) window.open(location.pathname + "?presenter" + location.hash, "ak15-presenter", "width=1400,height=860");
+  else if (k === "n" || k === "N") toggle("notes-on");
+  else if (k === "g" || k === "G") toggle("grid-on");
+  else if (k === "m" || k === "M") mute();
+  else if (k === "Escape") document.body.classList.remove("grid-on");
+  else if (k === "b" || k === "B" || k === ".") stage.style.opacity = stage.style.opacity === "0" ? "" : "0";
+});
+document.getElementById("start").addEventListener("click", begin);
+let lastClick = 0;
+stage.addEventListener("click", (e) => { if (e.target.closest("a,button,iframe")) return; const t = performance.now(); if (t - lastClick < 350) return; lastClick = t; next(); });
+document.getElementById("hud").addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.a; if (a === "prev") prev(); if (a === "next") next(); if (a === "grid") toggle("grid-on"); if (a === "notes") toggle("notes-on"); if (a === "mute") mute(); if (a === "fs") fs(); });
+let hudT; addEventListener("mousemove", () => { document.body.classList.add("hud-show"); clearTimeout(hudT); hudT = setTimeout(() => document.body.classList.remove("hud-show"), 1800); });
+let tx0 = null; addEventListener("touchstart", (e) => { tx0 = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", (e) => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); tx0 = null; });
+
+const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+const qs = new URLSearchParams(location.search);
+if (qs.has("notes")) document.body.classList.add("presenter"); // presenter view: /deck/?notes
+if (PVIEW) {
+  document.body.classList.add("pv", "presenter"); muted = true; document.title = "Presenter view · AK15";
+  const p = document.createElement("div"); p.id = "pv";
+  p.innerHTML = `<div class="pv-top"><span id="pvTime">00:00</span><span id="pvClock"></span><button data-pv="reset">Reset timer</button></div><div id="pvPos"></div><div id="pvNext"></div><div id="pvNotes"></div><div class="pv-btns"><button data-pv="prev">◀ Back</button><button data-pv="next">Next ▶</button></div><div class="pv-help">Keep this window on your laptop and the deck on the projector. Clicker, arrows or these buttons move both. Notes never show on the projector.</div>`;
+  document.body.appendChild(p); fit();
+  p.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.pv; if (a === "next") next(); if (a === "prev") prev(); if (a === "reset") pvT0 = Date.now(); });
+  const tick = () => { const t = Math.floor((Date.now() - pvT0) / 1000); document.getElementById("pvTime").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; document.getElementById("pvClock").textContent = new Date().toTimeString().slice(0, 5); };
+  tick(); setInterval(tick, 1000);
+}
+if (m || qs.has("nostart") || PVIEW) { begin(); go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0); } else go(0, 0);
+// /deck/?check&still : walks every slide at its last step and lists text that leaves the slide, hits the footer, or spills out of a card
+if (qs.has("check")) setTimeout(() => {
+  const out = [], sr = stage.getBoundingClientRect(), k = sr.width / 1920;
+  S.forEach((sl, i) => {
+    go(i, sl.steps || 0);
+    sl.el.querySelectorAll(".fcard,.ofcard,.oftile").forEach((c) => { if (c.scrollHeight > c.clientHeight + 2) out.push(`${i + 1}. ${sl.title}: card overflow (${c.querySelector("h3,h4,h5")?.textContent || ""})`); });
+    sl.el.querySelectorAll("h1,h2,h3,h4,h5,p,span,li,.h,.lead,.kick,.fact,.role,.l,b").forEach((e) => {
+      if (!e.textContent.trim() || e.closest("svg,.brand,.secno,.roll") || getComputedStyle(e).visibility === "hidden") return;
+      const r = e.getBoundingClientRect(); if (!r.width) return;
+      const x1 = (r.right - sr.left) / k, y1 = (r.bottom - sr.top) / k, x0 = (r.left - sr.left) / k, y0 = (r.top - sr.top) / k;
+      if (x1 > 1925 || y1 > 1000 || x0 < -5 || y0 < -5) out.push(`${i + 1}. ${sl.title}: "${e.textContent.trim().slice(0, 50)}" at y ${y0.toFixed(0)}-${y1.toFixed(0)}, x ${x0.toFixed(0)}-${x1.toFixed(0)}`);
+    });
+  });
+  const pre = document.createElement("pre"); pre.id = "check"; pre.textContent = out.length ? out.join("\n") : "OK: nothing overflows"; document.body.appendChild(pre);
+}, 1500);
+})();
+</script>
+</body>
+</html>
