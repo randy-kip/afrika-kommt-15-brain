@@ -60,7 +60,8 @@ body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: anti
 .dark .lead, .green .lead, .black .lead { color: rgba(255,255,255,.82); }
 .gold { color: var(--gold); } .g { color: var(--green); }
 .abs { position: absolute; }
-.brand { position: absolute; right: 64px; bottom: 44px; font-family: var(--head); font-weight: 900; font-size: 22px; letter-spacing: .02em; color: var(--green); opacity: .9; z-index: 5; }
+.brand { position: absolute; right: 64px; bottom: 44px; font-family: var(--head); font-weight: 900; font-size: 22px; letter-spacing: .02em; color: var(--green); opacity: .9; z-index: 5; display: flex; align-items: center; gap: 10px; }
+.brand .bao { flex: none; margin-top: -4px; }
 .brand i { font-style: normal; color: var(--red); }
 .dark .brand, .green .brand, .black .brand { color: rgba(255,255,255,.75); }
 .secno { position: absolute; left: 64px; bottom: 44px; font-family: var(--head); font-weight: 800; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); z-index: 5; }
@@ -295,7 +296,14 @@ const SECS = ["Welcome", "Introduction", "The Game", "Who we are", "What we offe
 let _rng = 7;
 const rnd = () => ((_rng = (_rng * 16807) % 2147483647) / 2147483647);
 const seed = (s) => { _rng = s; };
-const brand = () => `<div class="brand">AFRIKA KOMMT<i>!</i> 15</div>`;
+// baobab mark (doc: baobab imagery throughout, cohesive) and the AFRIKA KOMMT! lockup (official logo file wins when present in media/)
+const BAO_P = `<path d="M10.5 38.5C9.5 29 12.5 22 15.5 18.5h9c3 3.5 6 10.5 5 20z"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16.5 19C14 15.5 10 13.5 5.5 12.5M18 18.5C17 13.5 15 10 12.5 7M20 18.5V6.5M22 18.5C23 13.5 25 10 27.5 7M23.5 19C26 15.5 30 13.5 34.5 12.5"/></g><circle cx="5" cy="11.5" r="3.4"/><circle cx="12" cy="6" r="3.4"/><circle cx="20" cy="5" r="3.6"/><circle cx="28" cy="6" r="3.4"/><circle cx="35" cy="11.5" r="3.4"/>`;
+const baoMark = (h = 26) => `<svg class="bao" viewBox="0 0 40 40" width="${h}" height="${h}" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
+const baoWM = (l, t, size, op = .06) => `<svg class="abs" viewBox="0 0 40 40" style="left:${l}px;top:${t}px;width:${size}px;height:${size}px;opacity:${op};color:var(--green);pointer-events:none" fill="currentColor" aria-hidden="true">${BAO_P}</svg>`;
+const akLogo = (dark = true) => { const f = (window.DECK_MEDIA || []).find((x) => /^ak-logo\.(svg|png|jpe?g)$/i.test(x));
+  if (f) return `<img src="media/${f}" alt="AFRIKA KOMMT!" style="height:130px;display:block;margin:0 auto">`;
+  return `<div style="display:inline-flex;align-items:center;gap:22px;color:${dark ? "#fff" : "var(--green-2)"}">${baoMark(88)}<div style="text-align:left"><div style="font:900 56px/1 var(--head);letter-spacing:-.02em">AFRIKA KOMMT<span style="color:var(--red)">!</span></div><div style="font:700 17px var(--head);letter-spacing:.16em;text-transform:uppercase;opacity:.75;margin-top:8px">An initiative of German industry for future leaders from Africa</div></div></div>`; };
+const brand = () => `<div class="brand">${baoMark(24)}<span>AFRIKA KOMMT<i>!</i> 15</span></div>`;
 const sec = (n) => `<div class="secno">${String(n).padStart(2, "0")} · ${esc(SECS[n])}</div>`;
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 const photo = (f) => f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">` : `<div class="ini">${esc(initials(f.short + " " + (f.name.split(/\s+/).slice(-1)[0] || "")))}</div>`;
@@ -697,11 +705,12 @@ add({ sec: 3, title: "We are Africans", cls: "green", steps: 4,
 
 add({ sec: 3, title: "We are AFRIKA KOMMT! 15", cls: "dark", steps: 3,
   html: () => `<canvas class="fx" data-fx="converge"></canvas>
-    <div class="abs" style="left:0;right:0;top:170px;text-align:center">
+    <div class="abs" style="left:0;right:0;top:120px;text-align:center">
       <div class="kick in">05 · And finally</div>
       <div class="h l" data-s="1" data-fx="blur" style="margin-top:30px">We are</div>
-      <div class="h xl" data-s="2" data-fx="pop" style="font-size:230px;margin-top:10px">AFRIKA KOMMT<span style="color:var(--red)">!</span> <span style="color:var(--gold-2)">15</span></div>
-      <div data-s="3" style="margin-top:56px;display:flex;gap:18px;justify-content:center"><span class="chip">Chosen through a competitive process</span><span class="chip">The 15th cohort</span><span class="chip">A strong alumni network linking German & African business</span></div>
+      <div class="h xl" data-s="2" data-fx="pop" style="font-size:200px;margin-top:10px">AFRIKA KOMMT<span style="color:var(--red)">!</span> <span style="color:var(--gold-2)">15</span></div>
+      <div data-s="3" style="margin-top:56px;display:flex;gap:18px;justify-content:center"><span class="chip">Chosen through a competitive process</span><span class="chip">The 15th cohort</span><span class="chip">Building on 400+ alumni since 2008</span></div>
+      <div data-s="3" style="--d:.4s;margin-top:70px">${akLogo(true)}</div>
     </div>${brand()}`,
   onStep(el, s) { const c = el.querySelector("canvas.fx"); if (c) c.dataset.state = s >= 2 ? "go" : "stop"; if (s === 2) ding(.75); },
   notes: `<b>Kelvin:</b> “And finally, there is one thing that brings all these different journeys together…” <i>(open TODO in the doc: add a few lines on what it means to be AK15)</i> <b>Agnes & Kelvin:</b> “We are AFRIKA KOMMT! Cohort 15!” Round of applause. <i>Kelvin’s doc comment: ending the section on applause can feel like a premature end; keep it short.</i>` });
@@ -756,7 +765,7 @@ const PASS = [[["F16"], "Payments infrastructure: 11 sub-Saharan markets + the U
   [["F11"], "~1M users, 70+ stores"], [["F28"], "Erasmus Mundus, 3 countries"], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "HTAi Jill Sanders Memorial Scholar"]];
 const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
 add({ sec: 4, title: "CVs that read like passports (10 tiles, one click)", cls: "cream", steps: 1,
-  html: () => `${OFFER_CSS}<div class="abs" style="left:110px;top:70px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick in">International experience</div><div class="h s in" style="--d:.2s;margin-top:14px">Some of our CVs read like passports.</div></div>
+  html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:70px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick in">International experience</div><div class="h s in" style="--d:.2s;margin-top:14px">Some of our CVs read like passports.</div></div>
       <div class="lead" data-s="1" style="font-size:30px;text-align:right;max-width:560px">The international experience is already in the room.</div></div>
     <div class="abs in" style="--d:.4s;left:110px;top:250px;display:flex;gap:12px">${["London", "Johannesburg", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
     <div class="abs" style="left:110px;right:110px;top:320px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
@@ -768,7 +777,7 @@ add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", step
     COUNTRIES.forEach((c, i) => { const cc = CENTER_FIX[c]; if (!cc) return; const n = COUNT(c), [x0, y0] = p(cc), sx = L + x0, sy = T + y0, mx = (sx + gx) / 2 + (sx - gx) * .45, my = (sy + gy) / 2 - 60, d = `M${sx.toFixed(0)},${sy.toFixed(0)} Q${mx.toFixed(0)},${my.toFixed(0)} ${gx.toFixed(0)},${gy.toFixed(0)}`;
       arcs += `<path class="arc" pathLength="1" d="${d}" style="stroke-width:${(2 + n * .7).toFixed(1)};transition-delay:${(i * 0.08).toFixed(2)}s"/><path class="flow" d="${d}" style="animation-delay:${(i * .3).toFixed(1)}s"/><path class="flow back" d="${d}" style="animation-delay:${(i * .3 + 1.2).toFixed(1)}s"/>`;
       dots += `<g class="cnt" data-s="2"><circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="19"/><text x="${sx.toFixed(0)}" y="${(sy + 1).toFixed(0)}">${n}</text></g>`; });
-    return `${OFFER_CSS}<style>svg.arcs path.flow{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-dasharray:.04 .96;stroke-dashoffset:1;opacity:0}.on-arcs svg.arcs path.flow{opacity:.9;animation:flowb 3.6s linear infinite}svg.arcs path.flow.back{stroke:var(--gold-2);animation-direction:reverse!important}@keyframes flowb{to{stroke-dashoffset:0}}.still svg.arcs path.flow{animation:none}
+    return `${baoWM(1560, 620, 520, .05)}${OFFER_CSS}<style>svg.arcs path.flow{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-dasharray:.04 .96;stroke-dashoffset:1;opacity:0}.on-arcs svg.arcs path.flow{opacity:.9;animation:flowb 3.6s linear infinite}svg.arcs path.flow.back{stroke:var(--gold-2);animation-direction:reverse!important}@keyframes flowb{to{stroke-dashoffset:0}}.still svg.arcs path.flow{animation:none}
       svg.arcs .cnt circle{fill:var(--green);stroke:#fff;stroke-width:3}svg.arcs .cnt text{fill:#fff;font:800 18px var(--head);text-anchor:middle;dominant-baseline:middle}.brline{font:900 60px/1.05 var(--head);letter-spacing:-.03em;color:var(--green-2)}</style>
     <div class="abs" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">${mapSVG({ w: W, h: H, hl: COUNTRIES })}</div>
     <svg class="arcs abs" style="left:0;top:0" width="1920" height="1080">${arcs.replace(/<path class="flow/g, '<path pathLength="1" class="flow')}${dots}<circle cx="${gx.toFixed(0)}" cy="${gy.toFixed(0)}" r="18" fill="var(--green)" stroke="#fff" stroke-width="4"/></svg>
@@ -810,7 +819,7 @@ add({ sec: 5, title: "Business culture in Africa: understand the room", cls: "cr
       <div data-s="1" style="margin-top:50px"><div class="bc-tick"><i>✓</i>Market research</div><div class="bc-tick" style="margin-top:14px"><i>✓</i>Business proposal</div>
         <div class="lead" style="margin-top:28px">You expect to leave with a signed agreement.</div></div>
     </div>
-    <div class="abs in" style="--d:.3s;left:1040px;top:200px">${MEETING}</div>
+    ${baoWM(1450, 560, 620, .05)}<div class="abs in" style="--d:.3s;left:1040px;top:200px">${MEETING}</div>
     <div class="abs" data-s="2" style="left:110px;top:800px;width:1700px"><div class="bc-h" style="color:var(--gold);font-size:66px">Have you understood the room you’re walking into?</div></div>${sec(5)}${brand()}`,
   notes: `<b>Mwai:</b> “Let me start with a question. Imagine you’re a German company looking to enter an African market. You’ve done your market research, you’ve identified your potential customers, you’ve prepared your proposal, and you’ve booked a meeting.” <i>Click:</i> “You arrive, open your laptop, get straight to business and expect to leave with a signed agreement.” <i>Click:</i> “But there’s one small problem. Have you understood the room you’re walking into? Because in many African business environments, doing business isn’t just about what you know, what you’re selling or even how good your proposal is. It’s also about who you know, how you build trust and how well you understand the context.”` });
 
@@ -830,7 +839,7 @@ const BCV = [
 ];
 add({ sec: 5, title: "One continent. Many business realities.", cls: "", steps: 5,
   html: () => `${BC_CSS}<div class="abs" style="left:110px;top:70px;width:1700px"><div class="bc-k in">Business culture in Africa</div><div class="bc-h in" style="--d:.2s;margin-top:16px;font-size:70px">One continent. <span style="color:var(--gold)">Many business realities.</span></div></div>
-    <ul class="bcl abs" style="left:110px;top:230px;width:860px">${BC5.map((x, i) => `<li data-s="${i + 1}" data-i="${i + 1}"><div class="n">0${i + 1}</div><h4>${x[0]}</h4><p>${x[1]}</p></li>`).join("")}</ul>
+    ${baoWM(1500, 600, 560, .045)}<ul class="bcl abs" style="left:110px;top:230px;width:860px">${BC5.map((x, i) => `<li data-s="${i + 1}" data-i="${i + 1}"><div class="n">0${i + 1}</div><h4>${x[0]}</h4><p>${x[1]}</p></li>`).join("")}</ul>
     <div class="bcv">${BCV.map((v, i) => `<div data-s="${i + 1}" data-x="${i + 2}">${v}</div>`).join("")}</div>${sec(5)}${brand()}`,
   onStep(el, s) { el.querySelectorAll(".bcl li").forEach((li) => li.classList.toggle("past", +li.dataset.i < s)); countUp(el); },
   notes: `<b>Mwai:</b> one point per click; the right side shows only that point.<br>1 · <b>Relationships matter. A lot.</b> “Before getting into the numbers… people may want to know who you are, who introduced you, and whether you’re someone they can trust. Sometimes that scenic route is actually the fastest way to get somewhere.”<br>2 · <b>Understand the hierarchy.</b> “Don’t assume that the person you’re speaking to has the final say, even if they’re the most enthusiastic person in the room!”<br>3 · <b>Time and negotiation.</b> “If you’ve ever been to an African marketplace, you know that the first price isn’t necessarily the final price!” Pricing, purchasing power, different price points.<br>4 · <b>Informal and digital economies.</b> “According to the ILO, more than 85% of employment in Africa is informal… According to the GSMA, Sub-Saharan Africa had more than one billion registered mobile money accounts in 2024. A mobile-first approach may not simply be a nice feature. It could be essential.”<br>5 · <b>Language and context.</b> “Africa is not one market. It is not one culture, one language or one way of doing business.”` });
@@ -1102,7 +1111,7 @@ add({ sec: 8, title: "Take this presentation with you", cls: "cream", steps: 0,
   notes: `<b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” Then call the presenters back to the stage for the thank-you and a round of applause.` });
 
 add({ sec: 8, title: "Danke", cls: "green", steps: 0,
-  html: () => `<canvas class="fx" data-fx="dust"></canvas><div class="abs" style="left:0;right:0;top:300px;text-align:center"><div class="h xl in">Danke<span style="color:var(--gold-2)">!</span></div><div class="lead in" style="--d:.3s;margin-top:30px">Thank you · Asante · Ẹ ṣé · Shukran · Merci · Zikomo · Ameseginalehu</div><div class="h s in" style="--d:.5s;margin-top:60px;color:var(--gold-2)">AFRIKA KOMMT! 15</div></div>`,
+  html: () => `<canvas class="fx" data-fx="dust"></canvas><div class="abs" style="left:0;right:0;top:300px;text-align:center"><div class="h xl in">Danke<span style="color:var(--gold-2)">!</span></div><div class="lead in" style="--d:.3s;margin-top:30px">Thank you · Asante · Ẹ ṣé · Shukran · Merci · Zikomo · Ameseginalehu</div><div class="in" style="--d:.5s;margin-top:70px">${akLogo(true)}</div></div>`,
   notes: `<b>All presenters back on stage.</b> Thank you, and a round of applause from the audience. Next click rolls the credits while everyone takes a bow.` });
 
 /* ---------- End credits: a nod to film credits (29 Nov) ---------- */
@@ -1126,7 +1135,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       .slide.active .endcard{animation:ecin 1.2s ease ${ROLL_S - 2}s forwards}.endcard.on{opacity:1!important;animation:none!important}@keyframes ecin{to{opacity:1}}
       .slide.active .endcard.on ~ .roll,.endcard.on + .roll{opacity:0;transition:opacity .6s}
     </style>
-    <div class="endcard" data-s="1" style="transform:none"><div><div class="h l" style="color:#fff">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div></div></div>
+    <div class="endcard" data-s="1" style="transform:none"><div><div class="h l" style="color:#fff">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div><div style="margin-top:60px;color:#fff;opacity:.85">${baoMark(70)}</div></div></div>
     <div class="roll">
       <div class="ck" style="margin-top:0">AFRIKA KOMMT! 15 presents</div>
       <div class="big">From Seed<br>to Baobab</div>
