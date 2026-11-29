@@ -202,6 +202,15 @@ body:not(.presenter) #notes, body:not(.presenter) [data-a="notes"], body:not(.pr
 #notes h6 { margin: 0 0 6px; font: 800 13px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); }
 #notes p { margin: 0 0 8px; max-width: 1100px; }
 #notes b { color: #fff; }
+body.pv { background: #0c160e; } body.pv #stage { left: 31vw; top: 36vh; } body.pv #notes, body.pv #hud, body.pv #progress { display: none !important; }
+#pv { position: fixed; left: 62vw; right: 0; top: 0; bottom: 0; background: #0c160e; color: #eef3ec; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; z-index: 30; border-left: 3px solid var(--gold-2); }
+.pv-top { display: flex; gap: 20px; align-items: center; font: 900 40px var(--head); } #pvTime { color: var(--gold-2); } #pvClock { opacity: .7; font-size: 28px; }
+.pv-top button { margin-left: auto; font: 700 14px var(--head); padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; cursor: pointer; }
+#pvPos { font: 800 18px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-2); }
+#pvNext { font: 500 19px/1.4 var(--body); color: #cfe0cf; border-left: 4px solid var(--gold-2); padding-left: 12px; } #pvNext b { color: #fff; }
+#pvNotes { flex: 1; overflow: auto; font: 400 25px/1.5 var(--body); } #pvNotes b { color: #fff; } #pvNotes h6 { margin: 0 0 10px; font: 800 14px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); } #pvNotes p { margin: 0; }
+.pv-btns { display: flex; gap: 12px; } .pv-btns button { flex: 1; font: 900 24px var(--head); padding: 16px; border-radius: 12px; border: 0; background: var(--gold-2); color: #10220f; cursor: pointer; } .pv-btns button:first-child { flex: .5; background: rgba(255,255,255,.15); color: #fff; }
+.pv-help { font: 400 13px/1.4 var(--body); opacity: .55; }
 #grid { position: fixed; inset: 0; z-index: 30; background: rgba(8,16,10,.96); color: #fff; overflow: auto; display: none; padding: 34px 40px 80px; font-family: var(--body); }
 body.grid-on #grid { display: block; }
 #grid h2 { font: 900 34px var(--head); margin: 0 0 4px; letter-spacing: -.02em; }
@@ -235,7 +244,7 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 </div>
 <div id="notes"></div>
 <div id="grid"></div>
-<div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound</span></div></div>
+<div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
 <script src="../data.js"></script>
 <script src="../africa.js"></script>
@@ -269,27 +278,38 @@ for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).pus
 const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
-const ROUNDS = [
+const ROUNDS = [ // fact-checked 29 Nov 2026: each country has a fun fact and a "brag" fact; overclaims reworded (see notes per round)
   { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
-    clues: ["Locals call it “Le Continent”.", "Rainforest, savannah, mountains, coast, and hundreds of languages, all in one country."] },
-  { c: "Egypt", fmt: "number", region: "North Africa", num: 7000, unit: "years", line: "of recorded history, one of the oldest continuous civilisations on Earth." },
-  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "Its great lake runs 365 miles north to south, so people call it the “Calendar Lake”." },
-  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 80, pre: "70–", unit: "%", line: "of the world’s crude gum arabic exports, the stuff that keeps your soft drinks and sweets stable." },
+    clues: ["Rainforest, savannah, mountains, coast and 250+ languages, all in one country.", "One of the world’s top five cocoa producers."] },
+  { c: "Egypt", fmt: "number", region: "North Africa", num: 5000, pre: "", unit: "years", line: "of recorded history. Today it runs the canal that, in normal years, carries about 12% of world trade." },
+  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "Its great lake is about 365 miles long and 52 wide: the “Calendar Lake”. It also opened Africa’s first humanitarian drone-testing corridor." },
+  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 70, pre: "~", unit: "%", line: "of the world’s gum arabic came from here before its war: the ingredient that keeps soft drinks and sweets stable." },
   { c: "Ethiopia", fmt: "clues", region: "East Africa",
-    clues: ["Its calendar has 13 months.", "New Year falls on 11 September, and it’s currently the year 2019 there.", "In 2024 it became the first country in Africa to ban imports of new petrol and diesel cars."] },
+    clues: ["Its calendar has 13 months.", "New Year falls in September, and right now it’s only 2019 there.", "In 2024 it became the first country to ban imports of private petrol and diesel cars."] },
   { c: "Ghana", fmt: "clues", region: "West Africa",
-    clues: ["It had emojis before phones did.", "Its Adinkra symbols each pack a whole proverb into a single image."] },
+    clues: ["It had emojis before phones did: its Adinkra symbols pack a whole proverb into one image.", "Africa’s largest gold producer."] },
   { c: "Morocco", fmt: "clues", region: "North Africa",
-    clues: ["Goats here climb the argan tree, which grows naturally nowhere else on Earth.", "The oldest known Homo sapiens fossils were found here, at Mount Irhoud.", "Hospitality is poured from high above the glass: sweet green mint tea, often called “Berber whiskey”."] },
+    clues: ["Goats climb its argan trees, which grow wild almost nowhere else on Earth.", "Africa’s biggest car exporter: vehicles are now its number-one export.", "The oldest known Homo sapiens fossils were found here, at Jebel Irhoud."] },
   { c: "Tanzania", fmt: "beat", region: "East Africa",
-    clues: ["The only place on Earth where tanzanite, a rare blue-violet gem, is mined commercially.", "Birthplace of Singeli: music at 200–300+ beats per minute. That’s the pulse you’re seeing."] },
+    clues: ["The only place on Earth where tanzanite, a rare blue-violet gem, is mined.", "Birthplace of Singeli: music at up to 300 beats per minute. That’s the pulse you’re seeing."] },
   { c: "Uganda", fmt: "clues", region: "East Africa",
-    clues: ["It makes a fabric from tree bark. You see a tree; they see cloth.", "It’s home to the source of the River Nile."] },
+    clues: ["It makes a fabric from tree bark, a craft UNESCO protects. You see a tree; they see cloth.", "Home to the Nile’s famous source, where it flows out of Lake Victoria.", "Africa’s largest robusta coffee producer."] },
   { c: "Kenya", fmt: "rapid", region: "East Africa",
-    clues: ["Turkana Boy, one of the most complete early-human skeletons, was found here.", "Ol Pejeta is home to the last two northern white rhinos on Earth.", "Lake Turkana is the world’s largest permanent desert lake."] },
+    clues: ["Turkana Boy, one of the most complete early-human skeletons, was found here.", "It pioneered mobile money: M-Pesa let millions pay by text message from 2007.", "Lake Turkana is the world’s largest permanent desert lake."] },
   { c: "Nigeria", fmt: "clues", region: "West Africa",
-    clues: ["The ancient Walls of Benin were four times longer than the Great Wall of China.", "One of the highest twin-birth rates in the world.", "Half of its people are 19 or younger."] },
+    clues: ["Its medieval earthworks, about 16,000 km, are the longest ever built before machines (Guinness).", "Its film industry, Nollywood, makes more films than Hollywood.", "One of the highest twin-birth rates in the world."] },
 ];
+const FACTNOTE = {
+  Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
+  Egypt: "“7,000 years” is a tourism slogan; writing starts c. 3200 BCE, so 5,000+. Suez share is for normal years (Red Sea attacks cut traffic in 2024–25).",
+  Malawi: "Britannica gives ~360 miles; the nickname comes from ~365 × 52 miles. Drone corridor: UNICEF 2017.",
+  Sudan: "Pre-war share (~70%); exports fell sharply after 2023. Say it lightly.",
+  Ethiopia: "Year 2019 is correct on 4 Dec 2026. The ban covers private non-electric cars and was the first anywhere.",
+  Morocco: "Argan also grows wild in a pocket of south-west Algeria, hence “almost”. Vehicles ≈ a third of exports.",
+  Uganda: "The most distant Nile headwaters are in Rwanda/Burundi, hence “famous source”. Barkcloth: UNESCO intangible heritage.",
+  Kenya: "Doc’s Olduvai fact is Tanzanian, so Turkana Boy is used. Rhino fact swapped for M-Pesa (brag, less cliché).",
+  Nigeria: "“Four times the Great Wall” is outdated (Great Wall re-measured at 21,196 km); this uses the Guinness record instead. Twins: Igbo-Ora. Nollywood: by number of films (UNESCO).",
+};
 const SECS = ["Welcome", "Introduction", "The Game", "Who we are", "What we offer", "Business culture", "Why we take part", "What we expect", "Outro"];
 
 /* ================= helpers ================= */
@@ -598,7 +618,7 @@ ROUNDS.forEach((R, ri) => {
       if (s === reveal) { ding(); }
       countUp(el);
     },
-    notes: `<b>${esc(R.c)} round.</b> Click 1 shows all the facts. Click 2 starts the 5-second “guess” ring and a blank map; let the room shout answers. Click 3 reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${R.c === "Kenya" ? " <i>Note: the doc said “first known man, from Olduvai”; Olduvai is in Tanzania, so this uses Turkana Boy (found in Kenya).</i>" : ""}${R.c === "Nigeria" ? " <i>Twin-birth figure in the doc (158 per 1,000) refers to Igbo-Ora, so the slide says “one of the highest”.</i>" : ""}` });
+    notes: `<b>${esc(R.c)} round.</b> Click 1 shows all the facts. Click 2 starts the 5-second “guess” ring and a blank map; let the room shout answers. Click 3 reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${FACTNOTE[R.c] ? ` <i>Fact-check (29 Nov): ${FACTNOTE[R.c]}</i>` : ""}` });
 
   // fellows of this country: up to 4 per slide (doc); small groups reveal one by one, big groups all together
   const fs = byCountry[R.c] || [], chunks = [];
@@ -1203,7 +1223,18 @@ function fxLoop(now = 0) {
 
 /* ================= navigation ================= */
 let idx = 0, step = 0, started = false;
-function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; }
+// Presenter view (29 Nov, GIZ asked for a teleprompter): press P on the audience screen to open /deck/?presenter in a second window.
+// Both windows stay in step through a BroadcastChannel, so a clicker on either one drives both. Works offline, same computer.
+const PVIEW = /[?&]presenter/.test(location.search);
+const BCH = "BroadcastChannel" in window ? new BroadcastChannel("ak15-deck") : null;
+if (BCH) BCH.onmessage = (e) => { const m = e.data || {}; if (m.t !== "nav") return; if (!started) begin();
+  if (m.i === idx && m.s === step) return; const sound = !PVIEW && idx === 0 && m.i === 0 && m.s === 1 && step === 0; go(m.i, m.s); if (sound) deepNote(); };
+let pvT0 = Date.now();
+function pvUpdate() { if (!PVIEW) return; const sl = S[idx], nx = S[idx + 1];
+  document.getElementById("pvPos").textContent = `Slide ${idx + 1} / ${S.length}${sl.steps ? ` · click ${step}/${sl.steps}` : ""}`;
+  document.getElementById("pvNext").innerHTML = step < (sl.steps || 0) ? `<b>Next click:</b> ${step + 1} of ${sl.steps} on this slide` : nx ? `<b>Next slide:</b> ${idx + 2}. ${esc(nx.title)}` : "<b>End of the deck.</b>";
+  document.getElementById("pvNotes").innerHTML = `<h6>${esc(SECS[sl.sec])} · ${idx + 1}. ${esc(sl.title)}</h6><p>${sl.notes || ""}</p>`; }
+function fit() { const k = PVIEW ? Math.min(innerWidth * 0.6 / 1920, innerHeight * 0.62 / 1080) : Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; }
 addEventListener("resize", fit); fit();
 function applyStep(sl, s, fromEnter) {
   sl.el.querySelectorAll("[data-s]").forEach((e) => e.classList.toggle("on", s >= +e.dataset.s));
@@ -1237,8 +1268,10 @@ function ui() {
   document.getElementById("notes").innerHTML = `<h6>${esc(SECS[sl.sec])} · ${idx + 1}. ${esc(sl.title)}</h6><p>${sl.notes || ""}</p>`;
   history.replaceState(null, "", `#${idx + 1}${step ? "." + step : ""}`);
   document.querySelectorAll("#grid button[data-i]").forEach((b) => b.classList.toggle("cur", +b.dataset.i === idx));
+  if (BCH) BCH.postMessage({ t: "nav", i: idx, s: step });
+  pvUpdate();
 }
-function begin() { started = true; document.getElementById("start").remove(); try { ac().resume(); } catch (e) {} }
+function begin() { if (started) return; started = true; document.getElementById("start")?.remove(); try { ac().resume(); } catch (e) {} }
 // grid of all slides
 (() => {
   let h = `<h2>All slides</h2><p class="help">Click a slide to jump to it. G or Esc closes this.</p>`;
@@ -1261,6 +1294,7 @@ addEventListener("keydown", (e) => {
   else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace") { e.preventDefault(); prev(); }
   else if (k === "Home") go(0); else if (k === "End") go(S.length - 1);
   else if (k === "f" || k === "F") fs();
+  else if ((k === "p" || k === "P") && !PVIEW) window.open(location.pathname + "?presenter" + location.hash, "ak15-presenter", "width=1400,height=860");
   else if (k === "n" || k === "N") toggle("notes-on");
   else if (k === "g" || k === "G") toggle("grid-on");
   else if (k === "m" || k === "M") mute();
@@ -1278,7 +1312,16 @@ addEventListener("touchend", (e) => { if (tx0 == null) return; const dx = e.chan
 const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
 const qs = new URLSearchParams(location.search);
 if (qs.has("notes")) document.body.classList.add("presenter"); // presenter view: /deck/?notes
-if (m || qs.has("nostart")) { begin(); go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0); } else go(0, 0);
+if (PVIEW) {
+  document.body.classList.add("pv", "presenter"); muted = true; document.title = "Presenter view · AK15";
+  const p = document.createElement("div"); p.id = "pv";
+  p.innerHTML = `<div class="pv-top"><span id="pvTime">00:00</span><span id="pvClock"></span><button data-pv="reset">Reset timer</button></div><div id="pvPos"></div><div id="pvNext"></div><div id="pvNotes"></div><div class="pv-btns"><button data-pv="prev">◀ Back</button><button data-pv="next">Next ▶</button></div><div class="pv-help">Keep this window on your laptop and the deck on the projector. Clicker, arrows or these buttons move both. Notes never show on the projector.</div>`;
+  document.body.appendChild(p); fit();
+  p.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.pv; if (a === "next") next(); if (a === "prev") prev(); if (a === "reset") pvT0 = Date.now(); });
+  const tick = () => { const t = Math.floor((Date.now() - pvT0) / 1000); document.getElementById("pvTime").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; document.getElementById("pvClock").textContent = new Date().toTimeString().slice(0, 5); };
+  tick(); setInterval(tick, 1000);
+}
+if (m || qs.has("nostart") || PVIEW) { begin(); go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0); } else go(0, 0);
 // /deck/?check&still : walks every slide at its last step and lists text that leaves the slide, hits the footer, or spills out of a card
 if (qs.has("check")) setTimeout(() => {
   const out = [], sr = stage.getBoundingClientRect(), k = sr.width / 1920;
