@@ -782,42 +782,74 @@ add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", step
   onEnter(el) { el.classList.remove("on-arcs"); setTimeout(() => el.classList.add("on-arcs"), 300); },
   notes: `<b>Daphine / David.</b> One bridge per country, thicker where more fellows come from; dots of green and gold travel both ways. Click 1: <b>Mutual exchange</b>: knowledge, business and ideas, travelling in both directions. Click 2: <b>32 bridges</b> between Germany and Africa (the number of fellows per country appears) and the six host companies. Click 3: <b>“That is what we offer.”</b>` });
 
-/* ---------- 5 · Business culture (Mwai) ---------- */
-add({ sec: 5, title: "Business culture: understand the room", cls: "dark", steps: 2,
-  html: () => `<canvas class="fx" data-fx="dust"></canvas>
-    <div class="abs" style="left:110px;top:200px;width:1500px">
-      <div class="kick in">Business culture in Africa</div>
-      <div class="h m in" style="--d:.25s;margin-top:24px">Imagine you’re a German company entering an African market.</div>
-      <div class="lead" data-s="1" style="margin-top:44px;max-width:1300px">You’ve done the research. You’ve booked the meeting. You open your laptop and expect to leave with a signed agreement.</div>
-      <div class="h m" data-s="2" style="margin-top:50px;color:var(--gold-2)">Have you understood the room you’re walking into?</div>
-    </div>${sec(5)}${brand()}`,
-  notes: `<b>Mwai:</b> “Let me start with a question. Imagine you’re a German company looking to enter an African market… But there’s one small problem. Have you understood the room you’re walking into? Because in many African business environments, doing business isn’t just about what you know… It’s also about who you know, how you build trust and how well you understand the context.”` });
+/* ---------- 5 · Business culture (Mwai; rebuilt 29 Nov to the doc: editorial, bold type, negative space, one idea per beat) ---------- */
+const BC_CSS = `<style>.bc-k{font:800 22px var(--head);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.bc-h{font:900 92px/0.98 var(--head);letter-spacing:-.045em;color:var(--green-2)}.dark .bc-h{color:#fff}
+.bc-tick{display:flex;gap:18px;align-items:center;font:700 34px var(--head);color:var(--green-2);margin-top:18px}.bc-tick i{width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 26px var(--head);font-style:normal}
+.meet *{fill:none;stroke:var(--green-2);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.meet .fill{fill:#fff}.meet .gold{stroke:var(--gold);stroke-dasharray:8 10}.meet text{fill:var(--gold);stroke:none;font:700 15px var(--head);letter-spacing:.1em}
+.bcl{list-style:none;margin:0;padding:0}.bcl li{padding:12px 0 14px;border-top:2px solid rgba(23,59,32,.12);transition:opacity .5s}.bcl li h4{margin:0;font:900 34px var(--head);letter-spacing:-.025em;color:var(--green-2)}.bcl li p{margin:6px 0 0;font:500 21px/1.32 var(--body);color:var(--ink-2)}
+.bcl li.past{opacity:.35}.bcl li .n{font:800 16px var(--head);color:var(--gold);letter-spacing:.12em;margin-bottom:2px}
+.bcv{position:absolute;left:1060px;top:180px;width:760px;height:760px}.bcv>div{position:absolute;inset:0;display:grid;place-items:center}
+.bcv svg *{vector-effect:non-scaling-stroke}.bcv .lbl{font:800 26px var(--head);fill:var(--green-2)}.bcv .sub{font:600 20px var(--body);fill:var(--ink-2)}
+.bubble{background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(23,59,32,.1);padding:18px 30px;font:800 40px var(--head);color:var(--green-2);display:inline-block}</style>`;
 
-add({ sec: 5, title: "A good proposal gets you in the room", cls: "", steps: 6,
-  html: () => {
-    const P = [["Relationships & trust", "Who you know. Who introduces you. Who trusts you."], ["Hierarchy & decisions", "Who decides? Who influences? Who needs to be involved?"], ["Time & negotiation", "Different timelines, processes and expectations. The first price isn’t always the final price."], ["Informal & digital economies", "How people actually earn, spend, trade and pay. Often mobile-first."], ["Language & context", "Africa is not one market. Listen before you assume."], ["Pricing & purchasing power", "Understand what customers value and what they can afford. Offer different price points."]];
-    return `<div class="abs" style="left:110px;top:100px;width:1700px">
-      <div class="kick in">Business culture in Africa</div>
-      <div class="h m g in" style="--d:.2s;margin-top:20px">A good proposal gets you in the room.</div>
-      <div class="h s in" style="--d:.4s;margin-top:12px;color:var(--gold)">Understanding the room gets you further.</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:40px 60px;margin-top:56px">
-        ${P.map((p, i) => `<div class="pillar" data-s="${i + 1}"><h4>${p[0]}</h4><p>${p[1]}</p></div>`).join("")}
-      </div></div>${sec(5)}${brand()}`; },
-  notes: `<b>Mwai:</b> five points, one per click. First, relationships matter, a lot (“sometimes that scenic route is the fastest way to get somewhere”). Second, understand the hierarchy (“don’t assume the most enthusiastic person in the room has the final say!”). Third, time and negotiation. Fourth, Africa’s informal and digital economies. Finally, language and context.` });
+const MEETING = `<svg class="meet" viewBox="0 0 700 520" width="760" height="565">
+  <rect x="200" y="95" width="70" height="40" rx="14" class="fill"/><rect x="315" y="95" width="70" height="40" rx="14" class="fill"/><rect x="430" y="95" width="70" height="40" rx="14" class="fill"/>
+  <rect x="200" y="385" width="70" height="40" rx="14" class="fill"/><rect x="315" y="385" width="70" height="40" rx="14" class="fill"/><rect x="430" y="385" width="70" height="40" rx="14" class="fill"/>
+  <rect x="100" y="225" width="40" height="70" rx="14" class="fill"/><rect x="560" y="225" width="40" height="70" rx="14" class="fill"/>
+  <rect x="160" y="150" width="380" height="220" rx="34" class="fill"/>
+  <path d="M205 300 h110 l-12 -62 h-86 z" class="fill"/><path d="M190 300 h140" /><path d="M228 252 h60 M228 268 h40"/>
+  <rect x="380" y="185" width="90" height="118" rx="6" class="fill" transform="rotate(8 425 244)"/><path d="M392 215 h55 M392 232 h62 M392 249 h40" transform="rotate(8 425 244)"/>
+  <path d="M396 286 h58" class="gold" transform="rotate(8 425 244)"/><text x="390" y="330" transform="rotate(8 425 244)">SIGN HERE</text>
+  <circle cx="490" cy="330" r="15" class="fill"/><circle cx="250" cy="185" r="15" class="fill"/></svg>`;
 
-add({ sec: 5, title: "One continent. Many business realities.", cls: "cream", steps: 3,
-  html: () => `<div class="panel-l" style="width:620px;background:var(--green-2)"></div>
-    <div class="abs" style="left:80px;top:140px;width:480px;color:#fff"><div class="kick" style="color:var(--gold-2)">Beyond the numbers</div><div class="h m in" style="margin-top:20px">Listen.<br>Understand.<br><span style="color:var(--gold-2)">Adapt.</span></div></div>
-    <div class="abs" style="left:720px;top:130px;width:1100px">
-      <div class="h m g in">One continent.</div><div class="h m in" style="--d:.2s;color:var(--gold)">Many business realities.</div>
-      <div style="display:flex;gap:90px;margin-top:80px">
-        <div data-s="1"><div class="stat"><span data-count="85" data-pre="" data-suf="%+">0</span></div><div class="stat-l">of employment in Africa is informal<br><small>Source: International Labour Organization</small></div></div>
-        <div data-s="2"><div class="stat"><span data-count="1" data-suf=" bn+">0</span></div><div class="stat-l">registered mobile money accounts in Sub-Saharan Africa (2024)<br><small>Source: GSMA</small></div></div>
-      </div>
-      <div class="h s" data-s="3" style="margin-top:70px">Different contexts. <span class="g">Shared opportunities.</span></div>
-    </div>${sec(5)}${brand()}`,
-  onStep(el) { countUp(el); },
-  notes: `<b>Mwai:</b> “According to the International Labour Organization, more than 85% of employment in Africa is informal… According to the GSMA, Sub-Saharan Africa had more than one billion registered mobile money accounts in 2024. Think about that for a moment… And this is where we, as AFRIKA KOMMT! fellows, have an opportunity to contribute… successful international collaboration isn’t about expecting everyone to do business the same way. It’s about understanding each other well enough to do business together.”` });
+add({ sec: 5, title: "Business culture in Africa: understand the room", cls: "cream", steps: 2,
+  html: () => `${BC_CSS}<div class="abs" style="left:110px;top:150px;width:880px">
+      <div class="bc-k in">Business culture in Africa</div>
+      <div class="bc-h in" style="--d:.2s;margin-top:26px;font-size:78px">Imagine you’re a German company entering the African market.</div>
+      <div data-s="1" style="margin-top:50px"><div class="bc-tick"><i>✓</i>Market research</div><div class="bc-tick" style="margin-top:14px"><i>✓</i>Business proposal</div>
+        <div class="lead" style="margin-top:28px">You expect to leave with a signed agreement.</div></div>
+    </div>
+    <div class="abs in" style="--d:.3s;left:1040px;top:200px">${MEETING}</div>
+    <div class="abs" data-s="2" style="left:110px;top:800px;width:1700px"><div class="bc-h" style="color:var(--gold);font-size:66px">Have you understood the room you’re walking into?</div></div>${sec(5)}${brand()}`,
+  notes: `<b>Mwai:</b> “Let me start with a question. Imagine you’re a German company looking to enter an African market. You’ve done your market research, you’ve identified your potential customers, you’ve prepared your proposal, and you’ve booked a meeting.” <i>Click:</i> “You arrive, open your laptop, get straight to business and expect to leave with a signed agreement.” <i>Click:</i> “But there’s one small problem. Have you understood the room you’re walking into? Because in many African business environments, doing business isn’t just about what you know, what you’re selling or even how good your proposal is. It’s also about who you know, how you build trust and how well you understand the context.”` });
+
+const BC5 = [
+  ["Relationships & trust", "Who you know. Who introduces you. Who trusts you."],
+  ["Hierarchy & decisions", "Who decides? Who influences? Who needs to be involved?"],
+  ["Time & negotiation", "Different timelines, processes and expectations. The first price isn’t always the final price."],
+  ["Informal & digital economies", "How people actually earn, spend, trade and pay. Often mobile-first."],
+  ["Language & context", "Meaning, tone, respect and expressions follow local norms."],
+];
+const BCV = [
+  `<svg viewBox="0 0 760 520" width="760" height="520"><path d="M120 300 Q250 150 380 300 T640 300" fill="none" stroke="var(--gold)" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>${[[120, "You"], [380, "Who introduces you"], [640, "Who trusts you"]].map(([x, t], i) => `<circle cx="${x}" cy="300" r="${i === 2 ? 62 : 48}" fill="${i === 2 ? "var(--green)" : "#fff"}" stroke="var(--green)" stroke-width="5"/><text x="${x}" y="${i ? 410 : 400}" text-anchor="middle" class="lbl">${t}</text>`).join("")}</svg>`,
+  `<svg viewBox="0 0 760 560" width="760" height="560">${[[380, 110, 1], [230, 280, 0], [530, 280, 0], [140, 440, 2], [300, 440, 2], [460, 440, 2], [620, 440, 2]].map(([x, y, k]) => `<line x1="380" y1="110" x2="${x}" y2="${y}" stroke="rgba(23,59,32,.18)" stroke-width="3"/>`).join("")}${[[380, 110, 1], [230, 280, 0], [530, 280, 0], [140, 440, 2], [300, 440, 2], [460, 440, 2], [620, 440, 2]].map(([x, y, k]) => `<circle cx="${x}" cy="${y}" r="${k === 1 ? 52 : 38}" fill="${k === 1 ? "var(--gold)" : k === 0 ? "var(--green)" : "#fff"}" stroke="var(--green)" stroke-width="4"/>`).join("")}<text x="460" y="120" class="lbl">Decides</text><text x="600" y="290" class="lbl">Influences</text><text x="380" y="530" text-anchor="middle" class="lbl">Needs to be involved</text></svg>`,
+  `<div style="text-align:center">${[["€100", 1], ["€85", 1], ["€78", 0]].map(([v, x], i) => `<div style="font:900 ${110 - i * 6}px/1.05 var(--head);letter-spacing:-.04em;color:${x ? "rgba(23,59,32,.3)" : "var(--green)"};${x ? "text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--gold)" : ""}">${v}</div>`).join("")}<div class="lead" style="margin-top:24px">The first price isn’t always the final price.</div></div>`,
+  `<div style="display:grid;gap:56px"><div><div class="stat"><span data-count="85" data-suf="%+">0</span></div><div class="stat-l">of employment in Africa is informal<br><small style="opacity:.7">Source: International Labour Organization</small></div></div><div><div class="stat"><span data-count="1" data-suf=" bn+">0</span></div><div class="stat-l">registered mobile money accounts in Sub-Saharan Africa (2024)<br><small style="opacity:.7">Source: GSMA</small></div></div></div>`,
+  `<div style="display:grid;gap:26px;justify-items:start;width:640px">${["Karibu", "Ẹ káàbọ̀", "Bienvenue", "أهلاً وسهلاً", "Akwaaba"].map((w, i) => `<span class="bubble" style="margin-left:${[0, 180, 60, 240, 110][i]}px${i === 3 ? ";direction:rtl" : ""}">${w}</span>`).join("")}<div class="lead" style="margin-top:10px">Same welcome. Different words, tone and rules.</div></div>`,
+];
+add({ sec: 5, title: "One continent. Many business realities.", cls: "", steps: 5,
+  html: () => `${BC_CSS}<div class="abs" style="left:110px;top:70px;width:1700px"><div class="bc-k in">Business culture in Africa</div><div class="bc-h in" style="--d:.2s;margin-top:16px;font-size:70px">One continent. <span style="color:var(--gold)">Many business realities.</span></div></div>
+    <ul class="bcl abs" style="left:110px;top:230px;width:860px">${BC5.map((x, i) => `<li data-s="${i + 1}" data-i="${i + 1}"><div class="n">0${i + 1}</div><h4>${x[0]}</h4><p>${x[1]}</p></li>`).join("")}</ul>
+    <div class="bcv">${BCV.map((v, i) => `<div data-s="${i + 1}" data-x="${i + 2}">${v}</div>`).join("")}</div>${sec(5)}${brand()}`,
+  onStep(el, s) { el.querySelectorAll(".bcl li").forEach((li) => li.classList.toggle("past", +li.dataset.i < s)); countUp(el); },
+  notes: `<b>Mwai:</b> one point per click; the right side shows only that point.<br>1 · <b>Relationships matter. A lot.</b> “Before getting into the numbers… people may want to know who you are, who introduced you, and whether you’re someone they can trust. Sometimes that scenic route is actually the fastest way to get somewhere.”<br>2 · <b>Understand the hierarchy.</b> “Don’t assume that the person you’re speaking to has the final say, even if they’re the most enthusiastic person in the room!”<br>3 · <b>Time and negotiation.</b> “If you’ve ever been to an African marketplace, you know that the first price isn’t necessarily the final price!” Pricing, purchasing power, different price points.<br>4 · <b>Informal and digital economies.</b> “According to the ILO, more than 85% of employment in Africa is informal… According to the GSMA, Sub-Saharan Africa had more than one billion registered mobile money accounts in 2024. A mobile-first approach may not simply be a nice feature. It could be essential.”<br>5 · <b>Language and context.</b> “Africa is not one market. It is not one culture, one language or one way of doing business.”` });
+
+const BC4 = [["Morocco", "North Africa"], ["Nigeria", "West Africa"], ["Kenya", "East Africa"], ["Malawi", "Southern Africa"]];
+add({ sec: 5, title: "Africa is not one market. Listen. Understand. Adapt.", cls: "dark", steps: 2,
+  html: () => { const W = 620, H = 680, L = 1180, T = 230, p = proj(W, H, 10);
+    const lab = BC4.map(([c, r], i) => { const [x, y] = p(CENTER_FIX[c]); const lx = c === "Nigeria" ? L - 300 : L + x + (c === "Morocco" ? -330 : 60), ly = T + y - 30; return (c === "Nigeria" ? `<div class="abs" data-s="1" style="--d:${(i * .35).toFixed(2)}s;left:${(L - 20).toFixed(0)}px;top:${(T + y).toFixed(0)}px;width:${(x + 20).toFixed(0)}px;height:2px;background:var(--gold-2)"></div>` : "") + `<div class="abs" data-s="1" style="--d:${(i * .35).toFixed(2)}s;left:${lx.toFixed(0)}px;top:${ly.toFixed(0)}px;width:270px;${c === "Morocco" || c === "Nigeria" ? "text-align:right" : ""}"><div style="font:900 34px var(--head);color:#fff">${c}</div><div style="font:700 18px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)">${r}</div></div>`; }).join("");
+    const ring = fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f, i, A) => { const t = i / (A.length - 1), x = 260 + t * 1400, y = 900 - Math.sin(t * Math.PI) * 190; return `<div class="ofimg" style="position:absolute;left:${(x - 28).toFixed(0)}px;top:${(y - 28).toFixed(0)}px;width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid var(--gold-2);background:var(--green-3);transition-delay:${(i * .03).toFixed(2)}s">${photo(f)}</div>`; }).join("");
+    return `${BC_CSS}<div class="abs" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px" data-x="2">${mapSVG({ w: W, h: H, hl: [] })}</div>
+    <div class="abs" data-s="1" data-x="2" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">${mapSVG({ w: W, h: H, hl: BC4.map((x) => x[0]) })}</div>
+    <div data-x="2">${lab}</div>
+    <div class="abs" data-x="2" style="left:110px;top:230px;width:760px"><div class="bc-k in">Business culture in Africa</div><div class="bc-h in" style="--d:.2s;margin-top:24px;font-size:104px">Africa is not one market.</div>
+      <div class="lead" data-s="1" style="--d:1.2s;margin-top:40px;color:rgba(255,255,255,.85)">Not one culture, one language or one way of doing business. Even within one country, it changes by industry, place and organisation.</div></div>
+    <div class="abs" data-s="2" style="left:0;right:0;top:170px;text-align:center"><div class="bc-h" style="font-size:120px">Listen. Understand. <span style="color:var(--gold-2)">Adapt.</span></div>
+      <div class="lead" style="margin-top:30px;color:rgba(255,255,255,.85)">32 fellows, one bridge between German business and African markets.</div></div>
+    <div class="abs" data-s="2" style="left:0;top:0;width:1920px;height:1080px;pointer-events:none">${ring}
+      <div style="position:absolute;left:160px;top:950px;font:900 36px var(--head);color:#fff">Germany</div><div style="position:absolute;right:170px;top:950px;font:900 36px var(--head);color:#fff">Africa</div></div>${sec(5)}${brand()}`; },
+  notes: `<b>Mwai:</b> click 1 lights up four countries in four regions. “Africa is not one market. It is not one culture, one language or one way of doing business. The business environment in Malawi may look very different from that in Nigeria, Kenya or Morocco. Even within the same country, business practices can vary depending on the industry, location and organisation.” Click 2: <b>Listen. Understand. Adapt.</b> with the 32 fellows forming a bridge. “This is where we, as AFRIKA KOMMT! fellows, have an opportunity to contribute… We’re not here to suggest that we know everything about Africa. But we are here to help ask better questions, challenge assumptions and build bridges… Successful international collaboration isn’t about expecting everyone to do business the same way. It’s about understanding each other well enough to do business together.”` });
 
 /* ---------- 6 · Why we take part (Hannah) ---------- */
 add({ sec: 6, title: "Dreaming bigger: from seed to baobab", cls: "dark", steps: 4,
