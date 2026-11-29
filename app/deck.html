@@ -988,6 +988,48 @@ add({ sec: 8, title: "Danke", cls: "green", steps: 0,
   html: () => `<canvas class="fx" data-fx="dust"></canvas><div class="abs" style="left:0;right:0;top:300px;text-align:center"><div class="h xl in">Danke<span style="color:var(--gold-2)">!</span></div><div class="lead in" style="--d:.3s;margin-top:30px">Thank you · Asante · Ẹ ṣé · Shukran · Merci · Zikomo · Ameseginalehu</div><div class="h s in" style="--d:.5s;margin-top:60px;color:var(--gold-2)">AFRIKA KOMMT! 15</div></div>`,
   notes: `Close.` });
 
+/* ---------- End credits: a nod to film credits (29 Nov) ---------- */
+const STAR = [["The opening", ["F32", "F02"]], ["What we offer", ["F28", "F22"]], ["Business culture", ["F11"]], ["Why we take part", ["F24"]], ["What we expect", ["F10"]], ["The clinic under the baobab", ["F28"]]];
+const ROLL_S = 58; // seconds the roll takes; presenters walk back on stage while it runs. ?still&sy=-2000#<n> shows one frame of the roll
+add({ sec: 8, title: "End credits", cls: "black", steps: 1,
+  html: () => { const nm = (f) => `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <i>(${esc(f.goes)})</i>` : ""}`;
+    const cast = fellows.slice().sort((a, b) => a.full.localeCompare(b.full));
+    return `<style>
+      .roll{position:absolute;left:0;right:0;top:0;text-align:center;color:#fff;transform:translateY(300px)}
+      .slide.active .roll{animation:roll ${ROLL_S}s linear forwards}@keyframes roll{from{transform:translateY(300px)}to{transform:translateY(-100%)}}
+      .still .roll{animation:none!important;transform:translateY(var(--sy,0px))}
+      .roll .ck{font:800 22px var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);margin:150px 0 34px}
+      .roll .ln{display:grid;grid-template-columns:1fr 1fr;gap:40px;width:1240px;margin:0 auto 22px;align-items:center}
+      .roll .ln .r{text-align:right;font:500 26px var(--body);color:rgba(255,255,255,.62);font-style:italic}
+      .roll .ln .n{text-align:left;font:800 34px var(--head);display:flex;flex-direction:column;gap:6px}.roll i{font-style:normal;color:var(--gold-2);font-weight:600}
+      .roll .cast{display:grid;grid-template-columns:repeat(4,330px);gap:34px 30px;justify-content:center}
+      .roll .cast div{font:700 22px/1.25 var(--head)}.roll .cast .ofimg{width:110px;height:110px;margin:0 auto 12px;border-radius:50%;overflow:hidden}.roll .ofimg img{width:100%;height:100%;object-fit:cover}
+      .roll .big{font:900 120px/1 var(--head);letter-spacing:-.04em}.roll .t{font:600 30px/1.5 var(--body);color:rgba(255,255,255,.85)}.roll .sm{font:500 24px/1.6 var(--body);color:rgba(255,255,255,.6);font-style:italic}
+      .endcard{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;animation:none}
+      .slide.active .endcard{animation:ecin 1.2s ease ${ROLL_S - 2}s forwards}.endcard.on{opacity:1!important;animation:none!important}@keyframes ecin{to{opacity:1}}
+      .slide.active .endcard.on ~ .roll,.endcard.on + .roll{opacity:0;transition:opacity .6s}
+    </style>
+    <div class="endcard" data-s="1" style="transform:none"><div><div class="h l" style="color:#fff">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div></div></div>
+    <div class="roll">
+      <div class="ck" style="margin-top:0">AFRIKA KOMMT! 15 presents</div>
+      <div class="big">From Seed<br>to Baobab</div>
+      <div class="sm" style="margin-top:30px">a story in seven chapters, told by 32 fellows from 11 countries</div>
+      <div class="ck">Starring, in order of appearance</div>
+      ${STAR.map(([r, ids]) => `<div class="ln"><div class="r">${esc(r)}</div><div class="n">${ids.map((id) => `<span>${nm(FID(id))}</span>`).join("")}</div></div>`).join("")}
+      <div class="ck">The cast, in alphabetical order</div>
+      <div class="cast">${cast.map((f) => `<div><div class="ofimg">${photo(f)}</div>${nm(f)}</div>`).join("")}</div>
+      <div class="ck">Opening greetings performed live by</div><div class="t">fellows across the room, in nine languages</div>
+      <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
+      <div class="ck">Deck, website and visual effects</div><div class="t">${nm(FID("F09"))}</div>
+      <div class="ck">Host companies</div><div class="t">${HQ.map((h) => esc(h[0])).join(" · ")}</div>
+      <div class="ck">With thanks to</div><div class="t">the AFRIKA KOMMT! team · our managers and mentors<br>our German teachers · our families back home</div>
+      <div class="ck">Filmed on location in</div><div class="t">Germany</div><div class="sm">Weather supplied by Mother Nature. We need to talk.</div>
+      <div class="sm" style="margin-top:150px">No baobabs were harmed in the making of this presentation.<br>Sleep was, briefly.<br>Any resemblance to a PowerPoint is purely coincidental.</div>
+      <div style="height:600px"></div>
+    </div>`; },
+  onEnter(el) { const r = el.querySelector(".roll"), e = el.querySelector(".endcard"); const sy = new URLSearchParams(location.search).get("sy"); if (STILL && sy !== null) { r.style.setProperty("--sy", (+sy || 0) + "px"); e.style.display = "none"; } [r, e].forEach((x) => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }); },
+  notes: `<b>End credits.</b> The roll starts by itself and takes about a minute; the presenters walk back on stage while it runs, then everyone takes a bow. It ends on “AFRIKA KOMMT! 15 will return.” One click skips straight to that end card.` });
+
 /* ================= render ================= */
 S.forEach((sl, i) => {
   const el = document.createElement("section");
@@ -1118,7 +1160,7 @@ if (qs.has("check")) setTimeout(() => {
     go(i, sl.steps || 0);
     sl.el.querySelectorAll(".fcard,.ofcard,.oftile").forEach((c) => { if (c.scrollHeight > c.clientHeight + 2) out.push(`${i + 1}. ${sl.title}: card overflow (${c.querySelector("h3,h4,h5")?.textContent || ""})`); });
     sl.el.querySelectorAll("h1,h2,h3,h4,h5,p,span,li,.h,.lead,.kick,.fact,.role,.l,b").forEach((e) => {
-      if (!e.textContent.trim() || e.closest("svg,.brand,.secno") || getComputedStyle(e).visibility === "hidden") return;
+      if (!e.textContent.trim() || e.closest("svg,.brand,.secno,.roll") || getComputedStyle(e).visibility === "hidden") return;
       const r = e.getBoundingClientRect(); if (!r.width) return;
       const x1 = (r.right - sr.left) / k, y1 = (r.bottom - sr.top) / k, x0 = (r.left - sr.left) / k, y0 = (r.top - sr.top) / k;
       if (x1 > 1925 || y1 > 1000 || x0 < -5 || y0 < -5) out.push(`${i + 1}. ${sl.title}: "${e.textContent.trim().slice(0, 50)}" at y ${y0.toFixed(0)}-${y1.toFixed(0)}, x ${x0.toFixed(0)}-${x1.toFixed(0)}`);
