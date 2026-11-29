@@ -236,9 +236,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound</span></div></div>
 
-<script src="../data.js?v=mx23r2ab"></script>
-<script src="../africa.js?v=mx23r2ab"></script>
-<script src="facts.js?v=mx23r2ab"></script>
+<script src="../data.js?v=mx23ygxq"></script>
+<script src="../africa.js?v=mx23ygxq"></script>
+<script src="facts.js?v=mx23ygxq"></script>
 <script>
 (() => {
 "use strict";
@@ -915,67 +915,131 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     ${sec(6)}${brand()}`,
   notes: `<b>Hannah:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom). The map of Germany shows the six host companies at their headquarters with the number of fellows each hosts: SAP (Walldorf) 10, Boehringer Ingelheim (Ingelheim am Rhein) 8, Merck (Darmstadt) 5, B. Braun (Melsungen) 4, Bosch (Gerlingen, near Stuttgart) 3, ODDO BHF (Frankfurt am Main) 2, under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
 
-/* ---------- 7 · What we expect (Udoka) ---------- */
-add({ sec: 7, title: "What we expect: the roots", cls: "dark", steps: 1,
-  html: () => `<div class="abs" style="left:110px;top:150px;width:820px">
-      <div class="kick in">What we expect</div>
-      <div class="h l in" style="--d:.25s;margin-top:22px">These are<br>the <span style="color:var(--gold-2)">roots.</span></div>
-      <div class="lead" data-s="1" style="margin-top:50px">32 of us answered one question: <b style="color:#fff">what do you expect?</b></div>
-      <div data-s="1" style="--d:.2s;margin-top:30px;display:flex;flex-wrap:wrap;gap:14px">${["Professional growth", "Industry experience", "Leadership", "Networks", "Fresh perspectives"].map((x) => `<span class="chip">${x}</span>`).join("")}</div>
-    </div>
-    <div class="abs" style="left:900px;top:80px;width:1000px;height:900px">${baobabSVG({ id: "bbU1", w: 1000, h: 900 })}</div>
-    ${sec(7)}${brand()}`,
-  onEnter(el) { const s = el.querySelector("#bbU1"); s.dataset.p = 0.1; grow(s, 0.1); tweenGrow(s, 0.42, 2200); },
-  notes: `<b>Udoka:</b> “We’ve heard who we are… These are the roots… My name is Udoka… What do we expect?” One click shows the five themes.` });
+/* ---------- 7 · What we expect (Udoka; rebuilt 29 Nov from her brief: black, white and forest green; every reveal on click; no standalone 618 slide) ---------- */
+const WG = "#6cc08b"; // forest-green accent that reads on black
+const WE_CSS = `<style>.we-k{font:800 22px var(--head);letter-spacing:.24em;text-transform:uppercase;color:${WG}}
+.we-h{font:900 96px/1 var(--head);letter-spacing:-.045em;color:#fff}.we-h g,.we-h .g{color:${WG}}
+.cur{display:inline-block;width:.08em;height:.9em;background:${WG};margin-left:.08em;vertical-align:-.08em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.wq{transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}.wq.dim{opacity:.16;transform:translateY(-170px) scale(.72)}
+.ln-w path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ln-w .g{stroke:${WG}}
+.wind path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:4;stroke-linecap:round;stroke-dasharray:120 900;stroke-dashoffset:1020;opacity:0}.on-wind .wind path{opacity:1;animation:gust 2.2s linear infinite}@keyframes gust{to{stroke-dashoffset:0}}.still .wind path{animation:none;stroke-dashoffset:500}
+.leafy{opacity:0}.on-wind .leafy{opacity:1;animation:leafx 3s linear infinite}@keyframes leafx{from{transform:translate(0,0) rotate(0)}to{transform:translate(-900px,-120px) rotate(-540deg)}}.still .leafy{animation:none}
+</style>`;
+const typeIn = (el) => { if (!el) return; const t = el.dataset.type; clearInterval(el._ti); if (STILL) { el.textContent = t; return; } el.textContent = ""; let i = 0; el._ti = setInterval(() => { el.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(el._ti); }, 42); };
 
-add({ sec: 7, title: "Grow · Connect · Contribute", cls: "green", steps: 1,
-  html: () => `<div class="abs" style="left:0;right:0;top:150px;text-align:center">
-      <div class="kick in" style="color:var(--gold-2)">Three ambitions</div>
-      <div class="h xl in" style="--d:.25s;margin-top:26px;font-size:150px">Grow <span style="color:var(--gold-2)">·</span> Connect <span style="color:var(--gold-2)">·</span> Contribute</div>
-      <div data-s="1" style="margin-top:90px">
-        <div class="kick" style="color:var(--gold-2)">What your organisations told us matters</div>
-        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center">${["Expertise", "Opportunity", "Innovation", "Sustainability", "Impact"].map((x) => `<span class="chip" style="font-size:28px">${x}</span>`).join("")}</div>
-        <div class="h s" style="margin-top:56px">Mutual benefit, <span style="color:var(--gold-2)">great impact.</span></div>
-      </div>
-    </div>${sec(7)}${brand()}`,
-  notes: `<b>Udoka:</b> “We want to grow. We want to connect. And we want to contribute.” Click: the five themes from the organisations, and “mutual benefit, great impact”.` });
+add({ sec: 7, title: "How many times have things turned out as you expected?", cls: "black", steps: 1,
+  html: () => `${WE_CSS}<div class="abs wq" style="left:200px;right:200px;top:330px;text-align:center"><span class="we-h" style="font-size:80px;line-height:1.12" data-type="How many times in life have things turned out exactly as you expected?"></span><span class="cur" style="font-size:80px"></span></div>
+    <div class="abs" data-s="1" data-fx="blur" style="--d:.5s;left:150px;right:150px;top:480px;text-align:center"><div class="we-h" style="font-size:104px">WHAT WE <span class="g">EXPECT</span> IS NOT ALWAYS WHAT WE <span class="g">EXPERIENCE.</span></div></div>`,
+  onEnter(el) { typeIn(el.querySelector("[data-type]")); },
+  onStep(el, s) { el.querySelector(".wq").classList.toggle("dim", s >= 1); },
+  notes: `<b>Udoka.</b> Black screen; the question types itself in. Let the room reflect. <i>Click:</i> the question drops back and “What we expect is not always what we experience” appears.` });
 
-add({ sec: 7, title: "618", cls: "cream", steps: 0,
-  html: () => `<div class="abs" style="left:110px;top:170px;width:1700px">
-      <div class="kick in">Not just an aspiration</div>
-      <div class="bignum in" style="--d:.2s;margin-top:20px"><span data-count="618" data-dur="2200">0</span></div>
-      <div class="h m g in" style="--d:.4s;margin-top:10px">doctors, nurses and biomedical technicians</div>
-      <div class="lead in" style="--d:.6s;margin-top:30px">trained in eighteen months by an AFRIKA KOMMT! alumna who helped set up B. Braun in Ghana.</div>
-    </div>${sec(7)}${brand()}`,
-  onEnter(el) { countUp(el); },
-  notes: `<b>Udoka:</b> the 618 story. <i>To confirm with Udoka and Hannah: the alumna’s name (Akofa?) and the source for 618.</i>` });
+add({ sec: 7, title: "What do we expect?", cls: "", steps: 0,
+  html: () => `${WE_CSS}<div class="abs in" style="left:0;right:0;top:250px;text-align:center"><div class="we-k" style="color:var(--green);opacity:.55">Expect · Experience</div></div>
+    <div class="abs in" style="--d:.3s;left:0;right:0;top:360px;text-align:center"><div style="font:900 190px/1 var(--head);letter-spacing:-.05em;color:#111">What do we expect<span style="color:var(--green)">?</span></div></div>${sec(7)}`,
+  notes: `<b>Udoka:</b> introduces the expectations of the 32 fellows. The question stands alone.` });
 
-add({ sec: 7, title: "German excellence", cls: "dark", steps: 1,
-  html: () => `<div class="abs" style="left:110px;top:150px;width:1700px">
-      <div class="kick in">What we came to learn</div>
-      <div class="h xl in" style="--d:.25s;margin-top:22px">German <span style="color:var(--gold-2)">excellence.</span></div>
-      <div class="in" style="--d:.45s;margin-top:50px;display:flex;flex-wrap:wrap;gap:16px">${["High standards", "Innovation that becomes practical", "Strong systems", "Investment in people", "Built to last"].map((x) => `<span class="chip" style="font-size:28px">${x}</span>`).join("")}</div>
-      <div class="h m" data-s="1" style="margin-top:80px">Bring us into the rooms. <span style="color:var(--gold-2)">Give us real problems.</span> Challenge our thinking.</div>
-    </div>${sec(7)}${brand()}`,
-  notes: `<b>Udoka:</b> her late dad, a mechanical engineer who learned from German engineers… Click: “So we ask: bring us into the rooms. Give us real problems. Challenge our thinking.”` });
+const COLD = (calm) => `<svg class="ln-w" viewBox="0 0 900 640" width="900" height="640" style="overflow:visible">
+  <path d="M60 600 V120 H840 V600"/><path d="M60 120 L450 40 L840 120"/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${190 + i * 104} 160 V600"/>`).join("")}<path d="M330 600 V230 H570 V600" class="g"/><path d="M450 230 V600" class="g"/>
+  <text x="450" y="98" text-anchor="middle" style="fill:#fff;font:800 26px var(--head);letter-spacing:.3em">ANKUNFT · ARRIVALS</text>
+  ${[[150, 520, 70, 90], [250, 545, 55, 65], [640, 510, 75, 100], [745, 540, 55, 70]].map(([x, y, w, h]) => `<path d="M${x} ${y} h${w} v${h - 10} q0 10 -10 10 h${-w + 20} q-10 0 -10 -10 z"/><path d="M${x + w * .3} ${y} v-18 h${w * .4} v18"/>`).join("")}
+  ${calm ? `<circle cx="760" cy="40" r="34" class="g"/>` : `<g class="wind">${[180, 260, 330, 420, 500].map((y, i) => `<path d="M${980 - i * 40} ${y} C700 ${y - 60}, 420 ${y + 50}, -80 ${y - 20}" style="animation-delay:${(i * .35).toFixed(2)}s"/>`).join("")}</g>${[[860, 200], [900, 330], [840, 450]].map(([x, y], i) => `<path class="leafy g" d="M${x} ${y} q18 -18 36 0 q-18 18 -36 0z" style="animation-delay:${i * .8}s;transform-box:fill-box;transform-origin:center"/>`).join("")}`}</svg>`;
+add({ sec: 7, title: "The unexpected German cold", cls: "black", steps: 3,
+  html: () => `${WE_CSS}<div class="abs" style="left:880px;top:200px">${COLD(false)}</div>
+    <div class="abs" style="left:110px;top:150px;width:760px"><div class="we-k in">Day one</div><div class="we-h in" style="--d:.2s;margin-top:22px;font-size:80px">Day one in Germany.</div></div>
+    <div class="abs" data-s="2" data-fx="pop" style="left:110px;top:560px;width:800px"><div class="we-h" style="font-size:88px">FREEZING FROM DAY ONE?!</div></div>
+    <div class="abs" data-s="3" data-fx="pop" style="left:110px;top:780px;width:800px"><div class="we-h" style="font-size:60px;color:${WG}">MOTHER NATURE, WE NEED TO TALK!</div></div>`,
+  onStep(el, s) { el.classList.toggle("on-wind", s >= 1); },
+  notes: `<b>Udoka:</b> the joke about none of the 32 expecting to freeze from day one. Click 1: the wind picks up. Click 2: “Freezing from day one?!” Click 3 (Mother Nature): “Mother Nature, we need to talk!” <i>Line-art stand-in until a photo is chosen; no people are shown so no one is mistaken for a fellow.</i>` });
 
-add({ sec: 7, title: "Nobody nurtures a tree just to watch it grow", cls: "cream", steps: 0,
-  html: () => `<div class="abs" style="left:110px;top:170px;width:780px">
-      <div class="kick in">Lasting value</div>
-      <div class="h m g in" style="--d:.25s;margin-top:22px">Nobody nurtures a tree just to watch it grow.</div>
-      <div class="lead in" style="--d:.5s;margin-top:40px">We nurture it for the shade, the fruit, and the seeds of the next trees.</div>
-    </div>
-    <div class="abs" style="left:880px;top:60px;width:1000px;height:900px">${baobabSVG({ id: "bbU5", w: 1000, h: 900, fruits: 32 })}</div>
-    ${sec(7)}${brand()}`,
-  onEnter(el) { const s = el.querySelector("#bbU5"); s.dataset.p = 1; grow(s, 1, 1); },
-  notes: `<b>Udoka:</b> “Years from now, someone will ask: did this create lasting value?… Nobody nurtures a tree simply to watch it grow.”` });
+const WE5 = ["Professional growth", "Industry experience", "Leadership", "Networks", "Sustained impact"], WA3 = ["GROW", "CONNECT", "CONTRIBUTE"], WO5 = ["Expertise", "Opportunity", "Innovation", "Sustainability", "Impact"];
+add({ sec: 7, title: "Our expectations become three ambitions, and meet yours", cls: "", steps: 6,
+  html: () => `${WE_CSS}<style>
+    .wl{position:absolute;left:150px;top:0;width:820px;height:1080px;transform:translateX(450px);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.s3 .wl{transform:none}.s4 .wl{transform:translateX(50px)}
+    .wl .e{position:absolute;left:0;font:800 60px var(--head);letter-spacing:-.03em;color:#111;transition:all 1s cubic-bezier(.2,.8,.2,1)}
+    ${WE5.map((_, i) => `.wl .e${i}{top:${230 + i * 108}px}.s2 .wl .e${i}{top:${590 + i * 42}px;font-size:28px;color:#666}`).join("")}
+    .wl .a{position:absolute;left:0;font:900 112px/1 var(--head);letter-spacing:-.05em;color:#111}.wl .a:nth-of-type(odd){color:var(--green)}
+    .wr{position:absolute;left:1100px;top:0;width:700px;height:1080px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.s4 .wr{transform:translateX(-50px)}
+    .wr .o{position:absolute;left:0;font:800 56px var(--head);letter-spacing:-.03em;color:#111;transition:color .6s}
+    .s4 .wr .o,.s4 .wl .a{color:var(--green)}.glow{position:absolute;left:760px;top:180px;width:420px;height:620px;background:radial-gradient(closest-side,rgba(46,125,79,.28),transparent);opacity:0;transition:opacity 1s}.s4 .glow{opacity:1}
+    .links path{fill:none;stroke:var(--green);stroke-width:2;opacity:0;transition:opacity 1s}.s4 .links path{opacity:.45}</style>
+    <div class="glow"></div>
+    <svg class="abs links" style="left:0;top:0" width="1920" height="1080">${[0, 1, 2].flatMap((i) => [0, 1, 2, 3, 4].filter((j) => (i + j) % 2 === 0 || j === i + 1).map((j) => `<path d="M${(i === 2 ? 900 : 690) + 50} ${275 + i * 112} C960 ${275 + i * 112}, 960 ${420 + j * 90}, 1040 ${420 + j * 90}"/>`)).join("")}</svg>
+    <div class="wl"><div class="we-k" style="position:absolute;top:150px;color:var(--green)">Our expectations</div>
+      ${WE5.map((x, i) => `<div class="e e${i}" data-s="1" style="--d:${(i * .25).toFixed(2)}s">${x}</div>`).join("")}
+      ${WA3.map((x, i) => `<div class="a" data-s="2" style="--d:${(.6 + i * .3).toFixed(2)}s;top:${225 + i * 112}px">${x}</div>`).join("")}</div>
+    <div class="wr"><div class="we-k" data-s="3" style="position:absolute;top:330px;color:var(--green)">What our partner organisations value</div>
+      ${WO5.map((x, i) => `<div class="o" data-s="3" style="--d:${(.5 + i * .25).toFixed(2)}s;top:${385 + i * 90}px">${x}</div>`).join("")}</div>
+    <div class="abs" data-s="4" style="--d:.6s;left:0;right:0;top:850px;text-align:center;font:800 40px var(--head);letter-spacing:.06em;color:#111">THEY COMPLEMENT EACH OTHER.</div>
+    <div class="abs" style="left:0;right:0;top:920px;text-align:center;font:900 72px var(--head);letter-spacing:-.03em"><span class="t5" data-type="MUTUAL BENEFIT." style="color:#111"></span> <span class="t6" data-type="GREAT IMPACT." style="color:var(--green)"></span></div>${sec(7)}`,
+  onStep(el, s) { for (let k = 1; k <= 6; k++) el.classList.toggle("s" + k, s >= k);
+    [["t5", 5], ["t6", 6]].forEach(([c, k]) => { const e = el.querySelector("." + c); if (s >= k && !e.textContent) typeIn(e); if (s < k) { clearInterval(e._ti); e.textContent = ""; } }); },
+  notes: `<b>Udoka:</b> click 1: our five expectations (professional growth, industry experience, leadership, networks, sustained impact). Click 2 (“Beneath these different expectations, three ambitions stood out…”): they move into a supporting row and <b>Grow · Connect · Contribute</b> take over. Click 3: the composition moves left and <b>what our partner organisations value</b> appears: expertise, opportunity, innovation, sustainability, impact. Click 4 (“These are not competing expectations. They complement each other.”): the two sides move closer and connect. Click 5: “Mutual benefit.” Click 6: “Great impact.” While explaining, link expertise ↔ professional growth, innovation ↔ fresh perspectives, African markets ↔ connection and opportunity, lasting impact ↔ sustainability and contribution.` });
 
-add({ sec: 7, title: "A shared vision", cls: "green", steps: 1,
-  html: () => `<div class="abs" style="left:0;right:0;top:190px;text-align:center">
-      <div style="display:grid;gap:18px">${["Not one fellow.", "Not one company.", "Not one industry.", "Not one country."].map((x, i) => `<div class="h m in" style="--d:${0.2 + i * 0.25}s">${x}</div>`).join("")}</div>
-      <div class="h xl" data-s="1" data-fx="pop" style="margin-top:70px;color:var(--gold-2)">A shared vision.</div>
-    </div>${sec(7)}${brand()}`,
-  notes: `<b>Udoka:</b> “No one of us carries all of what is required…” Click: “That is what a shared vision looks like.” Hand over: “To bring it all together, let’s welcome David.”` });
+add({ sec: 7, title: "The story that planted a seed", cls: "black", steps: 2,
+  html: () => `${WE_CSS}<style>.seedmv{transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity .6s;transform:translate(0,0)}.s1 .seedmv{transform:translate(0,310px)}.idea{animation:idea 3.2s ease-in-out infinite}@keyframes idea{50%{transform:translateY(-12px)}}.still .idea{animation:none}</style>
+    <svg class="abs ln-w" style="left:360px;top:110px;overflow:visible" width="1200" height="660">
+      <path d="M600 470 Q470 420 330 450 V250 Q470 220 600 270 Q730 220 870 250 V450 Q730 420 600 470 Z"/><path d="M600 270 V470"/>${[0, 1, 2, 3].map((i) => `<path d="M370 ${290 + i * 36} Q470 ${270 + i * 36} 570 ${305 + i * 36} M630 ${305 + i * 36} Q730 ${270 + i * 36} 830 ${290 + i * 36}" style="stroke-width:2;opacity:.6"/>`).join("")}
+      <g class="idea" style="transform-box:fill-box"><circle cx="470" cy="120" r="44" class="g"/><path d="M470 90 v-12 M470 150 v12 M440 120 h-12 M500 120 h12 M449 99 l-9 -9 M491 141 l9 9 M491 99 l9 -9 M449 141 l-9 9" class="g"/></g>
+      <g class="idea" style="animation-delay:1s;transform-box:fill-box"><path d="M640 90 h90 l20 30 h20 v34 h-150 v-34 h20 z" class="g"/><circle cx="665" cy="158" r="12" class="g"/><circle cx="745" cy="158" r="12" class="g"/></g>
+      <path d="M200 620 H1000" style="stroke:rgba(255,255,255,.4)"/>
+      <g class="seedmv"><ellipse cx="600" cy="300" rx="16" ry="11" style="fill:${WG};stroke:none"/></g>
+      <g data-s="2"><path d="M600 610 C600 570 600 560 600 540 M600 560 Q570 535 560 545 Q575 565 600 560 M600 550 Q630 520 645 530 Q628 555 600 550" class="g" style="stroke-width:4"/>
+        <g class="idea"><circle cx="400" cy="560" r="9" class="g"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g" transform="rotate(60 400 560)"/><ellipse cx="400" cy="560" rx="42" ry="14" class="g" transform="rotate(-60 400 560)"/></g>
+        <g class="idea" style="animation-delay:.8s"><path d="M790 520 v38 l-26 48 h72 l-26 -48 v-38" class="g"/></g></g>
+    </svg>
+    <div class="abs" data-s="1" style="left:0;right:0;top:820px;text-align:center"><div class="we-h" style="font-size:66px">A STORY PLANTED A SEED.</div></div>
+    <div class="abs" data-s="2" style="left:0;right:0;top:910px;text-align:center"><div class="we-h" style="font-size:54px;color:${WG}">CURIOSITY BECAME POSSIBILITY.</div></div>`,
+  onStep(el, s) { el.classList.toggle("s1", s >= 1); },
+  notes: `<b>Udoka:</b> the story of her late father, a mechanical engineer who learned from German engineers and spoke passionately about German engineering, precision and things built to last. Ideas from his stories (a gear, a car) rise from an open book. Click 1: a seed falls from the book into the soil, “A story planted a seed.” Click 2: it sprouts, with science around it, “Curiosity became possibility.” <i>Symbolic line art; a photo of a father and daughter can replace it if the team chooses one.</i>` });
+
+const ICONS = { gear: `<circle cx="0" cy="0" r="16"/><path d="M0 -30 v10 M0 30 v-10 M-30 0 h10 M30 0 h-10 M-21 -21 l7 7 M21 21 l-7 -7 M21 -21 l-7 7 M-21 21 l7 -7"/>`, cross: `<path d="M-10 -28 h20 v18 h18 v20 h-18 v18 h-20 v-18 h-18 v-20 h18 z"/>`, flask: `<path d="M-10 -28 h20 M-6 -28 v18 l-20 34 h52 l-20 -34 v-18"/>`, chip: `<rect x="-20" y="-20" width="40" height="40" rx="4"/><path d="M-10 -28 v8 M0 -28 v8 M10 -28 v8 M-10 28 v-8 M0 28 v-8 M10 28 v-8 M-28 -10 h8 M-28 10 h8 M28 -10 h-8 M28 10 h-8"/>`, leaf: `<path d="M-24 24 C-24 -20 10 -28 26 -28 C26 0 10 26 -24 24 Z M-24 24 L12 -12"/>`, people: `<circle cx="-12" cy="-14" r="9"/><circle cx="14" cy="-14" r="9"/><path d="M-30 22 q18 -28 36 0 M-2 22 q18 -28 36 0"/>` };
+const EXC = [["gear", "Engineering & manufacturing"], ["cross", "Healthcare & medical technology"], ["flask", "Scientific research"], ["chip", "Digital technology & innovation"], ["leaf", "Sustainable industry"], ["people", "Leadership & collaboration"]];
+add({ sec: 7, title: "German excellence and a changing world", cls: "black", steps: 3,
+  html: () => { seed(7); const dots = Array.from({ length: 22 }, (_, i) => [i < 11 ? 1100 + rnd() * 220 : 1500 + rnd() * 260, 300 + rnd() * 420]);
+    return `${WE_CSS}<div class="abs" data-x="2" style="left:110px;top:120px;width:1700px"><div class="we-k in">What we came to learn</div><div class="we-h in" style="--d:.2s;margin-top:20px;font-size:84px">EXPERIENCING GERMAN EXCELLENCE</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px;margin-top:60px">${EXC.map(([ic, t], i) => `<div class="in" style="--d:${(.4 + i * .15).toFixed(2)}s;display:flex;gap:22px;align-items:center"><svg class="ln-w" width="74" height="74" viewBox="-37 -37 74 74"><g class="g">${ICONS[ic]}</g></svg><div style="font:700 28px var(--head);color:#fff">${t}</div></div>`).join("")}</div>
+      <div class="we-h" data-s="1" style="margin-top:70px;font-size:50px;color:${WG}">LEARNING FROM IT. CONTRIBUTING TO IT. BUILDING ON IT.</div></div>
+    <div class="abs" data-s="2" style="left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" style="position:absolute;left:0;top:0">${dots.slice(0, 11).flatMap((a, i) => dots.slice(11).filter((_, j) => (i * 3 + j) % 4 === 0).map((b) => `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}" stroke="rgba(108,192,139,.35)" stroke-width="1.5"/>`)).join("")}${dots.map((d, i) => `<circle cx="${d[0].toFixed(0)}" cy="${d[1].toFixed(0)}" r="7" fill="${i < 11 ? "#fff" : WG}"/>`).join("")}<text x="1210" y="770" text-anchor="middle" style="fill:#fff;font:800 26px var(--head)">Germany</text><text x="1630" y="770" text-anchor="middle" style="fill:${WG};font:800 26px var(--head)">Africa</text></svg>
+      <div style="position:absolute;left:110px;top:220px;width:900px;display:grid;gap:26px">${["MARKETS ARE EVOLVING.", "RELATIONSHIPS ARE EVOLVING.", "NEW OPPORTUNITIES ARE EMERGING."].map((x, i) => `<div class="we-h" data-s="2" style="--d:${(i * .6).toFixed(1)}s;font-size:62px${i === 2 ? `;color:${WG}` : ""}">${x}</div>`).join("")}</div></div>
+    <div class="abs" data-s="3" style="left:110px;top:780px;width:1700px"><div class="we-h" style="font-size:76px">TWO PERSPECTIVES. <span class="g">SHARED OPPORTUNITY.</span></div></div>`; },
+  notes: `<b>Udoka:</b> from her father’s story to German excellence beyond engineering: manufacturing, medtech, research, digital, sustainability, leadership. Click 1: “Learning from it. Contributing to it. Building on it.” Click 2 (global economic change): markets are evolving, relationships are evolving, new opportunities are emerging. Click 3: “Two perspectives. Shared opportunity.” The programme creates value for both sides.` });
+
+add({ sec: 7, title: "Bring us into the rooms", cls: "black", steps: 5,
+  html: () => `${WE_CSS}<style>.door .beam{fill:rgba(108,192,139,.16);transition:all 1s}${[1, 2, 3, 4, 5].map((k) => `.d${k} .door .beam{transform:scaleX(${1 + k * .5})}`).join("")}</style>
+    <svg class="abs door ln-w" style="left:1260px;top:160px;overflow:visible" width="520" height="760"><path class="beam" d="M80 740 L-420 900 L-420 1000 L440 1000 L440 740 Z" style="transform-origin:260px 740px;stroke:none"/><path d="M80 740 V40 H440 V740"/><path d="M80 740 L250 690 V90 L80 40" class="g"/><circle cx="230" cy="400" r="9" class="g"/></svg>
+    <div class="abs" style="left:110px;top:170px;width:1100px;display:grid;gap:30px">
+      ${["BRING US INTO THE ROOMS.", "CHALLENGE OUR THINKING.", "TRUST US WITH REAL PROBLEMS.", "LET US CONTRIBUTE."].map((x, i) => `<div class="we-h" data-s="${i + 1}" style="font-size:76px">${x}</div>`).join("")}
+      <div class="we-h" data-s="5" data-fx="pop" style="font-size:120px;color:${WG};margin-top:20px">WE ARE READY.</div></div>`,
+  onStep(el, s) { for (let k = 1; k <= 5; k++) el.classList.toggle("d" + k, s >= k); },
+  notes: `<b>Udoka:</b> the call to action, a partnership invitation rather than a demand. One line per click: bring us into the rooms · challenge our thinking · trust us with real problems · let us contribute · <b>we are ready</b>. The door opens a little more with each line.` });
+
+add({ sec: 7, title: "The tree and the seeds of possibility", cls: "black", steps: 4,
+  html: () => `${WE_CSS}<style>.mini{opacity:0;transform:scale(.2);transition:all 1.2s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:bottom center}.s3 .mini{opacity:1;transform:none}.fly{opacity:0;transition:all 1.6s ease}.s3 .fly{opacity:1}.sun{opacity:0;transition:opacity 1.4s}.s4 .sun{opacity:1}</style>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><circle class="sun" cx="1500" cy="170" r="260" fill="url(#sunG)"/><defs><radialGradient id="sunG"><stop offset="0" stop-color="rgba(255,230,150,.35)"/><stop offset="1" stop-color="rgba(255,230,150,0)"/></radialGradient></defs>
+      ${[[220, 900, .7], [470, 930, .5], [1560, 920, .6], [1780, 900, .45]].map(([x, y, k], i) => `<g class="mini" style="transition-delay:${(.6 + i * .3).toFixed(1)}s"><path d="M${x} ${y} v${-90 * k}" stroke="#c9b48a" stroke-width="${10 * k}" stroke-linecap="round"/><circle cx="${x}" cy="${y - 110 * k}" r="${46 * k}" fill="${WG}" opacity=".85"/></g>`).join("")}
+      ${[[960, 520, 230, 890], [960, 520, 480, 910], [960, 520, 1560, 900], [960, 520, 1780, 885]].map(([x1, y1, x2, y2], i) => `<path class="fly" d="M${x1} ${y1} Q${(x1 + x2) / 2} ${y1 - 200} ${x2} ${y2}" fill="none" stroke="${WG}" stroke-width="2" stroke-dasharray="3 10" style="transition-delay:${(i * .2).toFixed(1)}s"/>`).join("")}</svg>
+    <div class="abs" style="left:540px;top:190px;width:840px;height:720px">${baobabSVG({ id: "bbW", w: 840, h: 720, fruits: 32 })}</div>
+    <div class="abs" data-s="2" style="left:110px;top:120px;width:470px"><div class="we-h" style="font-size:62px">WHAT GROWS BECAUSE WE WERE HERE?</div></div>
+    <div class="abs" data-s="4" style="left:0;right:0;top:900px;text-align:center"><div class="we-k" style="font-size:24px">Potential needs nurturing</div><div class="we-h" style="font-size:56px;margin-top:10px;color:${WG}">IMPACT THAT TRANSCENDS GENERATIONS.</div></div>`,
+  onEnter(el) { const t = el.querySelector("#bbW"); t.dataset.p = 0.02; grow(t, 0.02); },
+  onStep(el, s) { for (let k = 1; k <= 4; k++) el.classList.toggle("s" + k, s >= k); tweenGrow(el.querySelector("#bbW"), [0.02, 0.45, 1, 1, 1][s], 2400, s >= 2 ? 1 : 0); },
+  notes: `<b>Udoka:</b> connects the baobab, her father’s seed and the 32 fellows. Start: a seed in the soil. Click 1: it grows, roots spread, a trunk and branches. Click 2: a mature tree with fruit and shade, “What grows because we were here?” Click 3: seeds travel and new trees start elsewhere. Click 4: sunlight; “Potential needs nurturing. Impact that transcends generations.” Everyone in the room has a role in nurturing it.` });
+
+add({ sec: 7, title: "Expectation meets reality", cls: "black", steps: 4,
+  html: () => `${WE_CSS}<div class="abs" style="left:880px;top:200px;opacity:.55">${COLD(true)}</div>
+    <div class="abs" style="left:110px;top:120px;width:800px"><div class="we-k in">Back to day one</div></div>
+    <div class="abs" style="left:110px;top:230px;width:800px;display:grid;gap:26px">${["WE LEARN.", "WE ADAPT.", "WE GROW.", "WE CONTRIBUTE."].map((x, i) => `<div class="we-h" data-s="${i + 1}" style="font-size:110px${i === 3 ? `;color:${WG}` : ""}">${x}</div>`).join("")}</div>`,
+  notes: `<b>Udoka:</b> back to the German autumn from the start, now calm. Not about surviving the cold: about learning, adapting and turning the unexpected into opportunity. One click each: we learn · we adapt · we grow · we contribute.` });
+
+add({ sec: 7, title: "A shared vision, and what would that look like?", cls: "black", steps: 2,
+  html: () => { seed(3); const words = [...WE5, ...WA3, ...WO5, "German excellence", "African perspectives", "Shared expertise"];
+    return `${WE_CSS}<style>.cloud{transition:opacity 1.2s}.s2 .cloud{opacity:.12}</style><div class="cloud">${words.map((w, i) => { const a = i / words.length * Math.PI * 2, r = 330 + (i % 3) * 70; return `<div class="abs in" style="--d:${(i * .06).toFixed(2)}s;left:${(960 + Math.cos(a) * r * 1.5 - 150).toFixed(0)}px;top:${(520 + Math.sin(a) * r * .9).toFixed(0)}px;width:300px;text-align:center;font:700 26px var(--head);color:${i % 4 === 0 ? WG : "rgba(255,255,255,.55)"}">${esc(w)}</div>`; }).join("")}
+      <svg class="abs" style="left:900px;top:450px" width="120" height="150"><path d="M60 140 v-60" stroke="#c9b48a" stroke-width="12" stroke-linecap="round"/><circle cx="60" cy="58" r="50" fill="${WG}"/></svg></div>
+    <div class="abs" data-s="1" style="left:0;right:0;top:250px;text-align:center"><div class="we-h" style="font-size:80px">A SHARED VISION.</div></div>
+    <div class="abs" data-s="2" data-fx="pop" style="left:0;right:0;top:470px;text-align:center"><div class="we-h" style="font-size:112px;color:${WG}">AND WHAT WOULD<br>THAT LOOK LIKE?</div></div>`; },
+  onStep(el, s) { el.classList.toggle("s2", s >= 2); },
+  notes: `<b>Udoka:</b> everything from her section comes together. Click 1: “A shared vision.” Pause. Click 2: “And what would that look like?” Don’t answer it. Hand over to David, who brings it all together; leave this slide up during the handover.` });
 
 /* ---------- 8 · Outro (David) ---------- */
 add({ sec: 8, title: "The clinic under the baobab", cls: "cream", steps: 2,
