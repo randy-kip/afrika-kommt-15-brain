@@ -142,7 +142,7 @@ window.DECK_FACTS = {
  },
  "F15": {
   "short": "Mary",
-  "fun": "Mary is cross-dominant.",
+  "fun": "A fracture ended Mary’s football career. Now she rocks the keyboard and the drums.",
   "serious": "Contributed to a winning sustainable-agriculture solution in Microsoft ADC's University Mentorship Program.",
   "official": "Mary Munyao",
   "goes": "Mary",

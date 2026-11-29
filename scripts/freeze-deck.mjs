@@ -19,6 +19,6 @@ fs.writeFileSync(path.join(out, "index.html"), html);
 for (const f of ["data.js", "africa.js"]) fs.copyFileSync(rel(f), path.join(out, f));
 fs.copyFileSync(rel("deck", "facts.js"), path.join(out, "facts.js"));
 for (const f of fs.readdirSync(rel("deck", "photos"))) fs.copyFileSync(rel("deck", "photos", f), path.join(out, "photos", f));
-for (const d of ["media", "assets"]) if (fs.existsSync(rel("deck", d))) fs.cpSync(rel("deck", d), path.join(out, d), { recursive: true });
+for (const d of ["media", "assets", "alumni"]) if (fs.existsSync(rel("deck", d))) fs.cpSync(rel("deck", d), path.join(out, d), { recursive: true });
 fs.writeFileSync(path.join(out, "README.md"), `Frozen copy of /deck: ${desc.join(" ") || name}. Git tag: deck-${name}.\nOpen at /deck-versions/${name}/. Do not edit; the live deck is /deck/.\n`);
 console.log("frozen", name);

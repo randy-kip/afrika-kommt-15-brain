@@ -117,7 +117,7 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 .timer circle { fill: none; stroke-width: 14; }
 .timer .bg { stroke: rgba(0,0,0,.08); } .dark .timer .bg { stroke: rgba(255,255,255,.14); }
 .timer .fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 534; stroke-dashoffset: 0; }
-.timer.on .fg { animation: tick 10s linear forwards; }
+.timer.on .fg { animation: tick 5s linear forwards; }
 @keyframes tick { to { stroke-dashoffset: 534; } }
 .timer span { position: absolute; inset: 0; display: grid; place-items: center; font: 900 30px var(--head); letter-spacing: .1em; }
 .knock { font-family: var(--head); font-weight: 900; letter-spacing: -.05em; line-height: .86; display: inline-block; color: inherit; }
@@ -147,7 +147,8 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 .fcard .goes { text-align: center; font: 600 20px var(--body); color: var(--gold); margin-top: 6px; }
 .fcard .host { margin-top: auto; padding-top: 16px; border-top: 2px solid var(--green-soft); text-align: center; }
 .fcard .fact + .host, .fcard .role + .host { margin-top: auto; }
-.fcard .host b { display: block; font: 900 21px var(--head); color: var(--green); letter-spacing: .02em; }
+.fcard .host { border-top: 4px solid var(--hc) !important; }
+.fcard .host b { display: block; font: 900 21px var(--head); color: var(--hc); letter-spacing: .02em; }
 .fcard .host span { display: block; font: 500 16px/1.3 var(--body); color: var(--ink-2); margin-top: 4px; }
 .fcard.compact .host b { font-size: 18px; } .fcard.compact .host span { font-size: 14px; }
 .fcard.compact .goes { font-size: 17px; margin-top: 4px; }
@@ -253,6 +254,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
 
 /* ================= data ================= */
 const NICK = { F01: "Muna", F07: "Noble", F10: "Udoka", F11: "Mwai", F24: "Hannah", F25: "Debby", F28: "Busayomi", F16: "Annie", F18: "Meaza", F19: "Edwin", F31: "Nana Akua" };
+const HOSTC = { SAP: "#0070F2", "Boehringer Ingelheim": "#08312A", Merck: "#503291", "B. Braun": "#00965E", Bosch: "#E20015", "ODDO BHF": "#1B3A6B" }; // host company brand colours
 const fellows = D.fellows.map((f) => {
   const x = FACTS[f.id] || {};
   const short = x.goes || x.short || NICK[f.id] || f.name.split(/\s+/)[0]; // the name they go by (directory sheet)
@@ -563,6 +565,9 @@ ROUNDS.forEach((R, ri) => {
     body = `<div class="abs" style="left:110px;top:${rapid ? 180 : 210}px;width:1180px"><div class="kick">${esc(R.region)} · ${rapid ? "Rapid fire" : `${R.clues.length} clues`}</div>
       ${R.clues.map((c, i) => `<div class="clue" data-s="${i + 1}" ${rapid ? 'data-fx="left"' : ""} style="margin-top:${i ? (rapid ? 28 : 40) : 56}px"><div class="n">${i + 1}</div><p ${rapid ? 'style="font-size:42px"' : ""}>${esc(c)}</p></div>`).join("")}</div>`;
   }
+  // doc v2 (29 Nov): click 1 shows every fact at once, click 2 starts a 5-second guess, click 3 reveals; the next click moves to the fellows
+  body = body.replace(/data-s="(\d+)"/g, (m, n) => (R.fmt === "tf" && +n % 2 === 0 ? 'data-s="2"' : 'data-s="1"'));
+  clueSteps = 1;
   const guess = clueSteps + 1, reveal = clueSteps + 2;
   add({ sec: 2, title: `Round ${ri + 1}: ${R.c}`, cls: dark ? "dark" : "", steps: reveal, round: R.c,
     html: () => `${round}
@@ -575,7 +580,7 @@ ROUNDS.forEach((R, ri) => {
           <div class="kick">${esc(R.region)}</div>
           <div class="knock" style="font-size:${Math.min(280, Math.floor(1000 / (R.c.length * 0.68)))}px;margin-top:16px">${esc(R.c.toUpperCase())}</div>
           <div class="flagstrip" style="background-image:url('${FLAGS[R.c] || ""}')"></div>
-          <div style="display:flex;gap:18px;margin-top:40px;align-items:center"><span class="chip" style="font-size:34px;padding:16px 34px">${n} fellow${n > 1 ? "s" : ""}</span><span class="lead" style="font-size:30px">${n > 4 ? "Please stand up!" : "Get ready to stand…"}</span></div>
+          <div style="display:flex;gap:18px;margin-top:40px;align-items:center"><span class="chip" style="font-size:34px;padding:16px 34px">${n} fellow${n > 1 ? "s" : ""}</span></div>
         </div>
         <div class="abs" data-s="${reveal}" data-fx="fade" style="left:1150px;top:80px;width:700px;height:900px">${mapSVG({ w: 700, h: 900, focus: R.c, hl: [] })}</div>
       </div>${brand()}`,
@@ -585,7 +590,7 @@ ROUNDS.forEach((R, ri) => {
       if (s === reveal) { ding(); }
       countUp(el);
     },
-    notes: `<b>${esc(R.c)} round.</b> Click through the clues (${clueSteps}). Next click starts a 10-second “guess” ring and shows a blank map; let the room shout answers. Next click reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${R.c === "Kenya" ? " <i>Note: the doc said “first known man, from Olduvai”; Olduvai is in Tanzania, so this uses Turkana Boy (found in Kenya).</i>" : ""}${R.c === "Nigeria" ? " <i>Twin-birth figure in the doc (158 per 1,000) refers to Igbo-Ora, so the slide says “one of the highest”.</i>" : ""}` });
+    notes: `<b>${esc(R.c)} round.</b> Click 1 shows all the facts. Click 2 starts the 5-second “guess” ring and a blank map; let the room shout answers. Click 3 reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${R.c === "Kenya" ? " <i>Note: the doc said “first known man, from Olduvai”; Olduvai is in Tanzania, so this uses Turkana Boy (found in Kenya).</i>" : ""}${R.c === "Nigeria" ? " <i>Twin-birth figure in the doc (158 per 1,000) refers to Igbo-Ora, so the slide says “one of the highest”.</i>" : ""}` });
 
   // fellows of this country: up to 4 per slide (doc); small groups reveal one by one, big groups all together
   const fs = byCountry[R.c] || [], chunks = [];
@@ -596,17 +601,16 @@ ROUNDS.forEach((R, ri) => {
     add({ sec: 2, title: `${R.c}: meet ${ch.map((f) => f.short).join(", ")}`, cls: "cream", steps: one ? ch.length : 1,
       html: () => `<div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px">
           <img src="${FLAGS[R.c] || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)">
-          <div class="h s g in" style="font-size:58px">${one ? "And coming from" : "Please stand,"} ${esc(R.c)}${chunks.length > 1 ? ` <span style="color:var(--gold);font-size:40px">${ci + 1}/${chunks.length}</span>` : ""}</div></div>
+          <div class="h s g in" style="font-size:58px">${one ? "And coming from" : "Coming from"} ${esc(R.c)}${chunks.length > 1 ? ` <span style="color:var(--gold);font-size:40px">${ci + 1}/${chunks.length}</span>` : ""}</div></div>
         <div class="abs" style="right:70px;top:30px;width:150px;height:170px">${mapSVG({ w: 150, h: 170, focus: R.c })}</div>
         <div class="fgrid" style="left:${left}px;top:${compact ? 210 : 230}px;grid-template-columns:repeat(${cols},${W}px);gap:${gap}px">
           ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}" data-s="${one ? i + 1 : 1}" data-fx="pop" style="--d:${one ? 0 : i * 0.18}s">
-            <span class="stand">Please stand</span>
             <div class="ph">${photo(f)}</div><h3 style="${f.full.length > 26 ? "font-size:28px" : f.full.length > 18 ? "font-size:32px" : f.full.length > 14 ? "font-size:38px" : ""}">${esc(f.full)}</h3>
-            ${f.goes && !f.full.split(/\s+/).includes(f.goes) ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
+            ${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
             <div class="role">${esc(f.what || f.role.replace(/s*(formerly[^)]*)/, "").replace(/;.*$/, ""))}</div>
             ${f.serious ? `<div class="fact ser"><i>▲</i><span>${esc(f.serious)}</span></div>` : ""}
             ${f.fun ? `<div class="fact fun"><i>✦</i><span>${esc(f.fun)}</span></div>` : ""}
-            ${f.host ? `<div class="host"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
+            ${f.host ? `<div class="host" style="--hc:${HOSTC[f.host] || "var(--green)"}"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
           </div>`).join("")}
         </div>${brand()}`,
       onStep(el, s) { el.querySelectorAll(".fcard").forEach((c) => c.classList.toggle("on", c.classList.contains("on"))); if (s > 0) ding(1.5); },
@@ -750,7 +754,7 @@ add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", 
 
 const PASS = [[["F16"], "Payments infrastructure: 11 sub-Saharan markets + the UK (Citi)"], [["F14"], "Africa CDC HQ, Addis Ababa"], [["F22"], "Gates Foundation Scholar"], [["F17"], "A central bank; digital transformation across sectors: Rwanda, Ethiopia"], [["F02"], "World Bank policy paper"],
   [["F11"], "~1M users, 70+ stores"], [["F28"], "Erasmus Mundus, 3 countries"], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "HTAi Jill Sanders Memorial Scholar"]];
-const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && !f.full.split(/\s+/).includes(f.goes) ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
+const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
 add({ sec: 4, title: "CVs that read like passports (10 tiles, one click)", cls: "cream", steps: 1,
   html: () => `${OFFER_CSS}<div class="abs" style="left:110px;top:70px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick in">International experience</div><div class="h s in" style="--d:.2s;margin-top:14px">Some of our CVs read like passports.</div></div>
       <div class="lead" data-s="1" style="font-size:30px;text-align:right;max-width:560px">The international experience is already in the room.</div></div>
@@ -841,10 +845,10 @@ add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
         <div data-s="3"><div class="stat"><span data-count="203">0</span></div><div class="stat-l">share knowledge in their<br>countries of origin</div></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:70px">
-        ${[["Petty Tanghanwaye", "Togo. B. Braun fellow in 2015; now leads B. Braun Medical Ghana."], ["Diana Njeri Waithanji", "Kenya. Joined SAP through the programme in 2021; now a senior cybersecurity engineer in Munich."]].map((a, i) => `<div class="card" data-s="4" style="--d:${i * .15}s;padding:30px 34px;display:flex;gap:28px;align-items:center"><div style="width:110px;height:110px;flex:none;border-radius:50%;background:var(--green-soft);display:grid;place-items:center;font:900 40px var(--head);color:var(--green)">${initials(a[0])}</div><div><div class="h xs g">${a[0]}</div><div class="lead" style="font-size:24px;margin-top:8px">${a[1]}</div></div></div>`).join("")}
+        ${[["Petty Tanghanwaye", "Togo. B. Braun fellow in 2015; now leads B. Braun Medical Ghana.", "petty"], ["Diana Njeri Waithanji", "Kenya. Joined SAP through the programme in 2021; now a senior cybersecurity engineer in Munich.", "diana"]].map((a, i) => `<div class="card" data-s="4" style="--d:${i * .15}s;padding:30px 34px;display:flex;gap:28px;align-items:center"><div style="width:110px;height:110px;flex:none;border-radius:50%;overflow:hidden;background:var(--green-soft)"><img src="alumni/${a[2]}.jpg" alt="${a[0]}" style="width:100%;height:100%;object-fit:cover"></div><div><div class="h xs g">${a[0]}</div><div class="lead" style="font-size:24px;margin-top:8px">${a[1]}</div></div></div>`).join("")}
       </div></div>${sec(6)}${brand()}`,
   onStep(el) { countUp(el); },
-  notes: `<b>Hannah:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos: take them from the official AFRIKA KOMMT! website (placeholders show initials).</i>` });
+  notes: `<b>Hannah:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos from the doc (29 Nov).</i>` });
 
 
 /* Germany with the six host companies at their headquarters (fellows may work at other sites of the same company) */
