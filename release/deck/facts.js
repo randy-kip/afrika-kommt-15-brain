@@ -355,3 +355,4 @@ window.DECK_PHOTOS = {
  "F31": "photos/F31.jpg",
  "F32": "photos/F32.jpg"
 };
+window.DECK_MEDIA = ["qr-deck.svg"];
