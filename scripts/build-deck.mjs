@@ -20,7 +20,10 @@ fs.copyFileSync(path.join(ROOT, "app", "hub.html"), rel("hub", "index.html"));
 const factsPath = path.join(ROOT, "restricted", "context", "09-fellow-facts.json");
 const raw = fs.existsSync(factsPath) ? JSON.parse(fs.readFileSync(factsPath, "utf8")) : {};
 const facts = {};
-for (const [id, f] of Object.entries(raw)) facts[id] = { short: f.short, fun: f.fun ?? null, serious: f.serious ?? null };
+// directory: official name, the name they go by, profession, host company and role (from the AK15 directory sheet; no contact details)
+const dirPath = path.join(ROOT, "restricted", "context", "15-directory.json");
+const dir = fs.existsSync(dirPath) ? JSON.parse(fs.readFileSync(dirPath, "utf8")) : {};
+for (const [id, f] of Object.entries(raw)) facts[id] = { short: f.short, fun: f.fun ?? null, serious: f.serious ?? null, ...(dir[id] || {}) };
 const photos = {};
 for (const file of fs.readdirSync(rel("deck", "photos")).sort()) {
   const m = file.match(/^(F\d{2})\.jpg$/);
