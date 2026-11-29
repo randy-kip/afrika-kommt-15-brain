@@ -235,9 +235,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound</span></div></div>
 
-<script src="../data.js?v=mx20lu9s"></script>
-<script src="../africa.js?v=mx20lu9s"></script>
-<script src="facts.js?v=mx20lu9s"></script>
+<script src="../data.js?v=mx21xl31"></script>
+<script src="../africa.js?v=mx21xl31"></script>
+<script src="facts.js?v=mx21xl31"></script>
 <script>
 (() => {
 "use strict";
@@ -718,14 +718,14 @@ svg.arcs path.arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:rou
 
 const GO = (id) => { const f = FID(id); return f.goes || f.short; };
 add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
-  html: () => `${OFFER_CSS}<div class="abs" style="left:0;top:0;width:1920px;height:760px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr)">${fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f) => `<div class="ofimg" style="overflow:hidden;background:var(--green-3);font:800 54px var(--head);color:rgba(255,255,255,.5)">${photo(f)}</div>`).join("")}</div>
-    <div class="abs" style="left:0;top:760px;width:1920px;height:320px;background:#0e2012"></div>
-    <div class="abs" style="left:90px;top:800px;width:760px"><div class="kick in" style="color:var(--gold-2)">What we offer</div><div class="h m in" style="--d:.2s;margin-top:12px;color:#fff;font-size:80px;white-space:nowrap">What do we offer?</div><div class="lead in" style="--d:.4s;color:rgba(255,255,255,.9);margin-top:10px">Short answer: a lot.</div></div>
-    <div class="abs" style="left:880px;right:70px;top:800px;display:flex">
+  html: () => `${OFFER_CSS}<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);opacity:.55">${fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f) => `<div class="ofimg" style="overflow:hidden;background:var(--green-3);font:800 54px var(--head);color:rgba(255,255,255,.5)">${photo(f)}</div>`).join("")}</div>
+    <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(14,32,18,.55) 0%,rgba(14,32,18,.25) 40%,rgba(14,32,18,.92) 78%)"></div>
+    <div class="abs" style="left:110px;top:120px"><div class="kick in" style="color:var(--gold-2)">What we offer</div><div class="h l in" style="--d:.2s;margin-top:18px;color:#fff">What do we offer?</div><div class="lead in" style="--d:.4s;color:rgba(255,255,255,.85);margin-top:22px">Short answer: a lot.</div></div>
+    <div class="abs" style="left:110px;right:110px;bottom:120px;display:flex">
       <div class="ofstat" data-s="1"><b>32</b><span>fellows</span></div>
       <div class="ofstat" data-s="2"><b>11</b><span>countries</span></div>
-      <div class="ofstat" data-s="3"><b>8</b><span>areas of expertise</span></div></div>`,
-  notes: `<b>Daphine / David.</b> All 32 faces, fully visible, with three numbers, one per click: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The mosaic stays until the official group photo arrives (and Randy’s work image).</i>` });
+      <div class="ofstat" data-s="3"><b>8</b><span>areas of expertise</span></div></div>${sec(4)}`,
+  notes: `<b>Daphine / David.</b> Group photo with three numbers, one per click: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The background is a mosaic of all 32 photos until the official group photo arrives (and Randy’s work image, due this evening).</i>` });
 
 const EXPERT = [
   [1, ["F23", "F09", "F25"], "Health + AI", "Luciana, Randy + Debby: healthcare delivery designed with technology from day one."],
@@ -846,6 +846,23 @@ add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
   onStep(el) { countUp(el); },
   notes: `<b>Hannah:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos: take them from the official AFRIKA KOMMT! website (placeholders show initials).</i>` });
 
+
+/* Germany with the six host companies at their headquarters (fellows may work at other sites of the same company) */
+const DE = [[7.2,53.3],[7.0,52.6],[6.7,52.5],[7.05,52.25],[6.7,51.95],[5.97,51.8],[6.2,51.4],[5.95,51.05],[6.1,50.75],[6.4,50.33],[6.13,50.13],[6.5,49.8],[6.36,49.47],[6.73,49.17],[7.3,49.12],[8.1,48.98],[7.8,48.5],[7.55,47.97],[7.6,47.58],[8.2,47.62],[8.6,47.65],[9.5,47.55],[9.75,47.55],[10.2,47.3],[10.5,47.55],[11.0,47.4],[12.2,47.6],[13.0,47.47],[12.9,47.75],[13.0,48.0],[12.75,48.12],[13.4,48.58],[13.85,48.77],[12.7,49.35],[12.4,49.75],[12.1,50.3],[12.5,50.4],[13.3,50.6],[14.3,50.9],[14.8,50.85],[14.98,51.1],[14.7,51.6],[14.75,52.1],[14.55,52.6],[14.2,53.0],[14.4,53.3],[14.2,53.9],[13.8,54.1],[13.4,54.6],[12.5,54.45],[11.9,54.2],[11.1,54.0],[10.85,54.35],[10.2,54.4],[9.9,54.8],[9.4,54.83],[8.6,54.9],[8.6,54.4],[8.9,54.3],[8.8,54.0],[8.6,53.9],[8.5,53.55],[8.0,53.7],[7.2,53.7]];
+const HQ = [["SAP", "Walldorf", 8.64, 49.31], ["Boehringer Ingelheim", "Ingelheim am Rhein", 8.06, 49.97], ["Merck", "Darmstadt", 8.65, 49.87], ["B. Braun", "Melsungen", 9.54, 51.13], ["Bosch", "Gerlingen, near Stuttgart", 9.06, 48.8], ["ODDO BHF", "Frankfurt am Main", 8.68, 50.11]];
+function germanyMap(L, T) {
+  const k = 46, cx = Math.cos(51 * Math.PI / 180), X = (lon) => (lon - 5.8) * k * cx, Y = (lat) => (55.1 - lat) * k;
+  const n = (h) => fellows.filter((f) => f.host === h).length;
+  const pins = HQ.map(([c, city, lon, lat]) => ({ c, city, x: X(lon), y: Y(lat), n: n(c) })).sort((a, b) => a.y - b.y);
+  const lab = pins.map((q, i) => {
+    const ly = 40 + i * 60, lx = 300;
+    return `<path d="M${q.x.toFixed(0)},${q.y.toFixed(0)} L${(lx - 26).toFixed(0)},${ly}" class="lead"/><text x="${lx}" y="${ly - 4}" class="co">${esc(q.c)}<tspan class="nn"> · ${q.n}</tspan></text><text x="${lx}" y="${ly + 19}" class="ci">${esc(q.city)}</text>`;
+  }).join("");
+  const dots = pins.map((q) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7" class="pin"/>`).join("");
+  const d = "M" + DE.map(([a, b]) => X(a).toFixed(1) + "," + Y(b).toFixed(1)).join(" L") + "Z";
+  return `<svg class="abs demap" style="left:${L}px;top:${T}px;overflow:visible" width="480" height="460"><style>.demap .land{fill:rgba(255,255,255,.1);stroke:var(--gold-2);stroke-width:2.5;stroke-linejoin:round}.demap .pin{fill:var(--gold-2);stroke:#0e2012;stroke-width:3}.demap .lead{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none}.demap .co{fill:#fff;font:800 21px var(--head)}.demap .nn{fill:var(--gold-2)}.demap .ci{fill:rgba(255,255,255,.7);font:500 16px var(--body)}.demap .tt{fill:#fff;font:900 44px var(--head);letter-spacing:-.02em}</style>
+    <text x="40" y="420" class="tt">Germany</text><path d="${d}" class="land"/>${lab}${dots}</svg>`;
+}
 add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
   html: () => `<canvas class="fx" data-fx="exchange"></canvas>
     <div class="abs" style="left:0;right:0;top:90px;text-align:center"><div class="kick in">Knowledge & cultural exchange</div><div class="h m in" style="--d:.2s;margin-top:18px">Growing through each other.</div></div>
@@ -853,14 +870,14 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     <div class="abs in" style="left:0;right:0;top:262px;text-align:center;font:600 28px var(--body);color:rgba(255,255,255,.75)">AFRIKA KOMMT!: an initiative of German industry for future leaders from Africa</div>
     <div class="abs" style="left:130px;top:340px;width:360px;height:390px">${mapSVG({ w: 360, h: 390, hl: COUNTRIES })}</div>
     <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
-    <div class="abs" style="right:150px;top:470px;width:360px;text-align:center"><div style="width:150px;height:90px;margin:0 auto 26px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35)"><div style="height:30px;background:#000"></div><div style="height:30px;background:#dd0000"></div><div style="height:30px;background:#ffce00"></div></div><div class="h m">Germany</div></div>
-    <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,320 1150,320 1570,450"/><path class="r" d="M480,760 C820,840 1120,840 1590,700"/></svg>
+    ${germanyMap(1290, 345)}
+    <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1200,270 1305,455"/><path class="r" d="M480,760 C820,840 1080,840 1310,680"/></svg>
     <div class="abs" style="left:560px;top:372px;width:800px;display:grid;gap:18px;text-align:center">
       ${["Business & professional knowledge", "Cultural understanding", "Different approaches to problem-solving", "Language & communication", "Personal experiences & perspectives"].map((x, i) => `<div data-s="${i < 3 ? 1 : 2}" style="--d:${i * .12}s"><span class="chip" style="font-size:26px">${x}</span></div>`).join("")}
     </div>
     <div class="abs" data-s="3" style="left:0;right:0;top:850px;text-align:center"><div class="h s" style="color:var(--gold-2)">When you look towards Africa, we’ll be beside you saying: let me show you.</div></div>
     ${sec(6)}${brand()}`,
-  notes: `<b>Hannah:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom), under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
+  notes: `<b>Hannah:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom). The map of Germany shows the six host companies at their headquarters with the number of fellows each hosts: SAP (Walldorf) 10, Boehringer Ingelheim (Ingelheim am Rhein) 8, Merck (Darmstadt) 5, B. Braun (Melsungen) 4, Bosch (Gerlingen, near Stuttgart) 3, ODDO BHF (Frankfurt am Main) 2, under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
 
 /* ---------- 7 · What we expect (Udoka) ---------- */
 add({ sec: 7, title: "What we expect: the roots", cls: "dark", steps: 1,
