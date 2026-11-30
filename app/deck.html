@@ -280,6 +280,7 @@ for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).pus
 const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
+const CAROUSEL_TEST = true; // 30 Nov: temporary carousel example after the Kenya slides; set to false to remove it
 const ROUNDS = [ // 30 Nov: shorter texts so the room can read them in a glance (sources and nuance stay in the notes)
   { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
     clues: ["Rainforest, savannah, mountains, coast and 250+ languages.", "A top-five cocoa producer worldwide."] },
@@ -650,6 +651,29 @@ ROUNDS.forEach((R, ri) => {
         ? ch.map((f, i) => `<p><b>${i ? "Then" : "All on screen at once"}:</b> “${i ? "Next is" : `And coming from ${esc(R.c)} is`} ${esc(f.short)}. ${esc(f.short)}, please stand.” ${f.serious ? `They are great because ${esc(f.serious.replace(/\.$/, ""))}.` : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</p>`).join("") + `<p>“Please give a hand for ${esc(R.c)}.”</p>`
         : `<p><b>${esc(R.c)} stands as a group</b> (no individual introductions: time). ${ch.map((f) => esc(f.short)).join(", ")} are on screen at once. The screen carries their facts for anyone who wants to read. ${ci === chunks.length - 1 ? `“Please give a hand for ${esc(R.c)}!”` : "Next click: the rest of the group, on the next slide."}</p>` });
   });
+  // ===== TEMPORARY TEST (30 Nov): carousel example for one country. To remove, set CAROUSEL_TEST to false or delete this block. =====
+  if (CAROUSEL_TEST && R.c === "Kenya") {
+    const P = fs;
+    add({ sec: 2, title: "TEST: carousel example, Kenya (temporary)", cls: "cream", steps: P.length - 1,
+      html: () => `<style>.cz-badge{position:absolute;right:64px;top:44px;background:#c0392b;color:#fff;font:900 20px var(--head);letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:10px}
+        .cz{position:absolute;left:110px;top:170px;width:1700px;height:640px}.cz .it{position:absolute;inset:0;display:flex;gap:70px;align-items:center;opacity:0;transform:translateX(40px);transition:opacity .55s,transform .55s;pointer-events:none}.cz .it.on{opacity:1;transform:none}
+        .cz .ph{width:600px;height:600px;flex:none;border-radius:40px;overflow:hidden;box-shadow:0 24px 60px rgba(23,59,32,.22);background:var(--green-soft)}.cz .ph img{width:100%;height:100%;object-fit:cover;display:block}
+        .cz h3{margin:0;font:900 80px/1 var(--head);letter-spacing:-.04em;color:var(--green-2)}.cz .nick{font:700 34px var(--head);color:var(--gold);margin-top:10px}.cz .what{font:600 30px/1.3 var(--body);color:var(--ink-2);margin-top:18px}
+        .cz .fx{display:flex;gap:18px;font:500 28px/1.4 var(--body);color:var(--ink);margin-top:22px}.cz .fx i{flex:none;font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--head)}.cz .fx.ser i{background:var(--green-soft);color:var(--green)}.cz .fx.fun i{background:var(--gold-soft);color:var(--gold)}
+        .cz .co{margin-top:30px;padding-top:18px;border-top:4px solid var(--hc);font:900 34px var(--head);color:var(--hc)}.cz .co span{display:block;font:500 22px var(--body);color:var(--ink-2);margin-top:4px}
+        .czt{position:absolute;left:110px;right:110px;top:850px;display:flex;gap:18px;justify-content:center}.czt div{width:92px;height:92px;border-radius:50%;overflow:hidden;opacity:.4;border:4px solid transparent;transition:all .4s}.czt div.on{opacity:1;border-color:var(--gold);transform:scale(1.12)}.czt img{width:100%;height:100%;object-fit:cover}</style>
+      <div class="cz-badge">Test · temporary</div>
+      <div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px"><img src="${FLAGS.Kenya || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)"><div class="h s g in" style="font-size:58px">Coming from Kenya</div></div>
+      <div class="cz">${P.map((f, k) => `<div class="it" data-k="${k}"><div class="ph">${photo(f)}</div><div style="flex:1">
+          <h3>${esc(f.full)}</h3>${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="nick">(${esc(f.goes)})</div>` : ""}<div class="what">${esc(f.what || "")}</div>
+          ${f.serious ? `<div class="fx ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}${f.fun ? `<div class="fx fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
+          ${f.host ? `<div class="co" style="--hc:${HOSTC[f.host] || "var(--green)"}">${esc(f.host)}<span>${esc(f.hostRole || "")}</span></div>` : ""}</div></div>`).join("")}</div>
+      <div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>${brand()}`,
+      onStep(el, s) { el.querySelectorAll(".cz .it, .czt div").forEach((e) => e.classList.toggle("on", +e.dataset.k === s)); },
+      onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL) return;
+        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 6000); },
+      notes: `<b>TEST ONLY (temporary carousel example).</b> One Kenyan fellow at a time, large. It moves on by itself every 6 seconds; a click skips to the next person straight away, and after the last person the next click leaves the slide. To take it out: set CAROUSEL_TEST to false in app/deck.html.` });
+  }
 });
 
 /* ---------- 3 · Who we are, as a group ---------- */
