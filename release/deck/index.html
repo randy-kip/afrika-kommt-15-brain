@@ -206,6 +206,7 @@ body.pv { background: #0c160e; } body.pv #stage { left: 31vw; top: 36vh; } body.
 #pv { position: fixed; left: 62vw; right: 0; top: 0; bottom: 0; background: #0c160e; color: #eef3ec; padding: 22px 26px; display: flex; flex-direction: column; gap: 14px; z-index: 30; border-left: 3px solid var(--gold-2); }
 .pv-top { display: flex; gap: 20px; align-items: center; font: 900 40px var(--head); } #pvTime { color: var(--gold-2); } #pvClock { opacity: .7; font-size: 28px; }
 .pv-top button { margin-left: auto; font: 700 14px var(--head); padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: none; color: #fff; cursor: pointer; }
+#pvPlan { display: flex; gap: 16px; flex-wrap: wrap; font: 700 17px var(--body); color: #cfe0cf; } #pvPlan b { color: #fff; } #pvPlan .late { color: #ff8a80; } #pvPlan .ok { color: #9be39b; }
 #pvPos { font: 800 18px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-2); }
 #pvNext { font: 500 19px/1.4 var(--body); color: #cfe0cf; border-left: 4px solid var(--gold-2); padding-left: 12px; } #pvNext b { color: #fff; }
 #pvNotes { flex: 1; overflow: auto; font: 400 25px/1.5 var(--body); } #pvNotes b { color: #fff; } #pvNotes h6 { margin: 0 0 10px; font: 800 14px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-2); } #pvNotes p { margin: 0; }
@@ -246,9 +247,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx2yuidk"></script>
-<script src="../africa.js?v=mx2yuidk"></script>
-<script src="facts.js?v=mx2yuidk"></script>
+<script src="../data.js?v=mx2ywr2p"></script>
+<script src="../africa.js?v=mx2ywr2p"></script>
+<script src="facts.js?v=mx2ywr2p"></script>
 <script>
 (() => {
 "use strict";
@@ -533,7 +534,7 @@ add({ sec: 1, title: "Every baobab begins as a seed", cls: "dark", steps: 2,
     <div class="abs" data-s="2" style="left:0;right:0;top:880px;display:flex;justify-content:center;gap:22px">${["What was planted", "What took root", "What continues to grow"].map((x, i) => `<span class="chip" style="--d:${i * .2}s">${x}</span>`).join("")}</div>
     ${sec(1)}${brand()}`,
   onEnter(el) { const s = el.querySelector("#bb2"); s.style.transform = "scale(.62)"; s.style.transformOrigin = "50% 60%"; s.dataset.p = 0; grow(s, 0); tweenGrow(s, 0.1, 1500); },
-  onStep(el, s) { if (s >= 1) tweenGrow(el.querySelector("#bb2"), s === 2 ? 0.5 : 0.12, 2000); },
+  onStep(el, s) { if (s >= 1) tweenGrow(el.querySelector("#bb2"), 0.5, 2600); },
   notes: `<b>Agnes:</b> “Across Africa, the baobab stands as a symbol of resilience, wisdom and connection. But even the mightiest baobab begins as something small: a seed… Today, we invite you to follow the journey of our baobab: what was planted, what took root, and what continues to grow.” <br><b>Transition:</b> “Apart from the baobab, Africa has so much to offer. What do you think, Kelvin?”` });
 
 add({ sec: 1, title: "One leaf on a gigantic baobab", cls: "cream", steps: 2,
@@ -699,7 +700,7 @@ add({ sec: 3, title: "We are the Tech & AI generation", cls: "dark", steps: 6,
     ${nodes.map((n, i) => `<div class="tl-node" data-s="${i + 1}" data-fx="pop" style="left:${n[2]}px;top:660px"><div class="dot"></div><b>${n[0]}</b><span>${n[1]}</span></div>`).join("")}
     <div class="abs" data-s="6" style="left:0;right:0;top:880px;display:flex;gap:20px;justify-content:center"><span class="chip">Tech is how we solve problems</span><span class="chip">We’ll bring AI to your business</span></div>
     ${sec(3)}${brand()}`; },
-  onStep(el, s) { el.querySelector(".tlbar").style.width = Math.min(100, s * 20) + "%"; },
+  onStep(el, s) { el.querySelector(".tlbar").style.width = (s ? 100 : 0) + "%"; },
   notes: `<b>Kelvin / Agnes:</b> “We grew up with the internet, adapted to a world of smartphones and social media, and today we’re navigating another major transformation, one where artificial intelligence is changing how we work, think and live. Through all these changes, one thing has remained constant: our ability to adapt, to learn and to embrace new possibilities.” Each click lights the next point on the timeline.` });
 
 add({ sec: 3, title: "Shaped by disruption: COVID-19", cls: "cream", steps: 2,
@@ -900,7 +901,7 @@ add({ sec: 6, title: "Dreaming bigger: from seed to baobab", cls: "dark", steps:
     <div class="abs" style="left:1120px;top:870px;display:flex;gap:14px">${["Seed", "Sprout", "Young tree", "Baobab"].map((x, i) => `<span class="chip stg" data-i="${i}" style="font-size:20px;padding:8px 18px;opacity:.35">${x}</span>`).join("")}</div>
     ${sec(6)}${brand()}`,
   onEnter(el) { const s = el.querySelector("#bb4"); s.dataset.p = 0; grow(s, 0); s.style.transform = "translate(120px,0)"; },
-  onStep(el, s) { tweenGrow(el.querySelector("#bb4"), [0.02, 0.1, 0.32, 0.6, 1][s], 2400); el.querySelectorAll(".stg").forEach((c) => (c.style.opacity = +c.dataset.i === Math.max(0, s - 1) || (s === 0 && c.dataset.i === "0") ? 1 : .35)); },
+  onStep(el, s) { tweenGrow(el.querySelector("#bb4"), s ? 1 : 0.02, s ? 4500 : 600); const st = [...el.querySelectorAll(".stg")]; clearTimeout(el._stg); const mark = (k) => st.forEach((c) => (c.style.opacity = +c.dataset.i === k ? 1 : .35)); mark(0); if (s) [1, 2, 3].forEach((k) => (el._stg = setTimeout(() => mark(k), k * 1100))); },
   notes: `<b>Hanna.</b> Each click grows the tree: seed → sprout → young tree → full baobab (with roots spreading and sunlight). Message: “Our talent and potential have always existed. We take part because AFRIKA KOMMT! provides an environment in which we can nurture that potential.”` });
 
 add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
@@ -1119,11 +1120,20 @@ add({ sec: 8, title: "Take this presentation with you", cls: "cream", steps: 0,
   notes: `<b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” This is the last slide; leave it up as people leave.` });
 
 /* ================= render ================= */
+// v3 (30 Nov): fewer clicks. These slides used to reveal items one click at a time; now one click builds the whole slide in order.
+const COLLAPSE = new Set(["Every baobab begins as a seed", "What do we have in common?", "We are Millennials & Gen Z", "We are the Tech & AI generation", "Shaped by disruption: COVID-19", "We are Africans", "We are AFRIKA KOMMT! 15",
+  "What do we offer? 32 · 11 · 8", "32 bridges between Germany and Africa", "Business culture in Africa: understand the room", "Dreaming bigger: from seed to baobab", "Inspired by the trees before us", "Growing through each other",
+  "The clinic under the baobab", "Thirty-two of us. One nurse."]);
 S.forEach((sl, i) => {
   const el = document.createElement("section");
   el.className = "slide " + (sl.cls || "");
   el.dataset.i = i;
   el.innerHTML = sl.html().replace(/<canvas class="fx"[^>]*><\/canvas>/g, ""); // ambient canvases removed (lag, 26 Nov feedback)
+  if (COLLAPSE.has(sl.title) && sl.steps > 1) {
+    el.querySelectorAll("[data-s]").forEach((e) => { const v = +e.dataset.s; if (v > 1) { e.dataset.s = 1; if (!e.style.getPropertyValue("--d")) e.style.setProperty("--d", ((v - 1) * 0.5).toFixed(2) + "s"); } });
+    sl.steps = 1;
+    sl.notes = `<b>One click</b> builds this whole slide, in order. ` + (sl.notes || "").replace(/\b[Cc]lick \d+(?: \([^)]*\))?:?\s*/g, "").replace(/\b(?:one per click|each click|Each click|one click each|One click each)\b/g, "in order");
+  }
   stage.appendChild(el);
   sl.el = el;
 });
@@ -1172,6 +1182,15 @@ const BCH = "BroadcastChannel" in window ? new BroadcastChannel("ak15-deck") : n
 if (BCH) BCH.onmessage = (e) => { const m = e.data || {}; if (m.t !== "nav") return; if (!started) begin();
   if (m.i === idx && m.s === step) return; go(m.i, m.s); };
 let pvT0 = Date.now();
+// 40-minute plan from the doc (v3). Business culture has no line of its own there, so it shares What we offer's 7 minutes.
+const PLAN = [["Welcome & introduction", [0, 1], 2], ["The game", [2], 10], ["Who we are", [3], 3], ["What we offer", [4, 5], 7], ["Why we take part", [6], 7], ["What we expect", [7], 7], ["Outro", [8], 4]];
+const planOf = (sec) => PLAN.findIndex((p) => p[1].includes(sec));
+const pvSecStart = {}; const mmss = (t) => `${t < 0 ? "-" : ""}${String(Math.floor(Math.abs(t) / 60)).padStart(2, "0")}:${String(Math.floor(Math.abs(t)) % 60).padStart(2, "0")}`;
+function pvTimes() { if (!PVIEW) return; const now = Date.now(), tot = (now - pvT0) / 1000, k = planOf(S[idx].sec); if (pvSecStart[k] == null) pvSecStart[k] = now;
+  const [name, , mins] = PLAN[k], se = (now - pvSecStart[k]) / 1000, plannedEnd = PLAN.slice(0, k + 1).reduce((a, p) => a + p[2], 0) * 60;
+  const el = document.getElementById("pvPlan"); if (!el) return;
+  el.innerHTML = `<span><b>${esc(name)}</b> ${mmss(se)} / ${mins}:00</span><span>Talk ${mmss(tot)} / 40:00</span><span class="${tot > plannedEnd ? "late" : "ok"}">${tot > plannedEnd ? `${mmss(tot - plannedEnd)} behind` : "on time"}</span>`;
+  el.querySelector("span").classList.toggle("late", se > mins * 60); }
 function pvUpdate() { if (!PVIEW) return; const sl = S[idx], nx = S[idx + 1];
   document.getElementById("pvPos").textContent = `Slide ${idx + 1} / ${S.length}${sl.steps ? ` · click ${step}/${sl.steps}` : ""}`;
   document.getElementById("pvNext").innerHTML = step < (sl.steps || 0) ? `<b>Next click:</b> ${step + 1} of ${sl.steps} on this slide` : nx ? `<b>Next slide:</b> ${idx + 2}. ${esc(nx.title)}` : "<b>End of the deck.</b>";
@@ -1259,12 +1278,13 @@ if (qs.has("notes")) document.body.classList.add("presenter"); // presenter view
 if (PVIEW) {
   document.body.classList.add("pv", "presenter"); muted = true; document.title = "Presenter view · AK15";
   const p = document.createElement("div"); p.id = "pv";
-  p.innerHTML = `<div class="pv-top"><span id="pvTime">00:00</span><span id="pvClock"></span><button data-pv="reset">Reset timer</button></div><div id="pvPos"></div><div id="pvNext"></div><div id="pvNotes"></div><div class="pv-btns"><button data-pv="prev">◀ Back</button><button data-pv="next">Next ▶</button></div><div class="pv-help">Keep this window on your laptop and the deck on the projector. Clicker, arrows or these buttons move both. Notes never show on the projector.</div>`;
+  p.innerHTML = `<div class="pv-top"><span id="pvTime">00:00</span><span id="pvClock"></span><button data-pv="reset">Reset timer</button></div><div id="pvPlan"></div><div id="pvPos"></div><div id="pvNext"></div><div id="pvNotes"></div><div class="pv-btns"><button data-pv="prev">◀ Back</button><button data-pv="next">Next ▶</button></div><div class="pv-help">Keep this window on your laptop and the deck on the projector. Clicker, arrows or these buttons move both. Notes never show on the projector.</div>`;
   document.body.appendChild(p); fit();
-  p.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.pv; if (a === "next") next(); if (a === "prev") prev(); if (a === "reset") pvT0 = Date.now(); });
-  const tick = () => { const t = Math.floor((Date.now() - pvT0) / 1000); document.getElementById("pvTime").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; document.getElementById("pvClock").textContent = new Date().toTimeString().slice(0, 5); };
+  p.addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.pv; if (a === "next") next(); if (a === "prev") prev(); if (a === "reset") { pvT0 = Date.now(); Object.keys(pvSecStart).forEach((k) => delete pvSecStart[k]); } });
+  const tick = () => { pvTimes(); const t = Math.floor((Date.now() - pvT0) / 1000); document.getElementById("pvTime").textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; document.getElementById("pvClock").textContent = new Date().toTimeString().slice(0, 5); };
   tick(); setInterval(tick, 1000);
 }
+if (PVIEW) Object.keys(pvSecStart).forEach((k) => delete pvSecStart[k]);
 if (m || qs.has("nostart") || PVIEW) { begin(); go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0); } else go(0, 0);
 // /deck/?check&still : walks every slide at its last step and lists text that leaves the slide, hits the footer, or spills out of a card
 if (qs.has("check")) setTimeout(() => {
