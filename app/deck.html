@@ -290,11 +290,11 @@ const ROUNDS = [ // fact-checked 29 Nov 2026: each country has a fun fact and a 
   { c: "Ghana", fmt: "clues", region: "West Africa",
     clues: ["It had emojis before phones did: its Adinkra symbols pack a whole proverb into one image.", "Africa’s largest gold producer."] },
   { c: "Morocco", fmt: "clues", region: "North Africa",
-    clues: ["Goats climb its argan trees, which grow wild almost nowhere else on Earth.", "Africa’s biggest car exporter: vehicles are now its number-one export.", "The oldest known Homo sapiens fossils were found here, at Jebel Irhoud."] },
+    clues: ["Goats here climb the Argan tree which grows naturally nowhere else on Earth.", "The oldest known Homo sapiens fossils were found here, at Mount Irhoud.", "Hospitality here is famously poured from high above the glass in the form of sweet green mint tea, often called ‘Berber whiskey’."] },
   { c: "Tanzania", fmt: "beat", region: "East Africa",
     clues: ["The only place on Earth where tanzanite, a rare blue-violet gem, is mined.", "Birthplace of Singeli: music at up to 300 beats per minute. That’s the pulse you’re seeing."] },
   { c: "Uganda", fmt: "clues", region: "East Africa",
-    clues: ["It makes a fabric from tree bark, a craft UNESCO protects. You see a tree; they see cloth.", "Home to the Nile’s famous source, where it flows out of Lake Victoria.", "Africa’s largest robusta coffee producer."] },
+    clues: ["It makes a fabric from tree bark, a craft UNESCO protects. You see a tree; they see cloth.", "Home to the Nile’s famous source, where it flows out of Lake Victoria.", "Africa’s largest Robusta coffee producer."] },
   { c: "Kenya", fmt: "rapid", region: "East Africa",
     clues: ["Turkana Boy, one of the most complete early-human skeletons, was found here.", "It pioneered mobile money: M-Pesa let millions pay by text message from 2007.", "Lake Turkana is the world’s largest permanent desert lake."] },
   { c: "Nigeria", fmt: "clues", region: "West Africa",
@@ -306,7 +306,7 @@ const FACTNOTE = {
   Malawi: "Britannica gives ~360 miles; the nickname comes from ~365 × 52 miles. Drone corridor: UNICEF 2017.",
   Sudan: "Pre-war share (~70%); exports fell sharply after 2023. Say it lightly.",
   Ethiopia: "Year 2019 is correct on 4 Dec 2026. The ban covers private non-electric cars and was the first anywhere.",
-  Morocco: "Argan also grows wild in a pocket of south-west Algeria, hence “almost”. Vehicles ≈ a third of exports.",
+  Morocco: "Wording from the Moroccan fellows (30 Nov). Note: argan also grows wild in a small pocket of south-west Algeria.",
   Uganda: "The most distant Nile headwaters are in Rwanda/Burundi, hence “famous source”. Barkcloth: UNESCO intangible heritage.",
   Kenya: "Doc’s Olduvai fact is Tanzanian, so Turkana Boy is used. Rhino fact swapped for M-Pesa (brag, less cliché).",
   Nigeria: "“Four times the Great Wall” is outdated (Great Wall re-measured at 21,196 km); this uses the Guinness record instead. Twins: Igbo-Ora. Nollywood: by number of films (UNESCO).",
@@ -493,11 +493,10 @@ const S = [];
 const add = (o) => S.push(o);
 
 /* ---------- 0 · Welcome (cold open) ---------- */
-const GREET = [
-  ["Karibu", "Swahili · Kenya, Tanzania", 110, 80, ""], ["Ẹ káàbọ̀", "Yoruba · Nigeria", 760, 80, ""], ["Akwaaba", "Twi · Ghana", 1360, 80, ""],
-  ["Wamukelekile", "isiZulu", 110, 330, ""], ["Bienvenue", "French · Cameroon", 1150, 330, ""],
-  ["እንኳን ደህና መጣችሁ", "Amharic · Ethiopia", 110, 580, "am"], ["Boyei bolamu", "Lingala", 1150, 580, ""],
-  ["Tikulandirani", "Chichewa · Malawi", 110, 830, ""], ["أهلاً وسهلاً", "Arabic · Egypt, Sudan, Morocco", 1150, 830, "ar"],
+const GREET = [ // 30 Nov: six welcome greetings, one each from Ethiopia, Uganda, Kenya, Nigeria, Egypt and Cameroon
+  ["እንኳን ደህና መጣችሁ", "Amharic · Ethiopia", 110, 120, "am"], ["Tukusanyukidde", "Luganda · Uganda", 1060, 120, ""],
+  ["Karibu", "Swahili · Kenya", 110, 450, ""], ["Ẹ káàbọ̀", "Yoruba · Nigeria", 1060, 450, ""],
+  ["أهلاً وسهلاً", "Arabic · Egypt", 110, 780, "ar"], ["Bienvenue", "French · Cameroon", 1060, 780, ""],
 ];
 add({ sec: 0, title: "Cold open: welcome", cls: "black", steps: 2,
   html: () => `<canvas class="fx" data-fx="dust"></canvas>
@@ -771,24 +770,23 @@ add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
   notes: `<b>Daphine / David.</b> All 32 faces with three numbers: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The background is a mosaic of all 32 photos until the official group photo arrives (and Randy’s work image, due this evening).</i>` });
 
 const EXPERT = [
-  [1, ["F23", "F09", "F25"], "Health + AI", "Luciana, Randy + Debby: healthcare delivery designed with technology from day one."],
+  [1, ["F23", "F09"], "Health + AI", "Luciana + Randy: healthcare delivery designed with technology from day one."],
   [1, ["F08", "F14"], "Health systems + market access", "Akudo + Praise: USAID and US-CDC projects across clinics and hospitals, plus multi-centre chronic disease improvement across Southwestern Nigeria."],
   [1, ["F24"], "Payments + Sustainability", "Hanna: a payments mind on a sustainability challenge."],
   [2, ["F13"], "Energy, engineering + SAP", "Iredia: Shell’s Nigerian operations (now Renaissance Africa Energy). Concrete to code."],
-  [2, ["F10", "F07"], "Cloud + global tech", "Udoka + Chikaodiri: Microsoft cloud solutions across the US, Nigeria and Ghana."],
   [3, ["F32", "F09", "F07"], "Founders", "Agnes, Randy + Chikaodiri: SmartShelf AI, KiDaFlow, KoreAxis. Some of us build the companies too."],
 ];
 add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 1,
   html: () => { seed(15); const N = 40, P = Array.from({ length: N }, () => [60 + rnd() * 1800, 60 + rnd() * 960]); let L = "";
     P.forEach((a, i) => P.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 300) L += `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}"/>`; }));
-    const card = ([s, ids, t, line], i) => `<div class="ofcard sm${line.length > 120 ? " long" : ""}" data-s="0" style="--d:${(0.3 + i * 0.12).toFixed(2)}s"><div style="display:flex">${ids.map((id, k) => ring(FID(id), line.length > 120 ? 70 : 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
+    const card = ([s, ids, t, line], i) => `<div class="ofcard sm${line.length > 120 ? " long" : ""}" data-s="0" style="--d:${(0.3 + i * 0.12).toFixed(2)}s${EXPERT.length % 2 && i === EXPERT.length - 1 ? ";grid-column:1 / -1;justify-self:center;width:calc(50% - 13px)" : ""}"><div style="display:flex">${ids.map((id, k) => ring(FID(id), line.length > 120 ? 70 : 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
     return `${OFFER_CSS}<svg class="net abs" style="left:0;top:0;opacity:.5" width="1920" height="1080">${L}${P.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5"/>`).join("")}</svg>
     <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:rgba(14,32,18,.72)"></div>
     <div class="abs" style="left:110px;top:70px;width:1700px"><div class="kick in" style="color:var(--gold-2)">Connected expertise</div>
       <div class="h s in" style="--d:.2s;margin-top:16px;color:#fff;line-height:1.05"><span style="color:var(--gold-2)">31 of 32</span> of us share a skill with someone from a different field.</div></div>
     <div class="abs" style="left:110px;top:270px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px">${EXPERT.map(card).join("")}
       <div class="h xs" data-s="1" style="grid-column:1 / -1;text-align:center;color:var(--gold-2);margin-top:8px">A challenge never sits in one corner of the room.</div></div>${sec(4)}`; },
-  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The six cards are on screen when the slide opens; one click shows the closing line. Talk through them:<br>· <b>Health + AI</b>: Luciana, Randy + Debby (Debby helped roll out the first telemedicine portal of West Africa’s largest retail pharmacy chain, 160+ stores, and an AI assistant for medication questions and smarter restocking) · <b>Akudo + Praise</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs), plus multi-centre chronic disease improvement across Southwestern Nigeria · <b>Hanna</b>: payments + sustainability.<br>· <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP) · <b>Cloud</b>: Udoka + Chikaodiri, Microsoft cloud across the US, Nigeria and Ghana<br>· <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). Click: “A challenge never sits in one corner of the room.”` });
+  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The five cards are on screen when the slide opens; one click shows the closing line. Talk through them:<br>· <b>Health + AI</b>: Luciana + Randy · <b>Akudo + Praise</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs), plus multi-centre chronic disease improvement across Southwestern Nigeria · <b>Hanna</b>: payments + sustainability.<br>· <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP)<br>· <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). Click: “A challenge never sits in one corner of the room.”` });
 
 const PASS = [[["F16"], "11 emerging markets + the UK (Citi)"], [["F14"], "Nigerian doctor at Africa CDC HQ, Addis Ababa"], [["F22"], "Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar)"], [["F17"], "From Nairobi: Multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG)"], [["F02"], "World Bank policy paper"],
   [["F11"], "~1M users in Sub-Saharan Africa. 70+ stores in South Africa. Global brands."], [["F28"], "Studied in Germany, Italy and France. Researched with P&G and Bayer."], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "Korea Foundation for International Healthcare + Africa CDC. HTAi Scholar."]];
@@ -967,8 +965,8 @@ add({ sec: 7, title: "Day one in Germany", cls: "cream", steps: 1,
       .thermo .merc{position:absolute;left:57px;bottom:120px;width:36px;border-radius:18px;background:var(--red);height:470px;transition:height 3.2s cubic-bezier(.45,.05,.3,1),background 3.2s}.thermo .bulb{position:absolute;left:15px;bottom:0;width:120px;height:120px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--green-2);transition:background 3.2s}
       .cold .thermo .merc{height:70px;background:#5b9bd5}.cold .thermo .bulb{background:#5b9bd5}
       .tlab{position:absolute;font:800 26px var(--head);color:var(--green-2);white-space:nowrap}.tlab b{display:block;font:900 64px/1 var(--head);letter-spacing:-.03em}
-      .leaf{position:absolute;top:-60px;width:34px;height:20px;border-radius:0 100% 0 100%;background:var(--gold);opacity:.8;animation:leaf 6s linear infinite}@keyframes leaf{to{transform:translate(-70px,1180px) rotate(720deg)}}.still .leaf{animation:none;top:200px}</style>
-    ${[[1790, 0], [1860, 1.6], [1740, 3.1], [1880, 4.3], [1230, 2.2]].map(([x, d]) => `<div class="leaf" style="left:${x}px;animation-delay:${d}s"></div>`).join("")}
+      .fall-leaf{position:absolute;top:-60px;width:34px;height:20px;border-radius:0 100% 0 100%;background:var(--gold);opacity:.8;animation:fallleaf 6s linear infinite}@keyframes fallleaf{to{transform:translate(-70px,1180px) rotate(720deg)}}.still .fall-leaf{animation:none;top:200px}</style>
+    ${[[1790, 0], [1860, 1.6], [1740, 3.1], [1880, 4.3], [1230, 2.2]].map(([x, d]) => `<div class="fall-leaf" style="left:${x}px;animation-delay:${d}s"></div>`).join("")}
     <div class="abs" style="left:110px;top:150px;width:1050px"><div class="kick in">What we expect</div><div class="h l g in" style="--d:.2s;margin-top:22px">Day one in Germany.</div>
       <div class="lead in" style="--d:.4s;margin-top:30px">None of the 32 of us expected this part.</div>
       <div data-s="1"><div class="h m" style="margin-top:80px;color:var(--green-2)">Freezing from day one?!</div><div class="h s" style="--d:1.2s;margin-top:24px;color:var(--gold)">Mother Nature, we need to talk!</div></div></div>
@@ -1098,7 +1096,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       ${STAR.map(([r, ids]) => `<div class="ln"><div class="r">${esc(r)}</div><div class="n">${ids.map((id) => `<span>${nm(FID(id))}</span>`).join("")}</div></div>`).join("")}
       <div class="ck">The cast, in alphabetical order</div>
       <div class="cast">${cast.map((f) => `<div><div class="ofimg">${photo(f)}</div>${nm(f)}<div style="font:600 18px var(--body);color:rgba(255,255,255,.7);margin-top:4px">${esc(f.country)}</div><div style="font:800 18px var(--head);margin-top:2px;color:${HOSTC_DARK[f.host] || "#fff"}">${esc(f.host || "")}</div></div>`).join("")}</div>
-      <div class="ck">Opening greetings performed live by</div><div class="t">fellows across the room, in nine languages</div>
+      <div class="ck">Opening greetings performed live by</div><div class="t">fellows across the room, in six languages</div>
       <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
       <div class="ck">Director</div><div class="t">Kelvin Gakuo (Kelvin)</div>
       <div class="ck">Deck, website and visual effects</div><div class="t">Randy Kipkurui (Randy) and Oluwatimilehin Odueso (Timi)</div>
