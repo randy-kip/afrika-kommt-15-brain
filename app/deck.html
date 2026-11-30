@@ -762,13 +762,13 @@ svg.arcs path.arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:rou
 const GO = (id) => { const f = FID(id); return f.goes || f.short; };
 add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
   html: () => `${OFFER_CSS}<div class="abs" style="left:0;top:0;width:1920px;height:1080px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(4,1fr);opacity:.55">${fellows.slice().sort((a, b) => a.id.localeCompare(b.id)).map((f) => `<div class="ofimg" style="overflow:hidden;background:var(--green-3);font:800 54px var(--head);color:rgba(255,255,255,.5)">${photo(f)}</div>`).join("")}</div>
-    <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(14,32,18,.55) 0%,rgba(14,32,18,.25) 40%,rgba(14,32,18,.92) 78%)"></div>
+    <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(14,32,18,.55) 0%,rgba(14,32,18,.2) 40%,rgba(14,32,18,.3) 100%)"></div><!-- doc feedback: the bottom row of faces stays visible -->
     <div class="abs" style="left:110px;top:120px"><div class="kick in" style="color:var(--gold-2)">What we offer</div><div class="h l in" style="--d:.2s;margin-top:18px;color:#fff">What do we offer?</div><div class="lead in" style="--d:.4s;color:rgba(255,255,255,.85);margin-top:22px">Short answer: a lot.</div></div>
-    <div class="abs" style="left:110px;right:110px;bottom:120px;display:flex">
+    <div class="abs" style="left:110px;right:110px;bottom:120px;display:flex;text-shadow:0 4px 28px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.7)">
       <div class="ofstat" data-s="1"><b>32</b><span>fellows</span></div>
       <div class="ofstat" data-s="2"><b>11</b><span>countries</span></div>
       <div class="ofstat" data-s="3"><b>8</b><span>areas of expertise</span></div></div>${sec(4)}`,
-  notes: `<b>Daphine / David.</b> Group photo with three numbers, one per click: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The background is a mosaic of all 32 photos until the official group photo arrives (and Randy’s work image, due this evening).</i>` });
+  notes: `<b>Daphine / David.</b> All 32 faces with three numbers: 32 fellows · 11 countries · 8 areas of expertise. Message: “Short answer: a lot. This is the range in the room.” <i>The background is a mosaic of all 32 photos until the official group photo arrives (and Randy’s work image, due this evening).</i>` });
 
 const EXPERT = [
   [1, ["F23", "F09", "F25"], "Health + AI", "Luciana, Randy + Debby: healthcare delivery designed with technology from day one."],
