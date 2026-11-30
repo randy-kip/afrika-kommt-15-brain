@@ -134,7 +134,7 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 /* ---------- fellows ---------- */
 .fgrid { position: absolute; display: grid; gap: 30px; }
 .fcard { background: #fff; border-radius: 30px; box-shadow: 0 16px 50px rgba(23,59,32,.14); padding: 34px 34px 26px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-.fcard .ph { width: 190px; height: 190px; border-radius: 50%; margin: 0 auto 22px; position: relative; flex: none; }
+.fcard .ph { width: 216px; height: 216px; border-radius: 50%; margin: 0 auto 22px; position: relative; flex: none; }
 .fcard .ph img, .fcard .ph .ini { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 6px solid #fff; box-shadow: 0 0 0 4px var(--green); background: var(--green-soft); }
 .fcard .ph .ini { display: grid; place-items: center; font: 900 70px var(--head); color: var(--green); letter-spacing: -.04em; }
 .fcard.on .ph::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 4px solid var(--gold); animation: ring 1.6s ease-out .3s 2; opacity: 0; }
@@ -154,11 +154,11 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 .fcard .host span { display: block; font: 500 16px/1.3 var(--body); color: var(--ink-2); margin-top: 4px; }
 .fcard.compact .host b { font-size: 18px; } .fcard.compact .host span { font-size: 14px; }
 .fcard.compact .goes { font-size: 17px; margin-top: 4px; }
-.fcard .ph { margin-top: 14px; }
+.fcard .ph { margin-top: 6px; margin-bottom: 14px; } .fcard.compact .ph { margin-top: 14px; margin-bottom: 16px; }
 .fcard .stand { position: absolute; top: 12px; left: 0; right: 0; text-align: center; font: 800 15px var(--head); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); opacity: 0; transition: opacity .5s .9s; }
 .fcard.on .stand { opacity: 1; }
 .fcard.compact { padding: 26px 24px 20px; min-height: 600px; }
-.fcard.compact .ph { width: 140px; height: 140px; margin-bottom: 16px; }
+.fcard.compact .ph { width: 172px; height: 172px; margin-bottom: 16px; }
 .fcard.compact h3 { font-size: 36px; }
 .fcard.compact .role { font-size: 17px; min-height: 46px; margin: 8px 0 10px; }
 .fcard.compact .fact { font-size: 18px; margin-top: 11px; gap: 14px; }
@@ -180,7 +180,7 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 .step6.on .badge { background: var(--green); color: #fff; transform: scale(1.08); }
 .step6 > :not(.badge) { position: relative; background: var(--paper); border-radius: 8px; }
 .step6 h5 { margin: 0 0 8px; font: 800 24px/1.18 var(--head); color: var(--green-2); }
-.step6 .co { font: 800 20px var(--head); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.step6 .co { display: inline-block; font: 900 30px/1.1 var(--head); letter-spacing: .03em; text-transform: uppercase; color: #fff; background: var(--gold) !important; border-radius: 14px; padding: 9px 18px; margin: 4px 0 12px; box-shadow: 0 8px 22px rgba(120,90,20,.28); } /* 1 Dec: company names bigger and more prominent */
 .step6 .num { font: 600 19px/1.35 var(--body); color: var(--ink-2); }
 .step6 > :not(.badge) { transition: opacity .5s; }
 .step6:not(.on) > :not(.badge) { opacity: 0; }
@@ -280,7 +280,7 @@ for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).pus
 const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
-const CAROUSEL_TEST = true; // 30 Nov: temporary carousel example after the Kenya slides; set to false to remove it
+const CAROUSEL_TEST = false; // 1 Dec: test slide removed at the team's request; set to true to bring the Kenya carousel example back
 const ROUNDS = [ // 30 Nov: shorter texts so the room can read them in a glance (sources and nuance stay in the notes)
   { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
     clues: ["Rainforest, savannah, mountains, coast and 250+ languages.", "A top-five cocoa producer worldwide."] },
