@@ -263,7 +263,7 @@ if (STILL) document.documentElement.classList.add("still");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* ================= data ================= */
-const NICK = { F01: "Muna", F07: "Noble", F10: "Udoka", F11: "Mwai", F24: "Hannah", F25: "Debby", F28: "Busayomi", F16: "Annie", F18: "Meaza", F19: "Edwin", F31: "Nana Akua" };
+const NICK = { F01: "Muna", F07: "Noble", F10: "Udoka", F11: "Mwai", F24: "Hanna", F25: "Debby", F28: "Busayomi", F16: "Annie", F18: "Meaza", F19: "Edwin", F31: "Nana Akua" };
 const HOSTC = { SAP: "#0070F2", "Boehringer Ingelheim": "#08312A", Merck: "#503291", "B. Braun": "#00965E", Bosch: "#E20015", "ODDO BHF": "#1B3A6B" }; // host company brand colours
 const fellows = D.fellows.map((f) => {
   const x = FACTS[f.id] || {};
@@ -271,7 +271,7 @@ const fellows = D.fellows.map((f) => {
   return { ...f, short, fun: x.fun !== undefined ? x.fun : f.beyond_cv, serious: x.serious || null, photo: PHOTOS[f.id] || null,
     official: x.official || null, goes: x.goes || null, what: x.what || null, host: x.host || null, hostRole: x.hostRole || null };
 });
-const OFFICIAL = { F01: "Mayimuna Kizza Lugonvu", F07: "Chikaodiri Enyinnaya", F11: "Mwaiwathu Ziva Chapweteka", F14: "Oluwatooni Adedeji", F17: "Vivian Alice Okeyo", F24: "Hannah Kibret", F28: "Busayomi Thompson-Ajayi", F31: "Nana Akua Kwakyi" };
+const OFFICIAL = { F01: "Mayimuna Kizza Lugonvu", F07: "Chikaodiri Enyinnaya", F11: "Mwaiwathu Ziva Chapweteka", F14: "Oluwatooni Adedeji", F17: "Vivian Alice Okeyo", F24: "Hanna Kibret", F28: "Busayomi Thompson-Ajayi", F31: "Nana Akua Kwakyi" };
 fellows.forEach((f) => { f.full = f.official || OFFICIAL[f.id] || f.name; });
 const byCountry = {};
 for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).push(f);
@@ -326,6 +326,9 @@ const akLogo = (dark = true) => { const f = (window.DECK_MEDIA || []).find((x) =
 const brand = () => `<div class="brand">${baoMark(24)}<span>AFRIKA KOMMT<i>!</i> 15</span></div>`;
 const sec = (n) => `<div class="secno">${String(n).padStart(2, "0")} · ${esc(SECS[n])}</div>`;
 const initials = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+// flag emoji don't render on Windows, so show the deck's own flag image instead (e.g. "Mt. Kenya" + Kenyan flag)
+const FLAG_CODES = { KE: "Kenya", NG: "Nigeria", GH: "Ghana", UG: "Uganda", TZ: "Tanzania", ET: "Ethiopia", MA: "Morocco", EG: "Egypt", SD: "Sudan", MW: "Malawi", CM: "Cameroon" };
+const flagText = (t) => esc(t).replace(/(?:\uD83C[\uDDE6-\uDDFF]){2}/g, (m) => { const code = [...m].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 65)).join(""), c = FLAG_CODES[code]; return c && FLAGS[c] ? `<img src="${FLAGS[c]}" alt="${c}" style="height:.8em;border-radius:2px;vertical-align:-.05em">` : m; });
 const photo = (f) => f.photo ? `<img src="${esc(f.photo)}" alt="${esc(f.name)}" loading="lazy">` : `<div class="ini">${esc(initials(f.short + " " + (f.name.split(/\s+/).slice(-1)[0] || "")))}</div>`;
 
 /* ---- map (Mercator, fitted to a box) ---- */
@@ -500,7 +503,7 @@ add({ sec: 0, title: "Cold open: welcome", cls: "black", steps: 2,
     ${GREET.map((g, i) => `<div class="greet ${g[4]}" data-s="1" data-fx="blur" style="--d:${(i * 0.12).toFixed(2)}s;left:${g[2]}px;top:${g[3]}px">${g[0]}<small>${g[1]}</small></div>`).join("")}
     <div class="abs" data-s="2" data-fx="pop" style="left:0;right:0;top:390px;text-align:center"><div class="h xl" style="color:#fff">Guten Morgen<span style="color:var(--gold-2)">!</span></div></div>`,
   onStep(el, s) { el.querySelectorAll(".greet").forEach((g, i) => g.classList.toggle("gone", s === 2)); },
-  notes: `<b>Cold open.</b> Screen black, nobody on stage. One click shows every greeting and plays the attention sound, while fellows across the room stand one by one and say good morning in their language. The next click shows “Guten Morgen!”. <b>Agnes & Kelvin</b> walk up during the last greeting: “Guten Morgen, alle!” · Kelvin: “It’s a pleasure to be here with you today.” <i>Pause.</i>` });
+  notes: `<b>Cold open.</b> Screen black, nobody on stage. The attention sound starts as soon as this slide appears (when you click the start screen). One click shows every greeting while fellows across the room stand one by one and say good morning in their language. The next click shows “Guten Morgen!”. <b>Agnes & Kelvin</b> walk up during the last greeting: “Guten Morgen, alle!” · Kelvin: “It’s a pleasure to be here with you today.” <i>Pause.</i>` });
 
 /* ---------- 1 · Introduction: the baobab ---------- */
 add({ sec: 1, title: "The baobab, Tree of Life", cls: "cream", steps: 4,
@@ -626,25 +629,25 @@ ROUNDS.forEach((R, ri) => {
   chunks.forEach((ch, ci) => {
     const one = fs.length <= 2, cols = ch.length, compact = cols >= 3;
     const W = compact ? 400 : 560, gap = 30, total = cols * W + (cols - 1) * gap, left = (1920 - total) / 2;
-    add({ sec: 2, title: `${R.c}: meet ${ch.map((f) => f.short).join(", ")}`, cls: "cream", steps: one ? ch.length : 1,
+    add({ sec: 2, title: `${R.c}: meet ${ch.map((f) => f.short).join(", ")}`, cls: "cream", steps: 0, // v3: all fellows on the slide appear at once
       html: () => `<div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px">
           <img src="${FLAGS[R.c] || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)">
           <div class="h s g in" style="font-size:58px">${one ? "And coming from" : "Coming from"} ${esc(R.c)}${chunks.length > 1 ? ` <span style="color:var(--gold);font-size:40px">${ci + 1}/${chunks.length}</span>` : ""}</div></div>
         <div class="abs" style="right:70px;top:30px;width:150px;height:170px">${mapSVG({ w: 150, h: 170, focus: R.c })}</div>
         <div class="fgrid" style="left:${left}px;top:${compact ? 210 : 230}px;grid-template-columns:repeat(${cols},${W}px);gap:${gap}px">
-          ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}" data-s="${one ? i + 1 : 1}" data-fx="pop" style="--d:${one ? 0 : i * 0.18}s">
+          ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}" data-s="0" data-fx="pop" style="--d:${(i * 0.12).toFixed(2)}s">
             <div class="ph">${photo(f)}</div><h3 style="${f.full.length > 26 ? "font-size:28px" : f.full.length > 18 ? "font-size:32px" : f.full.length > 14 ? "font-size:38px" : ""}">${esc(f.full)}</h3>
             ${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
             <div class="role">${esc(f.what || f.role.replace(/s*(formerly[^)]*)/, "").replace(/;.*$/, ""))}</div>
-            ${f.serious ? `<div class="fact ser"><i>▲</i><span>${esc(f.serious)}</span></div>` : ""}
-            ${f.fun ? `<div class="fact fun"><i>✦</i><span>${esc(f.fun)}</span></div>` : ""}
+            ${f.serious ? `<div class="fact ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}
+            ${f.fun ? `<div class="fact fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
             ${f.host ? `<div class="host" style="--hc:${HOSTC[f.host] || "var(--green)"}"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
           </div>`).join("")}
         </div>${brand()}`,
       onStep(el, s) { el.querySelectorAll(".fcard").forEach((c) => c.classList.toggle("on", c.classList.contains("on"))); if (s > 0) ding(1.5); },
       notes: one
-        ? ch.map((f, i) => `<p><b>Click ${i + 1}:</b> “${i ? "Next is" : `And coming from ${esc(R.c)} is`} ${esc(f.short)}. ${esc(f.short)}, please stand.” ${f.serious ? `They are great because ${esc(f.serious.replace(/\.$/, ""))}.` : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</p>`).join("") + `<p>“Please give a hand for ${esc(R.c)}.”</p>`
-        : `<p><b>${esc(R.c)} stands as a group</b> (no individual introductions: time). One click shows ${ch.map((f) => esc(f.short)).join(", ")}. The screen carries their facts for anyone who wants to read. ${ci === chunks.length - 1 ? `“Please give a hand for ${esc(R.c)}!”` : "Next click: the rest of the group."}</p>` });
+        ? ch.map((f, i) => `<p><b>${i ? "Then" : "All on screen at once"}:</b> “${i ? "Next is" : `And coming from ${esc(R.c)} is`} ${esc(f.short)}. ${esc(f.short)}, please stand.” ${f.serious ? `They are great because ${esc(f.serious.replace(/\.$/, ""))}.` : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</p>`).join("") + `<p>“Please give a hand for ${esc(R.c)}.”</p>`
+        : `<p><b>${esc(R.c)} stands as a group</b> (no individual introductions: time). ${ch.map((f) => esc(f.short)).join(", ")} are on screen at once. The screen carries their facts for anyone who wants to read. ${ci === chunks.length - 1 ? `“Please give a hand for ${esc(R.c)}!”` : "Next click: the rest of the group, on the next slide."}</p>` });
   });
 });
 
@@ -736,7 +739,13 @@ add({ sec: 3, title: "We are AFRIKA KOMMT! 15", cls: "dark", steps: 3,
   notes: `<b>Kelvin:</b> “And finally, there is one thing that brings all these different journeys together…” <i>(open TODO in the doc: add a few lines on what it means to be AK15)</i> <b>Agnes & Kelvin:</b> “We are AFRIKA KOMMT! Cohort 15!” Round of applause. <i>Kelvin’s doc comment: ending the section on applause can feel like a premature end; keep it short.</i>` });
 
 add({ sec: 3, title: "Segue: the map (no text)", cls: "cream", steps: 0,
-  html: () => `<div class="abs" style="left:510px;top:30px;width:900px;height:1020px">${mapSVG({ w: 900, h: 1020, hl: COUNTRIES, pins: true, labels: true })}</div>${brand()}`,
+  html: () => { const W = 760, H = 860, L = 580, T = 110, p = proj(W, H, 10); // v3: callout labels instead of overlapping bubbles
+    const pts = COUNTRIES.map((c) => { const [x, y] = p(CENTER_FIX[c]); return { c, n: COUNT(c), x: L + x, y: T + y, west: CENTER_FIX[c][0] < 17 }; });
+    const place = (side, x0) => { const g = pts.filter((q) => q.west === side).sort((a, b) => a.y - b.y); let last = -1e9; g.forEach((q) => { q.ly = Math.max(q.y, last + 92); last = q.ly; q.lx = x0; }); const over = last - (T + H - 40); if (over > 0) g.forEach((q) => (q.ly -= over)); };
+    place(true, L - 60); place(false, L + W + 60);
+    const lines = pts.map((q) => `<path d="M${q.x.toFixed(0)},${q.y.toFixed(0)} L${(q.west ? q.lx + 8 : q.lx - 8).toFixed(0)},${q.ly.toFixed(0)}" stroke="var(--green-2)" stroke-width="2" fill="none" opacity=".55"/><circle cx="${q.x.toFixed(0)}" cy="${q.y.toFixed(0)}" r="9" fill="var(--gold)" stroke="#fff" stroke-width="3"/>`).join("");
+    const labs = pts.map((q) => `<div class="abs" style="top:${(q.ly - 30).toFixed(0)}px;${q.west ? `right:${(1920 - q.lx).toFixed(0)}px;flex-direction:row-reverse` : `left:${q.lx.toFixed(0)}px`};display:flex;align-items:center;gap:16px"><span style="width:60px;height:60px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 30px var(--head)">${q.n}</span><span style="font:800 32px var(--head);color:var(--green-2)">${esc(q.c)}</span></div>`).join("");
+    return `<div class="abs" style="left:${L}px;top:${T}px;width:${W}px;height:${H}px">${mapSVG({ w: W, h: H, hl: COUNTRIES })}</div><svg class="abs" style="left:0;top:0" width="1920" height="1080">${lines}</svg>${labs}${brand()}`; },
   notes: `<b>No text on screen</b>: the map stays up while Kelvin and Agnes have a short dialogue. <b>Kelvin:</b> “Now, we’ve taken you through some of Africa’s stories. You’ve had a glimpse of who we are, our backgrounds, our experiences, and the journeys that have brought us here. But perhaps you’re now wondering: ‘That’s all very interesting… but what do these people actually bring to the table?’ Well, that’s exactly what we’d like to show you.” <b>Daphine</b> comes in.` });
 
 /* ---------- 4 · What we offer (David & Daphine; 4 slides from the doc tab "What We Offer - David & Daphine", 27 Nov) ---------- */
@@ -745,7 +754,7 @@ const ring = (f, size, extra = "") => `<div style="width:${size}px;height:${size
 const OFFER_CSS = `<style>.ofimg img{width:100%;height:100%;object-fit:cover;display:block}.ofimg .ini{width:100%;height:100%;display:grid;place-items:center}
 .ofstat{flex:1;text-align:center;padding:14px 10px;border-left:2px solid rgba(255,255,255,.18)}.ofstat:first-child{border-left:0}.ofstat b{display:block;font:900 120px/1 var(--head);letter-spacing:-.04em;color:var(--gold-2)}.ofstat span{font:700 30px var(--head);color:#fff;letter-spacing:.02em}
 .ofcard{background:#fff;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:24px 30px;display:flex;gap:26px;align-items:center;color:var(--ink)}.ofcard h4{margin:0 0 8px;font:900 34px/1.05 var(--head);color:var(--green-2);letter-spacing:-.02em}.ofcard p{margin:0;font:500 25px/1.35 var(--body);color:var(--ink-2)}.ofcard .ofimg img,.ofcard .ofimg .ini{border-radius:50%}
-.oftile{background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(23,59,32,.12);padding:22px 20px 26px;text-align:center;opacity:.28;transform:scale(.96);transition:opacity .6s,transform .6s}.oftile.on{opacity:1;transform:scale(1.04)}.oftile .ofimg{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;overflow:hidden}.oftile.pt{padding:18px 14px 20px}.oftile.pt h5{font-size:23px;line-height:1.12;margin-bottom:6px}.oftile.pt h5 small{font:600 18px var(--body);color:var(--gold)}.oftile.pt div.l{font-size:18px}.ofcard.sm{padding:16px 22px;gap:18px;border-radius:22px}.ofcard.sm h4{font-size:27px;margin-bottom:4px}.ofcard.sm p{font-size:20px;line-height:1.3}.oftile h5{margin:0 0 8px;font:900 32px var(--head);color:var(--green-2)}.oftile div.l{font:600 21px/1.3 var(--body);color:var(--ink-2)}
+.oftile{background:#fff;border-radius:24px;box-shadow:0 10px 34px rgba(23,59,32,.12);padding:22px 20px 26px;text-align:center;opacity:.28;transform:scale(.96);transition:opacity .6s,transform .6s}.oftile.on{opacity:1;transform:scale(1.04)}.oftile .ofimg{width:150px;height:150px;margin:0 auto 16px;border-radius:50%;overflow:hidden}.oftile.pt{padding:18px 14px 20px}.oftile.pt h5{font-size:23px;line-height:1.12;margin-bottom:6px}.oftile.pt h5 small{font:600 18px var(--body);color:var(--gold)}.oftile.pt div.l{font-size:18px}.ofcard.sm{padding:16px 22px;gap:18px;border-radius:22px}.ofcard.sm h4{font-size:27px;margin-bottom:4px}.ofcard.sm p{font-size:20px;line-height:1.3}.ofcard.sm.long{gap:14px;padding:16px 18px}.ofcard.sm.long p{font-size:17.5px;letter-spacing:-.01em}.oftile h5{margin:0 0 8px;font:900 32px var(--head);color:var(--green-2)}.oftile div.l{font:600 21px/1.3 var(--body);color:var(--ink-2)}
 svg.net line{stroke:rgba(216,191,106,.3);stroke-width:1.6}svg.net circle{fill:rgba(255,255,255,.75)}@keyframes netp{0%,100%{stroke-opacity:.25}50%{stroke-opacity:1}}
 svg.arcs path.arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}.on-arcs svg.arcs path.arc{stroke-dashoffset:0}</style>`;
 
@@ -762,35 +771,33 @@ add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
 
 const EXPERT = [
   [1, ["F23", "F09", "F25"], "Health + AI", "Luciana, Randy + Debby: healthcare delivery designed with technology from day one."],
-  [1, ["F08"], "Health systems + market access", "Akudo: large-scale USAID and US-CDC projects across clinics and hospitals. Mandela Washington Fellow."],
+  [1, ["F08", "F14"], "Health systems + market access", "Akudo + Praise: USAID and US-CDC projects across clinics and hospitals, plus multi-centre chronic disease improvement across Southwestern Nigeria."],
   [1, ["F24"], "Payments + Sustainability", "Hanna: a payments mind on a sustainability challenge."],
   [2, ["F13"], "Energy, engineering + SAP", "Iredia: Shell’s Nigerian operations (now Renaissance Africa Energy). Concrete to code."],
   [2, ["F10", "F07"], "Cloud + global tech", "Udoka + Chikaodiri: Microsoft cloud solutions across the US, Nigeria and Ghana."],
-  [2, ["F05"], "Enterprise systems", "Joseph: hands-on SAP implementations across large corporations."],
   [3, ["F32", "F09", "F07"], "Founders", "Agnes, Randy + Chikaodiri: SmartShelf AI, KiDaFlow, KoreAxis. Some of us build the companies too."],
 ];
-add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 3,
+add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 1,
   html: () => { seed(15); const N = 40, P = Array.from({ length: N }, () => [60 + rnd() * 1800, 60 + rnd() * 960]); let L = "";
     P.forEach((a, i) => P.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 300) L += `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}"/>`; }));
-    const card = ([s, ids, t, line]) => `<div class="ofcard sm" data-s="${s}"><div style="display:flex">${ids.map((id, k) => ring(FID(id), 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
+    const card = ([s, ids, t, line], i) => `<div class="ofcard sm${line.length > 120 ? " long" : ""}" data-s="0" style="--d:${(0.3 + i * 0.12).toFixed(2)}s"><div style="display:flex">${ids.map((id, k) => ring(FID(id), line.length > 120 ? 70 : 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
     return `${OFFER_CSS}<svg class="net abs" style="left:0;top:0;opacity:.5" width="1920" height="1080">${L}${P.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5"/>`).join("")}</svg>
     <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:rgba(14,32,18,.72)"></div>
     <div class="abs" style="left:110px;top:70px;width:1700px"><div class="kick in" style="color:var(--gold-2)">Connected expertise</div>
       <div class="h s in" style="--d:.2s;margin-top:16px;color:#fff;line-height:1.05"><span style="color:var(--gold-2)">31 of 32</span> of us share a skill with someone from a different field.</div></div>
     <div class="abs" style="left:110px;top:270px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px">${EXPERT.map(card).join("")}
-      <div class="h xs" data-s="3" style="align-self:center;color:var(--gold-2);padding-left:10px">A challenge never sits in one corner of the room.</div></div>${sec(4)}`; },
-  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” Three clicks:<br>1 · <b>Health + AI</b>: Luciana, Randy + Debby (Debby helped roll out the first telemedicine portal of West Africa’s largest retail pharmacy chain, 160+ stores, and an AI assistant for medication questions and smarter restocking) · <b>Akudo</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs); Mandela Washington Fellow · <b>Hanna</b>: payments + sustainability.<br>2 · <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP) · <b>Cloud</b>: Udoka + Chikaodiri, Microsoft cloud across the US, Nigeria and Ghana · <b>Enterprise systems</b>: Joseph, SAP implementations.<br>3 · <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). “A challenge never sits in one corner of the room.”` });
+      <div class="h xs" data-s="1" style="grid-column:1 / -1;text-align:center;color:var(--gold-2);margin-top:8px">A challenge never sits in one corner of the room.</div></div>${sec(4)}`; },
+  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The six cards are on screen when the slide opens; one click shows the closing line. Talk through them:<br>· <b>Health + AI</b>: Luciana, Randy + Debby (Debby helped roll out the first telemedicine portal of West Africa’s largest retail pharmacy chain, 160+ stores, and an AI assistant for medication questions and smarter restocking) · <b>Akudo + Praise</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs), plus multi-centre chronic disease improvement across Southwestern Nigeria · <b>Hanna</b>: payments + sustainability.<br>· <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP) · <b>Cloud</b>: Udoka + Chikaodiri, Microsoft cloud across the US, Nigeria and Ghana<br>· <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). Click: “A challenge never sits in one corner of the room.”` });
 
-const PASS = [[["F16"], "Payments infrastructure: 11 sub-Saharan markets + the UK (Citi)"], [["F14"], "Africa CDC HQ, Addis Ababa"], [["F22"], "Gates Foundation Scholar"], [["F17"], "A central bank; digital transformation across sectors: Rwanda, Ethiopia"], [["F02"], "World Bank policy paper"],
-  [["F11"], "~1M users, 70+ stores"], [["F28"], "Erasmus Mundus, 3 countries"], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "HTAi Jill Sanders Memorial Scholar"]];
+const PASS = [[["F16"], "11 emerging markets + the UK (Citi)"], [["F14"], "Nigerian doctor at Africa CDC HQ, Addis Ababa"], [["F22"], "Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar)"], [["F17"], "From Nairobi: Multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG)"], [["F02"], "World Bank policy paper"],
+  [["F11"], "~1M users in Sub-Saharan Africa. 70+ stores in South Africa. Global brands."], [["F28"], "Studied in Germany, Italy and France. Researched with P&G and Bayer."], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "Korea Foundation for International Healthcare + Africa CDC. HTAi Scholar."]];
 const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
-add({ sec: 4, title: "CVs that read like passports (10 tiles, one click)", cls: "cream", steps: 1,
-  html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:70px;width:1700px;display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick in">International experience</div><div class="h s in" style="--d:.2s;margin-top:14px">Some of our CVs read like passports.</div></div>
-      <div class="lead" data-s="1" style="font-size:30px;text-align:right;max-width:560px">The international experience is already in the room.</div></div>
-    <div class="abs in" style="--d:.4s;left:110px;top:250px;display:flex;gap:12px">${["London", "Johannesburg", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
-    <div class="abs" style="left:110px;right:110px;top:320px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
-  onStep(el, s) { el.querySelectorAll(".oftile").forEach((t) => t.classList.toggle("on", s >= 1)); },
-  notes: `<b>Daphine / David.</b> One click lights all ten; the presenter says the detail: <b>Annie</b> payments infrastructure (Citi) in 11 sub-Saharan markets and the UK · <b>Praise</b> Africa CDC HQ, Addis Ababa · <b>Daphine</b> Gates Foundation Scholar · <b>Vivian</b> a central bank, digital transformation across sectors in Rwanda and Ethiopia · <b>Kelvin</b> World Bank policy paper · <b>Mwai</b> ~1M users, 70+ stores · <b>David (Busayomi)</b> Erasmus Mundus, 3 countries · <b>Agnes & Joseph</b> Big 4 (PwC & EY) regional management and leadership · <b>Akudo</b> Mandela Washington Fellow, Louisiana State University · <b>Luciana</b> HTAi Jill Sanders Memorial Scholar: awarded by Health Technology Assessment international in honour of Dr Jill Sanders (former HTAi Vice President, CEO of CADTH); it builds health technology assessment capacity in Africa and funded her MSc in Health Economics and Policy. Message: “The international experience is already in the room.”` });
+add({ sec: 4, title: "International experience (10 tiles)", cls: "cream", steps: 0,
+  html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">International experience</div></div>
+    <div class="abs in" style="--d:.2s;left:110px;top:160px;display:flex;gap:12px">${["London", "Johannesburg", "Addis Ababa", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
+    <div class="abs" style="left:110px;right:110px;top:250px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
+  onStep(el) { el.querySelectorAll(".oftile").forEach((t) => t.classList.add("on")); },
+  notes: `<b>Daphine / David.</b> All ten tiles are on screen when the slide opens; the presenter says the detail: <b>Annie</b> 11 emerging markets + the UK (Citi) · <b>Praise</b> Nigerian doctor at Africa CDC HQ, Addis Ababa · <b>Daphine</b> Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar) · <b>Vivian</b> from Nairobi: multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG) · <b>Kelvin</b> World Bank policy paper · <b>Mwai</b> ~1M users in Sub-Saharan Africa, 70+ stores in South Africa, global brands · <b>David (Busayomi)</b> studied in Germany, Italy and France; researched with P&G and Bayer · <b>Agnes & Joseph</b> Big 4 (PwC & EY) regional management and leadership · <b>Akudo</b> Mandela Washington Fellow, Louisiana State University · <b>Luciana</b> Korea Foundation for International Healthcare + Africa CDC; HTAi Jill Sanders Memorial Scholar (awarded by Health Technology Assessment international; funded her MSc in Health Economics and Policy).` });
 
 add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", steps: 3,
   html: () => { const W = 700, H = 760, L = 120, T = 260, p = proj(W, H, 10), G = p([10.4, 51.2]), gx = L + G[0], gy = T + G[1]; let arcs = "", dots = "";
@@ -880,7 +887,7 @@ add({ sec: 5, title: "Africa is not one market. Listen. Understand. Adapt.", cls
       <div style="position:absolute;left:160px;top:950px;font:900 36px var(--head);color:#fff">Germany</div><div style="position:absolute;right:170px;top:950px;font:900 36px var(--head);color:#fff">Africa</div></div>${sec(5)}${brand()}`; },
   notes: `<b>Mwai:</b> click 1 lights up four countries in four regions. “Africa is not one market. It is not one culture, one language or one way of doing business. The business environment in Malawi may look very different from that in Nigeria, Kenya or Morocco. Even within the same country, business practices can vary depending on the industry, location and organisation.” Click 2: <b>Listen. Understand. Adapt.</b> with the 32 fellows forming a bridge. “This is where we, as AFRIKA KOMMT! fellows, have an opportunity to contribute… We’re not here to suggest that we know everything about Africa. But we are here to help ask better questions, challenge assumptions and build bridges… Successful international collaboration isn’t about expecting everyone to do business the same way. It’s about understanding each other well enough to do business together.”` });
 
-/* ---------- 6 · Why we take part (Hannah) ---------- */
+/* ---------- 6 · Why we take part (Hanna) ---------- */
 add({ sec: 6, title: "Dreaming bigger: from seed to baobab", cls: "dark", steps: 4,
   html: () => `<canvas class="fx" data-fx="sun"></canvas>
     <div class="abs" style="left:110px;top:120px;width:760px">
@@ -894,7 +901,7 @@ add({ sec: 6, title: "Dreaming bigger: from seed to baobab", cls: "dark", steps:
     ${sec(6)}${brand()}`,
   onEnter(el) { const s = el.querySelector("#bb4"); s.dataset.p = 0; grow(s, 0); s.style.transform = "translate(120px,0)"; },
   onStep(el, s) { tweenGrow(el.querySelector("#bb4"), [0.02, 0.1, 0.32, 0.6, 1][s], 2400); el.querySelectorAll(".stg").forEach((c) => (c.style.opacity = +c.dataset.i === Math.max(0, s - 1) || (s === 0 && c.dataset.i === "0") ? 1 : .35)); },
-  notes: `<b>Hannah.</b> Each click grows the tree: seed → sprout → young tree → full baobab (with roots spreading and sunlight). Message: “Our talent and potential have always existed. We take part because AFRIKA KOMMT! provides an environment in which we can nurture that potential.”` });
+  notes: `<b>Hanna.</b> Each click grows the tree: seed → sprout → young tree → full baobab (with roots spreading and sunlight). Message: “Our talent and potential have always existed. We take part because AFRIKA KOMMT! provides an environment in which we can nurture that potential.”` });
 
 add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
   html: () => `<div class="abs" style="left:110px;top:100px;width:1700px">
@@ -909,7 +916,7 @@ add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
         ${[["Petty Tanghanwaye", "Togo. B. Braun fellow in 2015; now leads B. Braun Medical Ghana.", "petty"], ["Diana Njeri Waithanji", "Kenya. Joined SAP through the programme in 2021; now a senior cybersecurity engineer in Munich.", "diana"]].map((a, i) => `<div class="card" data-s="4" style="--d:${i * .15}s;padding:30px 34px;display:flex;gap:28px;align-items:center"><div style="width:110px;height:110px;flex:none;border-radius:50%;overflow:hidden;background:var(--green-soft)"><img src="alumni/${a[2]}.jpg" alt="${a[0]}" style="width:100%;height:100%;object-fit:cover"></div><div><div class="h xs g">${a[0]}</div><div class="lead" style="font-size:24px;margin-top:8px">${a[1]}</div></div></div>`).join("")}
       </div></div>${sec(6)}${brand()}`,
   onStep(el) { countUp(el); },
-  notes: `<b>Hannah:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos from the doc (29 Nov).</i>` });
+  notes: `<b>Hanna:</b> “We are inspired by those who came before us. Their achievements show what’s possible from this experience, and motivate us to create our own impact.” <i>Alumni photos from the doc (29 Nov).</i>` });
 
 
 /* Germany with the six host companies at their headquarters (fellows may work at other sites of the same company) */
@@ -942,7 +949,7 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     </div>
     <div class="abs" data-s="3" style="left:0;right:0;top:850px;text-align:center"><div class="h s" style="color:var(--gold-2)">When you look towards Africa, we’ll be beside you saying: let me show you.</div></div>
     ${sec(6)}${brand()}`,
-  notes: `<b>Hannah:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom). The map of Germany shows the six host companies at their headquarters with the number of fellows each hosts: SAP (Walldorf) 10, Boehringer Ingelheim (Ingelheim am Rhein) 8, Merck (Darmstadt) 5, B. Braun (Melsungen) 4, Bosch (Gerlingen, near Stuttgart) 3, ODDO BHF (Frankfurt am Main) 2, under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
+  notes: `<b>Hanna:</b> two-way exchange: we come to learn, and we bring valuable knowledge, expertise and perspectives of our own. Gold dashes flow from Africa to Germany (top), green ones flow back to Africa (bottom). The map of Germany shows the six host companies at their headquarters with the number of fellows each hosts: SAP (Walldorf) 10, Boehringer Ingelheim (Ingelheim am Rhein) 8, Merck (Darmstadt) 5, B. Braun (Melsungen) 4, Bosch (Gerlingen, near Stuttgart) 3, ODDO BHF (Frankfurt am Main) 2, under the tagline “An Initiative of German Industry for Future Leaders from Africa”. “This is a cultural and experience exchange. When you look towards Africa, we also intend to be standing beside you, saying: let me show you.”` });
 
 /* ---------- 7 · What we expect (Udoka; rebuilt 29 Nov from her brief: black, white and forest green; every reveal on click; no standalone 618 slide) ---------- */
 const WG = "#6cc08b"; // forest-green accent that reads on black
@@ -1228,7 +1235,7 @@ let idx = 0, step = 0, started = false;
 const PVIEW = /[?&]presenter/.test(location.search);
 const BCH = "BroadcastChannel" in window ? new BroadcastChannel("ak15-deck") : null;
 if (BCH) BCH.onmessage = (e) => { const m = e.data || {}; if (m.t !== "nav") return; if (!started) begin();
-  if (m.i === idx && m.s === step) return; const sound = !PVIEW && idx === 0 && m.i === 0 && m.s === 1 && step === 0; go(m.i, m.s); if (sound) deepNote(); };
+  if (m.i === idx && m.s === step) return; go(m.i, m.s); };
 let pvT0 = Date.now();
 function pvUpdate() { if (!PVIEW) return; const sl = S[idx], nx = S[idx + 1];
   document.getElementById("pvPos").textContent = `Slide ${idx + 1} / ${S.length}${sl.steps ? ` · click ${step}/${sl.steps}` : ""}`;
@@ -1259,7 +1266,7 @@ function go(i, s = 0, dir = 1) {
   applyStep(S[i], step, true);
   ui();
 }
-function next() { if (!started) return begin(); const sl = S[idx]; if (step < (sl.steps || 0)) { step++; applyStep(sl, step); if (idx === 0 && step === 1) deepNote(); ui(); } else if (idx < S.length - 1) go(idx + 1, 0); }
+function next() { if (!started) return begin(); const sl = S[idx]; if (step < (sl.steps || 0)) { step++; applyStep(sl, step); ui(); } else if (idx < S.length - 1) go(idx + 1, 0); }
 function prev() { const sl = S[idx]; if (step > 0) { step--; applyStep(sl, step); ui(); } else if (idx > 0) go(idx - 1, S[idx - 1].steps || 0, -1); }
 function ui() {
   const sl = S[idx];
@@ -1271,7 +1278,7 @@ function ui() {
   if (BCH) BCH.postMessage({ t: "nav", i: idx, s: step });
   pvUpdate();
 }
-function begin() { if (started) return; started = true; document.getElementById("start")?.remove(); try { ac().resume(); } catch (e) {} }
+function begin() { if (started) return; started = true; document.getElementById("start")?.remove(); try { ac().resume(); } catch (e) {} if (idx === 0 && step === 0 && !PVIEW) deepNote(); } // v3: the opening sound starts as the first slide appears
 // grid of all slides
 (() => {
   let h = `<h2>All slides</h2><p class="help">Click a slide to jump to it. G or Esc closes this.</p>`;

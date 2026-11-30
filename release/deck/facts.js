@@ -133,7 +133,7 @@ window.DECK_FACTS = {
  "F14": {
   "short": "Praise",
   "fun": "Praise is discovering new hobbies, with a renewed appreciation for music.",
-  "serious": "Set up Chronicare's first Quality Assurance Team and managed 15 community health workers on diabetes and hypertension.",
+  "serious": "Contributed to continental health policy at Africa CDC, coordinating and engaging with partners and AU Member States to advance health priorities across Africa.",
   "official": "Praise Adedeji",
   "goes": "Praise",
   "what": "Medical Doctor",
@@ -152,7 +152,7 @@ window.DECK_FACTS = {
  },
  "F16": {
   "short": "Annie",
-  "fun": "Annie has twice attempted a one-day dash up the mountain; third time’s the charm.",
+  "fun": "Annie has twice attempted a one-day dash up Mt. Kenya 🇰🇪; third time’s the charm.",
   "serious": "Payments infrastructure at Citi in 11 sub-Saharan markets and the UK; raised trade straight-through processing from 57% to 90%.",
   "official": "Annie Gitau",
   "goes": "Annie",
@@ -166,7 +166,7 @@ window.DECK_FACTS = {
   "serious": "Earned a KPMG Shine Award for driving technology-enabled transformations; an Oracle East Africa Champion.",
   "official": "Alice Vivian Okeyo",
   "goes": "Vivian",
-  "what": "IT Consultant",
+  "what": "Senior Technology & Innovation Consultant",
   "host": "Boehringer Ingelheim",
   "hostRole": "Digital Solution Specialist"
  },
@@ -231,8 +231,8 @@ window.DECK_FACTS = {
   "hostRole": "Project Manager, More Health"
  },
  "F24": {
-  "short": "Hannah",
-  "fun": "Hannah is a competitive arcade gamer and really good at foosball.",
+  "short": "Hanna",
+  "fun": "Hanna is a competitive arcade gamer and really good at foosball.",
   "serious": "Managed fintech payment projects with major airlines across EMEA at Flocash.",
   "official": "Hanna Kibret Shiferaw",
   "goes": "Hanna",
@@ -262,18 +262,18 @@ window.DECK_FACTS = {
  },
  "F27": {
   "short": "Salma",
-  "fun": "Salma likes going to Polygon.",
+  "fun": "Salma likes swimming.",
   "serious": "Co-founded Fidu Export and drives Sinanli Tanker-Trailer's growth across the Middle East, North Africa and Europe.",
   "official": "Salma Zahour",
   "goes": "Salma",
-  "what": "Export Manager",
+  "what": "Business Development Executive and Export Manager",
   "host": "Bosch",
   "hostRole": "Sales & Marketing, Industrial Boilers"
  },
  "F28": {
   "short": "Busayomi",
   "fun": "Busayomi once earned three master's degrees in two years.",
-  "serious": "Cut average BI dashboard refresh time from 3 hours to under 20 minutes at Babban Gona.",
+  "serious": "Cut business intelligence refresh from 3 hours to under 20 minutes across 100,000+ farmers’ data.",
   "official": "Busayomi Thompson-Ajayi",
   "goes": "David",
   "what": "Chemical Engineer",
@@ -292,8 +292,8 @@ window.DECK_FACTS = {
  },
  "F30": {
   "short": "Claudia",
-  "fun": "Claudia enjoys humanitarian work, community engagement and hair braiding.",
-  "serious": "Persuaded five cement vendors in Cameroon to start selling Dangote Cement products.",
+  "fun": "Claudia enjoys humanitarian work and hair braiding.",
+  "serious": "Contributed to sales growth and market penetration through strategic vendor acquisition, customer relationship management, and cross-selling initiatives that expanded product adoption among existing and prospective clients.",
   "official": "Vumotigah Claudia",
   "goes": "Claudia",
   "what": "Corporate Banking & Business Development",
