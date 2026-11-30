@@ -141,12 +141,13 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 @keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
 .fcard h3 { margin: 0; text-align: center; font: 900 46px/1 var(--head); letter-spacing: -.035em; color: var(--green-2); }
 .fcard .role { text-align: center; font: 600 20px/1.35 var(--body); color: var(--ink-2); margin: 10px 0 18px; min-height: 54px; }
-.fcard .fact { display: flex; gap: 14px; align-items: flex-start; font: 500 22px/1.38 var(--body); color: var(--ink); margin-top: 12px; }
+.fcard .fact { display: flex; gap: 16px; align-items: flex-start; font: 500 22px/1.4 var(--body); color: var(--ink); margin-top: 14px; }
 .fcard .fact i { flex: none; font-style: normal; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; font: 800 18px var(--head); margin-top: 1px; }
 .fcard .fact.fun i { background: var(--gold-soft); color: var(--gold); }
 .fcard .fact.ser i { background: var(--green-soft); color: var(--green); }
 .fcard .goes { text-align: center; font: 600 20px var(--body); color: var(--gold); margin-top: 6px; }
 .fcard .host { margin-top: auto; padding-top: 16px; border-top: 2px solid var(--green-soft); text-align: center; }
+.fcard .gap { flex: 1 0 22px; } .fcard.longfact .fact { font-size: 19.5px; } .fcard.longfact.compact .fact { font-size: 16.5px; } .fcard .gap + .host { margin-top: 0; } /* 30 Nov: always at least 22px between the last fact and the company line */
 .fcard .fact + .host, .fcard .role + .host { margin-top: auto; }
 .fcard .host { border-top: 4px solid var(--hc) !important; }
 .fcard .host b { display: block; font: 900 21px var(--head); color: var(--hc); letter-spacing: .02em; }
@@ -160,7 +161,7 @@ svg.map .lab { font: 700 22px var(--head); fill: var(--ink); }
 .fcard.compact .ph { width: 140px; height: 140px; margin-bottom: 16px; }
 .fcard.compact h3 { font-size: 36px; }
 .fcard.compact .role { font-size: 17px; min-height: 46px; margin: 8px 0 10px; }
-.fcard.compact .fact { font-size: 18px; margin-top: 8px; }
+.fcard.compact .fact { font-size: 18px; margin-top: 11px; gap: 14px; }
 .fcard.compact .fact i { width: 30px; height: 30px; font-size: 15px; }
 
 /* ---------- misc ---------- */
@@ -279,34 +280,34 @@ for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).pus
 const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
-const ROUNDS = [ // fact-checked 29 Nov 2026: each country has a fun fact and a "brag" fact; overclaims reworded (see notes per round)
+const ROUNDS = [ // 30 Nov: shorter texts so the room can read them in a glance (sources and nuance stay in the notes)
   { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
-    clues: ["Rainforest, savannah, mountains, coast and 250+ languages, all in one country.", "One of the world’s top five cocoa producers."] },
-  { c: "Egypt", fmt: "number", region: "North Africa", num: 5000, pre: "", unit: "years", line: "of recorded history. Today it runs the canal that, in normal years, carries about 12% of world trade." },
-  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "Its great lake is about 365 miles long and 52 wide: the “Calendar Lake”. It also opened Africa’s first humanitarian drone-testing corridor." },
-  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 70, pre: "~", unit: "%", line: "of the world’s gum arabic came from here before its war: the ingredient that keeps soft drinks and sweets stable." },
+    clues: ["Rainforest, savannah, mountains, coast and 250+ languages.", "A top-five cocoa producer worldwide."] },
+  { c: "Egypt", fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history. Today it runs a canal carrying about 12% of world trade." },
+  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "long: its lake is the “Calendar Lake”. Also home to Africa’s first humanitarian drone corridor." },
+  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 70, pre: "~", unit: "%", line: "of the world’s gum arabic came from here before its war. It keeps soft drinks stable." },
   { c: "Ethiopia", fmt: "clues", region: "East Africa",
-    clues: ["Its calendar has 13 months.", "New Year falls in September, and right now it’s only 2019 there.", "In 2024 it became the first country to ban imports of private petrol and diesel cars."] },
+    clues: ["Its calendar has 13 months.", "New Year is in September, and it’s 2019 there.", "First country to ban imports of private petrol and diesel cars."] },
   { c: "Ghana", fmt: "clues", region: "West Africa",
-    clues: ["It had emojis before phones did: its Adinkra symbols pack a whole proverb into one image.", "Africa’s largest gold producer."] },
+    clues: ["Emojis before phones: Adinkra symbols, a proverb in one image.", "Africa’s largest gold producer."] },
   { c: "Morocco", fmt: "clues", region: "North Africa",
-    clues: ["Goats here climb the Argan tree which grows naturally nowhere else on Earth.", "The oldest known Homo sapiens fossils were found here, at Mount Irhoud.", "Hospitality here is famously poured from high above the glass in the form of sweet green mint tea, often called ‘Berber whiskey’."] },
+    clues: ["Goats climb its Argan trees, which grow naturally nowhere else.", "The oldest known Homo sapiens fossils: Mount Irhoud.", "Mint tea poured from high above the glass: ‘Berber whiskey’."] },
   { c: "Tanzania", fmt: "beat", region: "East Africa",
-    clues: ["The only place on Earth where tanzanite, a rare blue-violet gem, is mined.", "Birthplace of Singeli: music at up to 300 beats per minute. That’s the pulse you’re seeing."] },
+    clues: ["The only place on Earth tanzanite is mined.", "Home of Singeli: up to 300 beats per minute."] },
   { c: "Uganda", fmt: "clues", region: "East Africa",
-    clues: ["It makes a fabric from tree bark, a craft UNESCO protects. You see a tree; they see cloth.", "Home to the Nile’s famous source, where it flows out of Lake Victoria.", "Africa’s largest Robusta coffee producer."] },
+    clues: ["Makes cloth from tree bark, a UNESCO-protected craft.", "Home to the Nile’s famous source at Lake Victoria.", "Africa’s largest Robusta coffee producer."] },
   { c: "Kenya", fmt: "rapid", region: "East Africa",
-    clues: ["Turkana Boy, one of the most complete early-human skeletons, was found here.", "It pioneered mobile money: M-Pesa let millions pay by text message from 2007.", "Lake Turkana is the world’s largest permanent desert lake."] },
+    clues: ["Turkana Boy, a near-complete early-human skeleton, was found here.", "Pioneered mobile money: M-Pesa, 2007.", "Lake Turkana: the world’s largest desert lake."] },
   { c: "Nigeria", fmt: "clues", region: "West Africa",
-    clues: ["Its medieval earthworks, about 16,000 km, are the longest ever built before machines (Guinness).", "Its film industry, Nollywood, makes more films than Hollywood.", "One of the highest twin-birth rates in the world."] },
+    clues: ["Its medieval earthworks (~16,000 km) are the longest built before machines.", "Nollywood makes more films than Hollywood.", "One of the world’s highest twin-birth rates."] },
 ];
 const FACTNOTE = {
   Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
-  Egypt: "“7,000 years” is a tourism slogan; writing starts c. 3200 BCE, so 5,000+. Suez share is for normal years (Red Sea attacks cut traffic in 2024–25).",
+  Egypt: "7,000 years as the team asked (30 Nov); it counts from the first Nile settlements, while writing starts c. 3200 BCE. The Suez share is for normal years (Red Sea attacks cut traffic in 2024–25).",
   Malawi: "Britannica gives ~360 miles; the nickname comes from ~365 × 52 miles. Drone corridor: UNICEF 2017.",
   Sudan: "Pre-war share (~70%); exports fell sharply after 2023. Say it lightly.",
   Ethiopia: "Year 2019 is correct on 4 Dec 2026. The ban covers private non-electric cars and was the first anywhere.",
-  Morocco: "Wording from the Moroccan fellows (30 Nov). Note: argan also grows wild in a small pocket of south-west Algeria.",
+  Morocco: "From the Moroccan fellows, shortened (30 Nov). In full: “Goats here climb the Argan tree which grows naturally nowhere else on Earth.” “The oldest known Homo sapiens fossils were found here, at Mount Irhoud.” “Hospitality here is famously poured from high above the glass in the form of sweet green mint tea, often called ‘Berber whiskey’.”",
   Uganda: "The most distant Nile headwaters are in Rwanda/Burundi, hence “famous source”. Barkcloth: UNESCO intangible heritage.",
   Kenya: "Doc’s Olduvai fact is Tanzanian, so Turkana Boy is used. Rhino fact swapped for M-Pesa (brag, less cliché).",
   Nigeria: "“Four times the Great Wall” is outdated (Great Wall re-measured at 21,196 km); this uses the Guinness record instead. Twins: Igbo-Ora. Nollywood: by number of films (UNESCO).",
@@ -635,13 +636,13 @@ ROUNDS.forEach((R, ri) => {
           <div class="h s g in" style="font-size:58px">${one ? "And coming from" : "Coming from"} ${esc(R.c)}${chunks.length > 1 ? ` <span style="color:var(--gold);font-size:40px">${ci + 1}/${chunks.length}</span>` : ""}</div></div>
         <div class="abs" style="right:70px;top:30px;width:150px;height:170px">${mapSVG({ w: 150, h: 170, focus: R.c })}</div>
         <div class="fgrid" style="left:${left}px;top:${compact ? 210 : 230}px;grid-template-columns:repeat(${cols},${W}px);gap:${gap}px">
-          ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}" data-s="0" data-fx="pop" style="--d:${(i * 0.12).toFixed(2)}s">
+          ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}${(f.serious || "").length > 170 ? " longfact" : ""}" data-s="0" data-fx="pop" style="--d:${(i * 0.12).toFixed(2)}s">
             <div class="ph">${photo(f)}</div><h3 style="${f.full.length > 26 ? "font-size:28px" : f.full.length > 18 ? "font-size:32px" : f.full.length > 14 ? "font-size:38px" : ""}">${esc(f.full)}</h3>
             ${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
             <div class="role">${esc(f.what || f.role.replace(/s*(formerly[^)]*)/, "").replace(/;.*$/, ""))}</div>
             ${f.serious ? `<div class="fact ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}
             ${f.fun ? `<div class="fact fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
-            ${f.host ? `<div class="host" style="--hc:${HOSTC[f.host] || "var(--green)"}"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
+            <div class="gap"></div>${f.host ? `<div class="host" style="--hc:${HOSTC[f.host] || "var(--green)"}"><b>${esc(f.host)}</b><span>${esc(f.hostRole || "")}</span></div>` : ""}
           </div>`).join("")}
         </div>${brand()}`,
       onStep(el, s) { el.querySelectorAll(".fcard").forEach((c) => c.classList.toggle("on", c.classList.contains("on"))); if (s > 0) ding(1.5); },
@@ -1053,12 +1054,12 @@ const MEDIA = window.DECK_MEDIA || [];
 add({ sec: 8, title: "Blooper reel", cls: "dark", steps: 1,
   html: () => `<div class="abs" style="left:0;right:0;top:60px;text-align:center"><div class="kick in" style="color:var(--gold-2)">Coming up · about 1½ minutes</div><div class="h m in" style="--d:.2s;margin-top:10px;color:#fff">The blooper reel</div></div>
     ${MEDIA.includes("bloopers.mp4")
-      ? `<div class="abs in" style="--d:.3s;left:300px;top:250px;width:1320px;height:743px;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);background:#000"><video src="media/bloopers.mp4" ${MEDIA.includes("bloopers-poster.jpg") ? 'poster="media/bloopers-poster.jpg"' : ""} playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;display:block"></video>
-          <div class="playhint" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);transition:opacity .4s"><div style="width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center"><div style="margin-left:14px;width:0;height:0;border-left:54px solid var(--green-2);border-top:34px solid transparent;border-bottom:34px solid transparent"></div></div></div></div>`
+      ? `<div class="abs in" style="--d:.3s;left:300px;top:250px;width:1320px;height:743px;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);background:#000"><video src="media/bloopers.mp4" ${MEDIA.includes("bloopers-poster.jpg") ? 'poster="media/bloopers-poster.jpg"' : ""} controls playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;display:block"></video>
+          <div class="playhint" style="position:absolute;inset:0 0 60px 0;display:grid;place-items:center;background:rgba(0,0,0,.35);transition:opacity .4s;pointer-events:none"><div style="width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center"><div style="margin-left:14px;width:0;height:0;border-left:54px solid var(--green-2);border-top:34px solid transparent;border-bottom:34px solid transparent"></div></div></div></div>`
       : `<div class="abs" style="left:0;right:0;top:520px;text-align:center"><div class="lead" style="color:rgba(255,255,255,.7)">45 seconds of everything that went into this “mockumentary”.</div></div>`}`,
-  onStep(el, s) { const v = el.querySelector("video"), h = el.querySelector(".playhint"); if (v) { if (s >= 1) { v.currentTime = 0; v.play().catch(() => {}); if (h) h.style.opacity = 0; } else { v.pause(); if (h) h.style.opacity = 1; } } },
+  onStep(el, s) { const v = el.querySelector("video"), h = el.querySelector(".playhint"); if (v && !el._vb) { el._vb = 1; v.addEventListener("play", () => { if (h) h.style.opacity = 0; }); } if (v) { if (s >= 1) { v.currentTime = 0; v.play().catch(() => {}); if (h) h.style.opacity = 0; } else { v.pause(); if (h) h.style.opacity = 1; } } },
   onEnter(el) { const v = el.querySelector("video"), h = el.querySelector(".playhint"); if (v) { v.pause(); v.currentTime = 0; } if (h) h.style.opacity = 1; },
-  notes: `<b>Blooper reel (about 1½ minutes).</b> The slide says a video is coming, with a play button over the first frame. Click once to play; let it finish, then click on. Make sure the laptop sound is on.` });
+  notes: `<b>Blooper reel (about 1½ minutes).</b> The slide says a video is coming, with a play button over the first frame. Click once to play (or use the video controls to pause, scrub or change the volume); moving to the next slide stops it. Make sure the laptop sound is on.` });
 
 add({ sec: 8, title: "Danke", cls: "green", steps: 0,
   html: () => `<canvas class="fx" data-fx="dust"></canvas><div class="abs" style="left:0;right:0;top:300px;text-align:center"><div class="h xl in">Danke<span style="color:var(--gold-2)">!</span></div><div class="lead in" style="--d:.3s;margin-top:30px">Thank you · Asante · Ẹ ṣé · Shukran · Merci · Zikomo · Ameseginalehu</div><div class="in" style="--d:.5s;margin-top:70px">${akLogo(true)}</div></div>`,
@@ -1206,6 +1207,7 @@ function go(i, s = 0, dir = 1) {
   const prev = S[idx];
   if (i !== idx || !prev.el.classList.contains("active")) {
     prev.el.classList.remove("active");
+    prev.el.querySelectorAll("video").forEach((v) => v.pause()); // 30 Nov: leaving a slide stops its video
     if (started && i !== idx) whoosh();
     const sl = S[i];
     resetCounts(sl.el);
@@ -1262,7 +1264,7 @@ addEventListener("keydown", (e) => {
 });
 document.getElementById("start").addEventListener("click", begin);
 let lastClick = 0;
-stage.addEventListener("click", (e) => { if (e.target.closest("a,button,iframe")) return; const t = performance.now(); if (t - lastClick < 350) return; lastClick = t; next(); });
+stage.addEventListener("click", (e) => { if (e.target.closest("a,button,iframe,video")) return; const t = performance.now(); if (t - lastClick < 350) return; lastClick = t; next(); });
 document.getElementById("hud").addEventListener("click", (e) => { const a = e.target.closest("button")?.dataset.a; if (a === "prev") prev(); if (a === "next") next(); if (a === "grid") toggle("grid-on"); if (a === "notes") toggle("notes-on"); if (a === "mute") mute(); if (a === "fs") fs(); });
 let hudT; addEventListener("mousemove", () => { document.body.classList.add("hud-show"); clearTimeout(hudT); hudT = setTimeout(() => document.body.classList.remove("hud-show"), 1800); });
 addEventListener("wheel", (e) => { const sl = S[idx]; if (!sl || sl.title !== "End credits") return; // v3: scroll to speed the credits up

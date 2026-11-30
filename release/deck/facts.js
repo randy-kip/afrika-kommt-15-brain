@@ -52,8 +52,8 @@ window.DECK_FACTS = {
  },
  "F06": {
   "short": "Timi",
-  "fun": "Timi loves baking.",
-  "serious": "Grew Tech Safari's newsletter from 18,000 to 62,000 subscribers in six months.",
+  "fun": "Timi writes award-winning fiction, published across three continents.",
+  "serious": "Grew a publication to 6 million readers in 11 months, and led a media product from $15K to nearly $100K in annual revenue.",
   "official": "Oluwatimilehin Odueso",
   "goes": "Timi",
   "what": "Communications & Content Strategist",
@@ -123,7 +123,7 @@ window.DECK_FACTS = {
  "F13": {
   "short": "Iredia",
   "fun": "Iredia loves football.",
-  "serious": "Completed SAP's Young Professionals Program, then became an SAP Basis Engineer and ABAP Developer in energy.",
+  "serious": "Completed SAP's Young Professionals Program, then became an SAP Basis Engineer and ABAP Developer at Renaissance Africa Energy Company.",
   "official": "Iredia Aiyudu",
   "goes": "Iredia",
   "what": "SAP Basis Administrator & ABAP Developer",
