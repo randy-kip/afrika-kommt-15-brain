@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx3rch45"></script>
-<script src="../africa.js?v=mx3rch45"></script>
-<script src="facts.js?v=mx3rch45"></script>
+<script src="../data.js?v=mx3rks6h"></script>
+<script src="../africa.js?v=mx3rks6h"></script>
+<script src="facts.js?v=mx3rks6h"></script>
 <script>
 (() => {
 "use strict";
@@ -671,8 +671,8 @@ ROUNDS.forEach((R, ri) => {
       <div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>${brand()}`,
       onStep(el, s) { el.querySelectorAll(".cz .it, .czt div").forEach((e) => e.classList.toggle("on", +e.dataset.k === s)); },
       onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL) return;
-        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 6000); },
-      notes: `<b>TEST ONLY (temporary carousel example).</b> One Kenyan fellow at a time, large. It moves on by itself every 6 seconds; a click skips to the next person straight away, and after the last person the next click leaves the slide. To take it out: set CAROUSEL_TEST to false in app/deck.html.` });
+        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 4000); }, // 30 Nov: 4 seconds per person
+      notes: `<b>TEST ONLY (temporary carousel example).</b> One Kenyan fellow at a time, large. It moves on by itself every 4 seconds; a click skips to the next person straight away, and after the last person the next click leaves the slide. To take it out: set CAROUSEL_TEST to false in app/deck.html.` });
   }
 });
 
