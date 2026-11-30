@@ -6,3 +6,4 @@ scripts/apply-facts.mjs
 scripts/li-round-*.mjs
 node_modules/
 .DS_Store
+.wrangler/

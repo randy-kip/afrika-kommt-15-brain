@@ -1,0 +1,11 @@
+# Cloudflare Pages headers (ignored by GitHub Pages).
+# Cloudflare's edge cache is cleared on every deploy. HTML, scripts and photos keep the default
+# (browsers re-check each load and get a quick "not modified"), so a changed photo shows up straight away.
+# The blooper reel, its poster, the logo and the QR code rarely change, so browsers keep them for a day.
+/deck/media/*
+  Cache-Control: public, max-age=86400
+/deck-versions/*/media/*
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
