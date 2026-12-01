@@ -21,3 +21,10 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 - Before a big change, or after a version is shown or sent: `node scripts/freeze-deck.mjs <yyyy-mm-dd-label> "<what it was>"`, then commit and `git tag deck-<yyyy-mm-dd-label>` and push with `--tags`.
 - Frozen folders are never edited. To go back to an old version, open its folder, or check out its tag.
 - Every tag also has a GitHub Release with a zip of that deck, which runs offline from a laptop.
+
+## Hosting and exports
+
+- Live deck: https://cohort15-presentation.pages.dev/deck/ (Cloudflare Pages). After any change: `node scripts/build-deck.mjs`, then `npx wrangler pages deploy release --project-name cohort15-presentation --branch main`, then commit and push. The GitHub Pages copy updates on push.
+- Offline HTML: `node scripts/export-html.mjs` makes `exports/html/ak15-deck/` and `exports/ak15-deck-html-<date>.zip`. Unzip and double-click `index.html`; no server or internet needed (offline it uses the system font).
+- PowerPoint with motion: with the local server running (`node scripts/serve.mjs release 8015`), `node scripts/export-motion.mjs` records every click as a short video (about 15 minutes), then `python scripts/build-pptx.py` makes `exports/ak15-deck-motion-<date>.pptx`. One PowerPoint slide per click; each plays its motion automatically, carousels move on after 11 seconds, the blooper reel plays in its frame, and the speaker notes are included. Sound effects are not included.
+- `exports/` is not in git (large files); each export is attached to a GitHub Release instead.

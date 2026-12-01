@@ -1362,6 +1362,8 @@ if (qs.has("check")) setTimeout(() => {
   });
   const pre = document.createElement("pre"); pre.id = "check"; pre.textContent = out.length ? out.join("\n") : "OK: nothing overflows"; document.body.appendChild(pre);
 }, 1500);
+// 1 Dec: hook for scripts/export-motion.mjs (records each click as video for the PowerPoint export); no effect on the deck
+window.__deckExport = { S, go, next };
 })();
 </script>
 </body>

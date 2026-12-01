@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx55h5yo"></script>
-<script src="../africa.js?v=mx55h5yo"></script>
-<script src="facts.js?v=mx55h5yo"></script>
+<script src="../data.js?v=mx57wikm"></script>
+<script src="../africa.js?v=mx57wikm"></script>
+<script src="facts.js?v=mx57wikm"></script>
 <script>
 (() => {
 "use strict";
@@ -1362,6 +1362,8 @@ if (qs.has("check")) setTimeout(() => {
   });
   const pre = document.createElement("pre"); pre.id = "check"; pre.textContent = out.length ? out.join("\n") : "OK: nothing overflows"; document.body.appendChild(pre);
 }, 1500);
+// 1 Dec: hook for scripts/export-motion.mjs (records each click as video for the PowerPoint export); no effect on the deck
+window.__deckExport = { S, go, next };
 })();
 </script>
 </body>
