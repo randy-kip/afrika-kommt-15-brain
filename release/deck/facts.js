@@ -172,8 +172,8 @@ window.DECK_FACTS = {
  },
  "F18": {
   "short": "Meaza",
-  "fun": "Meaza is a curious traveller.",
-  "serious": "Led Huawei's telecom rollout for Safaricom Ethiopia, delivering 1,600+ sites and supporting launch readiness across 17 cities.",
+  "fun": "Coffee enthusiast and curious explorer.",
+  "serious": "PMP-Certified Project Manager specializing in telecom and ICT infrastructure. Delivered 1,600+ new site deployments for Safaricom and 1,000+ site swaps for Ethio Telecom, and contributed to 17 city network launches while maintaining customer satisfaction. Huawei Future Star Award recipient (2022–2024).",
   "official": "Meaza Alemayehu Sori",
   "goes": "Meaza",
   "what": "Project Manager",
@@ -263,7 +263,7 @@ window.DECK_FACTS = {
  "F27": {
   "short": "Salma",
   "fun": "Salma likes swimming.",
-  "serious": "Co-founded Fidu Export and drives Sinanli Tanker-Trailer's growth across the Middle East, North Africa and Europe.",
+  "serious": "I lead international sales and export growth across Europe, Africa and MENA region.",
   "official": "Salma Zahour",
   "goes": "Salma",
   "what": "Business Development Executive and Export Manager",
