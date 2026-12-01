@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx3w91cj"></script>
-<script src="../africa.js?v=mx3w91cj"></script>
-<script src="facts.js?v=mx3w91cj"></script>
+<script src="../data.js?v=mx4xg4on"></script>
+<script src="../africa.js?v=mx4xg4on"></script>
+<script src="facts.js?v=mx4xg4on"></script>
 <script>
 (() => {
 "use strict";
@@ -639,7 +639,7 @@ ROUNDS.forEach((R, ri) => {
         <div class="fgrid" style="left:${left}px;top:${compact ? 210 : 230}px;grid-template-columns:repeat(${cols},${W}px);gap:${gap}px">
           ${ch.map((f, i) => `<div class="fcard ${compact ? "compact" : ""}${(f.serious || "").length > 170 ? " longfact" : ""}" data-s="0" data-fx="pop" style="--d:${(i * 0.12).toFixed(2)}s">
             <div class="ph">${photo(f)}</div><h3 style="${f.full.length > 26 ? "font-size:28px" : f.full.length > 18 ? "font-size:32px" : f.full.length > 14 ? "font-size:38px" : ""}">${esc(f.full)}</h3>
-            ${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="goes">(${esc(f.goes)})</div>` : ""}
+            <!-- 1 Dec: official names only, no bracketed go-by name -->
             <div class="role">${esc(f.what || f.role.replace(/s*(formerly[^)]*)/, "").replace(/;.*$/, ""))}</div>
             ${f.serious ? `<div class="fact ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}
             ${f.fun ? `<div class="fact fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
@@ -665,7 +665,7 @@ ROUNDS.forEach((R, ri) => {
       <div class="cz-badge">Test · temporary</div>
       <div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px"><img src="${FLAGS.Kenya || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)"><div class="h s g in" style="font-size:58px">Coming from Kenya</div></div>
       <div class="cz">${P.map((f, k) => `<div class="it" data-k="${k}"><div class="ph">${photo(f)}</div><div style="flex:1">
-          <h3>${esc(f.full)}</h3>${f.goes && f.full.split(/\s+/)[0] !== f.goes ? `<div class="nick">(${esc(f.goes)})</div>` : ""}<div class="what">${esc(f.what || "")}</div>
+          <h3>${esc(f.full)}</h3><div class="what">${esc(f.what || "")}</div>
           ${f.serious ? `<div class="fx ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}${f.fun ? `<div class="fx fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
           ${f.host ? `<div class="co" style="--hc:${HOSTC[f.host] || "var(--green)"}">${esc(f.host)}<span>${esc(f.hostRole || "")}</span></div>` : ""}</div></div>`).join("")}</div>
       <div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>${brand()}`,
@@ -815,7 +815,7 @@ add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", 
 
 const PASS = [[["F16"], "11 emerging markets + the UK (Citi)"], [["F14"], "Nigerian doctor at Africa CDC HQ, Addis Ababa"], [["F22"], "Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar)"], [["F17"], "From Nairobi: Multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG)"], [["F02"], "World Bank policy paper"],
   [["F11"], "~1M users in Sub-Saharan Africa. 70+ stores in South Africa. Global brands."], [["F28"], "Studied in Germany, Italy and France. Researched with P&G and Bayer."], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "Korea Foundation for International Healthcare + Africa CDC. HTAi Scholar."]];
-const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <small>(${esc(f.goes)})</small>` : ""}`; })();
+const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return esc(f.full); })();
 add({ sec: 4, title: "International experience (10 tiles)", cls: "cream", steps: 0,
   html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">International experience</div></div>
     <div class="abs in" style="--d:.2s;left:110px;top:160px;display:flex;gap:12px">${["London", "Johannesburg", "Addis Ababa", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
@@ -1095,7 +1095,7 @@ const HOSTC_DARK = { SAP: "#4da3ff", "Boehringer Ingelheim": "#3fd7a0", Merck: "
 const STAR = [["The opening", ["F32", "F02"]], ["What we offer", ["F28", "F22"]], ["Business culture", ["F11"]], ["Why we take part", ["F24"]], ["What we expect", ["F10"]], ["The clinic under the baobab", ["F28"]]];
 const ROLL_S = 44; // seconds the roll takes; presenters walk back on stage while it runs. ?still&sy=-2000#<n> shows one frame of the roll
 add({ sec: 8, title: "End credits", cls: "black", steps: 1,
-  html: () => { const nm = (f) => `${esc(f.full)}${f.goes && f.full.split(/\s+/)[0] !== f.goes ? ` <i>(${esc(f.goes)})</i>` : ""}`;
+  html: () => { const nm = (f) => esc(f.full); // 1 Dec: official names only
     const cast = fellows.slice().sort((a, b) => a.full.localeCompare(b.full));
     return `<style>
       .roll{position:absolute;left:0;right:0;top:0;text-align:center;color:#fff;transform:translateY(300px)}
@@ -1123,8 +1123,8 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       <div class="cast">${cast.map((f) => `<div><div class="ofimg">${photo(f)}</div>${nm(f)}<div style="font:600 18px var(--body);color:rgba(255,255,255,.7);margin-top:4px">${esc(f.country)}</div><div style="font:800 18px var(--head);margin-top:2px;color:${HOSTC_DARK[f.host] || "#fff"}">${esc(f.host || "")}</div></div>`).join("")}</div>
       <div class="ck">Opening greetings performed live by</div><div class="t">fellows across the room, in six languages</div>
       <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
-      <div class="ck">Director</div><div class="t">Kelvin Gakuo (Kelvin)</div>
-      <div class="ck">Deck, website and visual effects</div><div class="t">Randy Kipkurui (Randy) and Oluwatimilehin Odueso (Timi)</div>
+      <div class="ck">Director</div><div class="t">Kelvin Gakuo</div>
+      <div class="ck">Deck, website and visual effects</div><div class="t">Randy Kipkurui and Oluwatimilehin Odueso</div>
       <div class="ck">Host companies</div><div class="t">${HQ.map((h) => esc(h[0])).join(" · ")}</div>
       <div class="ck">With thanks to</div><div class="t">the AFRIKA KOMMT! team · our managers and mentors<br>our German teachers · our families back home</div>
       <div class="ck">Filmed on location in</div><div class="t">Germany</div><div class="sm">Weather supplied by Mother Nature. We need to talk.</div>
