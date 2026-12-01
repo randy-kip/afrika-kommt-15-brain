@@ -680,10 +680,12 @@ ROUNDS.forEach((R) => {
           ${f.serious ? `<div class="fx ser${f.serious.length > 170 ? " long" : ""}"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}${f.fun ? `<div class="fx fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
           ${f.host ? `<div class="co" style="--hc:${HOSTC[f.host] || "var(--green)"}">${esc(f.host)}<span>${esc(f.hostRole || "")}</span></div>` : ""}</div></div>`).join("")}</div>
       ${solo ? "" : `<div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>`}${brand()}`,
-      onStep(el, s) { el.querySelectorAll(".cz .it, .czt div").forEach((e) => e.classList.toggle("on", +e.dataset.k === s)); },
-      onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL || solo) return;
-        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 4000); }, // 4 seconds per person
-      notes: `<p><b>Carousel:</b> ${solo ? "one fellow, on screen straight away." : `${P.length} fellows, one at a time. It moves on by itself every 4 seconds; a click skips to the next person. After the last person, the next click leaves the slide.`}</p>`
+      onStep(el, s) { el.querySelectorAll(".cz .it, .czt div").forEach((e) => e.classList.toggle("on", +e.dataset.k === s)); el._czArm && el._czArm(s); },
+      onEnter(el) { const me = S.find((x) => x.el === el); clearTimeout(el._cz); if (STILL || solo) return;
+        // 1 Dec: 11 seconds per person (time for each self-introduction); every step, by click or by itself, restarts the full 11 seconds
+        el._czArm = (s) => { clearTimeout(el._cz); if (S[idx] !== me || s >= me.steps) return; el._cz = setTimeout(() => { if (S[idx] === me && step === s) next(); }, 11000); };
+        el._czArm(step); },
+      notes: `<p><b>Carousel:</b> ${solo ? "one fellow, on screen straight away." : `${P.length} fellows, one at a time. It moves on by itself every 11 seconds (time for each self-introduction); a click skips to the next person. After the last person, the next click leaves the slide.`}</p>`
         + `<p><b>Each fellow introduces themselves (doc v4), very short:</b> “Hallo. My name is … from ${esc(R.c)}. I’m joining … in … (focus area, not the long job title).”</p>`
         + P.map((f) => `<p><b>${esc(f.short)}:</b> “Hallo. My name is ${esc(f.short)}, from ${esc(R.c)}. I’m joining ${esc(f.host || "…")} in …” <span style="opacity:.75">${f.serious ? esc(f.serious) : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</span></p>`).join("")
         + `<p>“Please give a hand for ${esc(R.c)}!”</p>` });
