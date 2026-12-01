@@ -281,26 +281,22 @@ const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
 const FELLOW_CAROUSEL = true; // 1 Dec: each country's fellows as one carousel (one person at a time). Set to false to go back to the card grids (frozen as deck-versions/2026-12-01-card-grid)
-const ROUNDS = [ // 30 Nov: shorter texts so the room can read them in a glance (sources and nuance stay in the notes)
-  { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
-    clues: ["Rainforest, savannah, mountains, coast and 250+ languages.", "A top-five cocoa producer worldwide."] },
-  { c: "Egypt", fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history. Today it runs a canal carrying about 12% of world trade." },
-  { c: "Malawi", fmt: "number", region: "Southern Africa", num: 365, unit: "miles", line: "long: its lake is the “Calendar Lake”. Also home to Africa’s first humanitarian drone corridor." },
-  { c: "Sudan", fmt: "number", region: "North-East Africa", num: 70, pre: "~", unit: "%", line: "of the world’s gum arabic came from here before its war. It keeps soft drinks stable." },
-  { c: "Ethiopia", fmt: "clues", region: "East Africa",
-    clues: ["Its calendar has 13 months.", "New Year is in September, and it’s 2019 there.", "First country to ban imports of private petrol and diesel cars."] },
-  { c: "Ghana", fmt: "clues", region: "West Africa",
-    clues: ["Emojis before phones: Adinkra symbols, a proverb in one image.", "Africa’s largest gold producer."] },
-  { c: "Morocco", fmt: "clues", region: "North Africa",
-    clues: ["Goats climb its Argan trees, which grow naturally nowhere else.", "The oldest known Homo sapiens fossils: Mount Irhoud.", "Mint tea poured from high above the glass: ‘Berber whiskey’."] },
-  { c: "Tanzania", fmt: "beat", region: "East Africa",
-    clues: ["The only place on Earth tanzanite is mined.", "Home of Singeli: up to 300 beats per minute."] },
-  { c: "Uganda", fmt: "clues", region: "East Africa",
-    clues: ["Makes cloth from tree bark, a UNESCO-protected craft.", "Home to the Nile’s famous source at Lake Victoria.", "Africa’s largest Robusta coffee producer."] },
-  { c: "Kenya", fmt: "rapid", region: "East Africa",
-    clues: ["Turkana Boy, a near-complete early-human skeleton, was found here.", "Pioneered mobile money: M-Pesa, 2007.", "Lake Turkana: the world’s largest desert lake."] },
-  { c: "Nigeria", fmt: "clues", region: "West Africa",
-    clues: ["Its medieval earthworks (~16,000 km) are the longest built before machines.", "Nollywood makes more films than Hollywood.", "One of the world’s highest twin-birth rates."] },
+const ROUNDS = [ // 1 Dec (doc v4): the guessing game only for five countries, with one-line facts; the other six get a short intro (one fact) before their fellows
+  { c: "Cameroon", game: true, fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
+    clues: ["250+ languages, rainforest to coast.", "A top-five cocoa producer."] },
+  { c: "Egypt", game: true, fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history, and a canal carrying ~12% of world trade." },
+  { c: "Malawi", region: "Southern Africa", one: "Its lake is the “Calendar Lake”: 365 miles long." },
+  { c: "Sudan", region: "North-East Africa", one: "Most of the world’s gum arabic, which keeps soft drinks stable, came from here." },
+  { c: "Ethiopia", game: true, fmt: "clues", region: "East Africa",
+    clues: ["A calendar with 13 months.", "It’s 2019 there.", "First to ban imports of petrol cars."] },
+  { c: "Ghana", game: true, fmt: "clues", region: "West Africa",
+    clues: ["Adinkra symbols: emojis before phones.", "Africa’s largest gold producer."] },
+  { c: "Morocco", game: true, fmt: "clues", region: "North Africa",
+    clues: ["Goats climb its Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’."] },
+  { c: "Tanzania", region: "East Africa", one: "The only place on Earth tanzanite is mined." },
+  { c: "Uganda", region: "East Africa", one: "Africa’s largest Robusta coffee producer." },
+  { c: "Kenya", region: "East Africa", one: "Pioneered mobile money: M-Pesa, 2007." },
+  { c: "Nigeria", region: "West Africa", one: "Nollywood makes more films than Hollywood." },
 ];
 const FACTNOTE = {
   Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
@@ -565,9 +561,24 @@ add({ sec: 2, title: "Game title: Africa, Beyond the Headlines", cls: "green", s
   onStep(el, s) { if (s === 2) ding(); },
   notes: `<b>Kelvin:</b> “Beyond its geography, cultures and landscapes, Africa is also a continent of people… And how much of what we think we know reflects the Africa we know today? We thought we’d find out! We’d like to play a little game: <i>Africa: Beyond the Headlines!</i>” <b>Agnes:</b> “We’ll share some surprising facts about different African countries. Your job is to guess what we’re talking about. Keep track of your own score; it’s just for fun, nobody is checking. Some of you might surprise us. Some of you might surprise yourselves! Ready?”` });
 
-ROUNDS.forEach((R, ri) => {
-  const n = COUNT(R.c), pips = ROUNDS.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
+const GAMES = ROUNDS.filter((r) => r.game);
+ROUNDS.forEach((R) => {
+  const n = COUNT(R.c), ri = GAMES.indexOf(R), pips = GAMES.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
   const dark = ri % 2 === 1;
+  if (!R.game) { // 1 Dec (doc v4): no game show here, just the country and one fact to remember, then its fellows
+    add({ sec: 2, title: `Country: ${R.c}`, cls: "", steps: 0, round: R.c,
+      html: () => `<div class="abs" style="left:110px;top:170px;width:1060px">
+          <div class="kick in">${esc(R.region)}</div>
+          <div class="knock in" style="--d:.15s;font-size:${Math.min(280, Math.floor(1000 / (R.c.length * 0.68)))}px;margin-top:16px">${esc(R.c.toUpperCase())}</div>
+          <div class="flagstrip in" style="--d:.3s;background-image:url('${FLAGS[R.c] || ""}')"></div>
+          <div class="in" style="--d:.45s;display:flex;gap:18px;margin-top:40px;align-items:center"><span class="chip" style="font-size:34px;padding:16px 34px">${n} fellow${n > 1 ? "s" : ""}</span></div>
+          ${R.one ? `<div class="clue in" style="--d:.65s;margin-top:56px;max-width:960px"><div class="n">✦</div><p>${esc(R.one)}</p></div>` : ""}
+        </div>
+        <div class="abs in" style="--d:.3s;left:1150px;top:80px;width:700px;height:900px">${mapSVG({ w: 700, h: 900, focus: R.c, hl: [] })}</div>${brand()}`,
+      onEnter() { ding(); },
+      notes: `<b>${esc(R.c)}</b> (no guessing round here, to save time). Name the country and the one fact: “${esc(R.one || "")}” Next click: its fellows, who each introduce themselves.${FACTNOTE[R.c] ? ` <i>Fact-check: ${FACTNOTE[R.c]}</i>` : ""}` });
+  }
+  if (R.game) {
   const round = `<div class="round"><b class="${dark ? "" : "g"}">Round ${ri + 1}</b><div class="pips">${pips}</div></div>`;
   let body = "", clueSteps = 0;
   if (R.fmt === "number") {
@@ -625,6 +636,7 @@ ROUNDS.forEach((R, ri) => {
     },
     notes: `<b>${esc(R.c)} round.</b> Click 1 shows all the facts. Click 2 starts the 5-second “guess” ring and a blank map; let the room shout answers. Click 3 reveals <b>${esc(R.c.toUpperCase())}</b>, its place on the map and its ${n} fellow${n > 1 ? "s" : ""}.${FACTNOTE[R.c] ? ` <i>Fact-check (29 Nov): ${FACTNOTE[R.c]}</i>` : ""}` });
 
+  }
   // fellows of this country: up to 4 per slide (doc); small groups reveal one by one, big groups all together
   const fs = byCountry[R.c] || [], chunks = [];
   for (let i = 0; i < fs.length; i += 4) chunks.push(fs.slice(i, i + 4));
@@ -672,7 +684,8 @@ ROUNDS.forEach((R, ri) => {
       onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL || solo) return;
         el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 4000); }, // 4 seconds per person
       notes: `<p><b>Carousel:</b> ${solo ? "one fellow, on screen straight away." : `${P.length} fellows, one at a time. It moves on by itself every 4 seconds; a click skips to the next person. After the last person, the next click leaves the slide.`}</p>`
-        + P.map((f) => `<p><b>${esc(f.short)}:</b> ${f.serious ? esc(f.serious) : ""} ${f.fun ? `<i>Fun fact:</i> ${esc(f.fun)}` : ""}</p>`).join("")
+        + `<p><b>Each fellow introduces themselves (doc v4), very short:</b> “Hallo. My name is … from ${esc(R.c)}. I’m joining … in … (focus area, not the long job title).”</p>`
+        + P.map((f) => `<p><b>${esc(f.short)}:</b> “Hallo. My name is ${esc(f.short)}, from ${esc(R.c)}. I’m joining ${esc(f.host || "…")} in …” <span style="opacity:.75">${f.serious ? esc(f.serious) : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</span></p>`).join("")
         + `<p>“Please give a hand for ${esc(R.c)}!”</p>` });
   }
 });
@@ -797,7 +810,7 @@ add({ sec: 4, title: "What do we offer? 32 · 11 · 8", cls: "dark", steps: 3,
 
 const EXPERT = [
   [1, ["F23", "F09"], "Health + AI", "Luciana + Randy: healthcare delivery designed with technology from day one."],
-  [1, ["F08", "F14"], "Health systems + market access", "Akudo + Praise: USAID and US-CDC projects across clinics and hospitals, plus multi-centre chronic disease improvement across Southwestern Nigeria."],
+  // 1 Dec (doc v4): Akudo + Praise card removed, they are on the next slide
   [1, ["F24"], "Payments + Sustainability", "Hanna: a payments mind on a sustainability challenge."],
   [2, ["F13"], "Energy, engineering + SAP", "Iredia: Shell’s Nigerian operations (now Renaissance Africa Energy). Concrete to code."],
   [3, ["F32", "F09", "F07"], "Founders", "Agnes, Randy + Chikaodiri: SmartShelf AI, KiDaFlow, KoreAxis. Some of us build the companies too."],
@@ -805,24 +818,24 @@ const EXPERT = [
 add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 1,
   html: () => { seed(15); const N = 40, P = Array.from({ length: N }, () => [60 + rnd() * 1800, 60 + rnd() * 960]); let L = "";
     P.forEach((a, i) => P.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 300) L += `<line x1="${a[0].toFixed(0)}" y1="${a[1].toFixed(0)}" x2="${b[0].toFixed(0)}" y2="${b[1].toFixed(0)}"/>`; }));
-    const card = ([s, ids, t, line], i) => `<div class="ofcard sm${line.length > 120 ? " long" : ""}" data-s="0" style="--d:${(0.3 + i * 0.12).toFixed(2)}s${EXPERT.length % 2 && i === EXPERT.length - 1 ? ";grid-column:1 / -1;justify-self:center;width:calc(50% - 13px)" : ""}"><div style="display:flex">${ids.map((id, k) => ring(FID(id), line.length > 120 ? 70 : 84, k ? "margin-left:-26px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
+    const card = ([s, ids, t, line], i) => `<div class="ofcard big" data-s="0" style="--d:${(0.3 + i * 0.12).toFixed(2)}s${EXPERT.length % 2 && i === EXPERT.length - 1 ? ";grid-column:1 / -1;justify-self:center;width:calc(50% - 13px)" : ""}"><div style="display:flex">${ids.map((id, k) => ring(FID(id), 136, k ? "margin-left:-38px;border:5px solid #fff" : "border:5px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><div><h4>${t}</h4><p>${esc(line)}</p></div></div>`;
     return `${OFFER_CSS}<svg class="net abs" style="left:0;top:0;opacity:.5" width="1920" height="1080">${L}${P.map((p) => `<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="5"/>`).join("")}</svg>
     <div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:rgba(14,32,18,.72)"></div>
     <div class="abs" style="left:110px;top:70px;width:1700px"><div class="kick in" style="color:var(--gold-2)">Connected expertise</div>
       <div class="h s in" style="--d:.2s;margin-top:16px;color:#fff;line-height:1.05"><span style="color:var(--gold-2)">31 of 32</span> of us share a skill with someone from a different field.</div></div>
-    <div class="abs" style="left:110px;top:270px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px">${EXPERT.map(card).join("")}
+    <style>.ofcard.big{padding:30px 36px;gap:30px;min-height:262px}.ofcard.big h4{font-size:44px;margin-bottom:12px}.ofcard.big p{font-size:31px;line-height:1.32}</style><div class="abs" style="left:110px;top:262px;width:1700px;display:grid;grid-template-columns:1fr 1fr;gap:24px 30px">${EXPERT.map(card).join("")}
       <div class="h xs" data-s="1" style="grid-column:1 / -1;text-align:center;color:var(--gold-2);margin-top:8px">A challenge never sits in one corner of the room.</div></div>${sec(4)}`; },
-  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The five cards are on screen when the slide opens; one click shows the closing line. Talk through them:<br>· <b>Health + AI</b>: Luciana + Randy · <b>Akudo + Praise</b>: USAID and US-CDC public health projects across primary healthcare centres and hospitals (HIV, immunisation, government ownership, access to medical interventions in LMICs), plus multi-centre chronic disease improvement across Southwestern Nigeria · <b>Hanna</b>: payments + sustainability.<br>· <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP)<br>· <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). Click: “A challenge never sits in one corner of the room.”` });
+  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The four cards are on screen when the slide opens; one click shows the closing line. Talk through them:<br>· <b>Health + AI</b>: Luciana + Randy · <b>Hanna</b>: payments + sustainability.<br>· <b>Energy & infrastructure</b>: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, the historic backbone of Nigeria’s oil and gas sector (Iredia, structural engineering + SAP)<br>· <b>Founders</b>: Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). Click: “A challenge never sits in one corner of the room.”` });
 
 const PASS = [[["F16"], "11 emerging markets + the UK (Citi)"], [["F14"], "Nigerian doctor at Africa CDC HQ, Addis Ababa"], [["F22"], "Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar)"], [["F17"], "From Nairobi: Multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG)"], [["F02"], "World Bank policy paper"],
-  [["F11"], "~1M users in Sub-Saharan Africa. 70+ stores in South Africa. Global brands."], [["F28"], "Studied in Germany, Italy and France. Researched with P&G and Bayer."], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"], [["F23"], "Korea Foundation for International Healthcare + Africa CDC. HTAi Scholar."]];
+  [["F11"], "~1M users in Sub-Saharan Africa. 70+ stores in South Africa. Global brands."], [["F28"], "Studied in Germany, Italy and France. Researched with P&G and Bayer."], [["F32", "F05"], "Big 4 (PwC & EY) regional management & leadership"], [["F08"], "Mandela Washington Fellow, Louisiana State University, USA"]]; // 1 Dec (doc v4): Luciana's tile removed, she is on the previous slide
 const tileName = (ids) => ids.length > 1 ? ids.map(GO).join(" & ") : (() => { const f = FID(ids[0]); return esc(f.full); })();
-add({ sec: 4, title: "International experience (10 tiles)", cls: "cream", steps: 0,
+add({ sec: 4, title: "International experience (9 tiles)", cls: "cream", steps: 0,
   html: () => `${OFFER_CSS}${baoWM(-120, 560, 640, .05)}<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">International experience</div></div>
     <div class="abs in" style="--d:.2s;left:110px;top:160px;display:flex;gap:12px">${["London", "Johannesburg", "Addis Ababa", "Munich", "Turin", "Saint-Étienne", "Louisiana"].map((c) => `<span class="chip" style="font-size:20px;padding:7px 18px">✈ ${c}</span>`).join("")}</div>
-    <div class="abs" style="left:110px;right:110px;top:250px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
+    <div class="abs" style="left:110px;right:110px;top:250px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px 22px">${PASS.map(([ids, l]) => `<div class="oftile pt" style="flex:0 0 322px"><div style="display:flex;justify-content:center;margin-bottom:12px">${ids.map((id, k) => ring(FID(id), 112, k ? "margin-left:-22px;border:4px solid #fff" : "border:4px solid #fff").replace("<div style", '<div class="ofimg" style')).join("")}</div><h5>${tileName(ids)}</h5><div class="l">${esc(l)}</div></div>`).join("")}</div>${sec(4)}${brand()}`,
   onStep(el) { el.querySelectorAll(".oftile").forEach((t) => t.classList.add("on")); },
-  notes: `<b>Daphine / David.</b> All ten tiles are on screen when the slide opens; the presenter says the detail: <b>Annie</b> 11 emerging markets + the UK (Citi) · <b>Praise</b> Nigerian doctor at Africa CDC HQ, Addis Ababa · <b>Daphine</b> Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar) · <b>Vivian</b> from Nairobi: multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG) · <b>Kelvin</b> World Bank policy paper · <b>Mwai</b> ~1M users in Sub-Saharan Africa, 70+ stores in South Africa, global brands · <b>David (Busayomi)</b> studied in Germany, Italy and France; researched with P&G and Bayer · <b>Agnes & Joseph</b> Big 4 (PwC & EY) regional management and leadership · <b>Akudo</b> Mandela Washington Fellow, Louisiana State University · <b>Luciana</b> Korea Foundation for International Healthcare + Africa CDC; HTAi Jill Sanders Memorial Scholar (awarded by Health Technology Assessment international; funded her MSc in Health Economics and Policy).` });
+  notes: `<b>Daphine / David.</b> All nine tiles are on screen when the slide opens; the presenter says the detail: <b>Annie</b> 11 emerging markets + the UK (Citi) · <b>Praise</b> Nigerian doctor at Africa CDC HQ, Addis Ababa · <b>Daphine</b> Ugandan, studied at Wits, Johannesburg (Gates Foundation Scholar) · <b>Vivian</b> from Nairobi: multiregional digital transformation for clients in Rwanda and Ethiopia (KPMG) · <b>Kelvin</b> World Bank policy paper · <b>Mwai</b> ~1M users in Sub-Saharan Africa, 70+ stores in South Africa, global brands · <b>David (Busayomi)</b> studied in Germany, Italy and France; researched with P&G and Bayer · <b>Agnes & Joseph</b> Big 4 (PwC & EY) regional management and leadership · <b>Akudo</b> Mandela Washington Fellow, Louisiana State University.` });
 
 add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", steps: 3,
   html: () => { const W = 700, H = 760, L = 120, T = 260, p = proj(W, H, 10), G = p([10.4, 51.2]), gx = L + G[0], gy = T + G[1]; let arcs = "", dots = "";
@@ -1113,7 +1126,12 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       .slide.active .endcard{animation:ecin 1.2s ease ${ROLL_S - 2}s forwards}.endcard.on{opacity:1!important;animation:none!important}@keyframes ecin{to{opacity:1}}
       .slide.active .endcard.on ~ .roll,.endcard.on + .roll{opacity:0;transition:opacity .6s}
     </style>
-    <div class="endcard" data-s="1" style="transform:none"><div><div class="h l" style="color:#fff">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div><div style="margin-top:60px;color:#fff;opacity:.85">${baoMark(70)}</div></div></div>
+    <div class="endcard" data-s="1" style="transform:none"><div style="display:flex;align-items:center;gap:110px;text-align:left;width:1700px;justify-content:center"><!-- 1 Dec (doc v4): credits, "will return" and the QR code end on one screen -->
+      <div><div class="h l" style="color:#fff;font-size:104px;line-height:1;white-space:nowrap">AFRIKA KOMMT<span style="color:var(--gold-2)">!</span> 15</div><div class="h s" style="margin-top:26px;color:var(--gold-2)">will return.</div><div style="margin-top:60px;color:#fff;opacity:.85">${baoMark(70)}</div></div>
+      <div style="text-align:center;flex:none;width:520px"><div style="width:440px;height:440px;margin:0 auto;background:#fff;border-radius:32px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.5)"><img src="media/qr-deck.svg" alt="QR code linking to this presentation" style="width:100%;height:100%;display:block;image-rendering:pixelated"></div>
+        <div style="margin-top:30px;font:900 40px/1.1 var(--head);color:#fff;letter-spacing:-.02em">Scan to keep this presentation.</div>
+        <div style="margin-top:12px;font:500 24px var(--body);color:rgba(255,255,255,.75)">Every fellow’s profile, at your own pace.</div>
+        <div style="margin-top:14px;font:700 26px var(--head);color:var(--gold-2)">cohort15-presentation.pages.dev/deck</div></div></div></div>
     <div class="roll">
       <div class="ck" style="margin-top:0">AFRIKA KOMMT! 15 presents</div>
       <div class="big">From Seed<br>to Baobab</div>
@@ -1133,15 +1151,9 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       <div style="height:600px"></div>
     </div>`; },
   onEnter(el) { const r = el.querySelector(".roll"), e = el.querySelector(".endcard"); const sy = new URLSearchParams(location.search).get("sy"); if (STILL && sy !== null) { r.style.setProperty("--sy", (+sy || 0) + "px"); e.style.display = "none"; } [r, e].forEach((x) => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }); },
-  notes: `<b>End credits.</b> The roll starts by itself and takes about 45 seconds; scroll the mouse wheel to speed it up (or back); the presenters walk back on stage while it runs, then everyone takes a bow. It ends on “AFRIKA KOMMT! 15 will return.” One click skips straight to that end card.` });
+  notes: `<b>End credits.</b> The roll starts by itself and takes about 45 seconds; scroll the mouse wheel to speed it up (or back); the presenters walk back on stage while it runs, then everyone takes a bow. It ends on one screen: “AFRIKA KOMMT! 15 will return.” next to the QR code. One click skips straight to that end screen. <b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” This is the last slide; leave it up as people leave.` });
 
-/* v3: the QR code is the very last slide, so nothing pulls focus before the end */
-add({ sec: 8, title: "Take this presentation with you", cls: "cream", steps: 0,
-  html: () => `<div class="abs" style="left:110px;top:220px;width:900px"><div class="kick in">Take it with you</div><div class="h l g in" style="--d:.2s;margin-top:22px">Scan to keep this presentation.</div>
-      <div class="lead in" style="--d:.4s;margin-top:36px">Every fellow’s profile, at your own pace.</div>
-      <div class="in" style="--d:.5s;margin-top:40px;font:700 30px var(--head);color:var(--green-2)">cohort15-presentation.pages.dev/deck</div></div>
-    <div class="abs in" style="--d:.3s;left:1180px;top:200px;width:620px;height:620px;background:#fff;border-radius:36px;box-shadow:0 20px 60px rgba(23,59,32,.18);padding:40px"><img src="media/qr-deck.svg" alt="QR code linking to this presentation" style="width:100%;height:100%;display:block;image-rendering:pixelated"></div>${sec(8)}${brand()}`,
-  notes: `<b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” This is the last slide; leave it up as people leave.` });
+/* 1 Dec (doc v4): the separate QR slide is merged into the end screen of the credits */
 
 /* ================= render ================= */
 // v3 (30 Nov): fewer clicks. These slides used to reveal items one click at a time; now one click builds the whole slide in order.
