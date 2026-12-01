@@ -280,7 +280,7 @@ for (const f of fellows) (byCountry[f.country] = byCountry[f.country] || []).pus
 const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
-const CAROUSEL_TEST = false; // 1 Dec: test slide removed at the team's request; set to true to bring the Kenya carousel example back
+const FELLOW_CAROUSEL = true; // 1 Dec: each country's fellows as one carousel (one person at a time). Set to false to go back to the card grids (frozen as deck-versions/2026-12-01-card-grid)
 const ROUNDS = [ // 30 Nov: shorter texts so the room can read them in a glance (sources and nuance stay in the notes)
   { c: "Cameroon", fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
     clues: ["Rainforest, savannah, mountains, coast and 250+ languages.", "A top-five cocoa producer worldwide."] },
@@ -628,7 +628,7 @@ ROUNDS.forEach((R, ri) => {
   // fellows of this country: up to 4 per slide (doc); small groups reveal one by one, big groups all together
   const fs = byCountry[R.c] || [], chunks = [];
   for (let i = 0; i < fs.length; i += 4) chunks.push(fs.slice(i, i + 4));
-  chunks.forEach((ch, ci) => {
+  if (!FELLOW_CAROUSEL) chunks.forEach((ch, ci) => {
     const one = fs.length <= 2, cols = ch.length, compact = cols >= 3;
     const W = compact ? 400 : 560, gap = 30, total = cols * W + (cols - 1) * gap, left = (1920 - total) / 2;
     add({ sec: 2, title: `${R.c}: meet ${ch.map((f) => f.short).join(", ")}`, cls: "cream", steps: 0, // v3: all fellows on the slide appear at once
@@ -651,28 +651,29 @@ ROUNDS.forEach((R, ri) => {
         ? ch.map((f, i) => `<p><b>${i ? "Then" : "All on screen at once"}:</b> “${i ? "Next is" : `And coming from ${esc(R.c)} is`} ${esc(f.short)}. ${esc(f.short)}, please stand.” ${f.serious ? `They are great because ${esc(f.serious.replace(/\.$/, ""))}.` : ""} ${f.fun ? `Fun fact: ${esc(f.fun)}` : ""}</p>`).join("") + `<p>“Please give a hand for ${esc(R.c)}.”</p>`
         : `<p><b>${esc(R.c)} stands as a group</b> (no individual introductions: time). ${ch.map((f) => esc(f.short)).join(", ")} are on screen at once. The screen carries their facts for anyone who wants to read. ${ci === chunks.length - 1 ? `“Please give a hand for ${esc(R.c)}!”` : "Next click: the rest of the group, on the next slide."}</p>` });
   });
-  // ===== TEMPORARY TEST (30 Nov): carousel example for one country. To remove, set CAROUSEL_TEST to false or delete this block. =====
-  if (CAROUSEL_TEST && R.c === "Kenya") {
-    const P = fs;
-    add({ sec: 2, title: "TEST: carousel example, Kenya (temporary)", cls: "cream", steps: P.length - 1,
-      html: () => `<style>.cz-badge{position:absolute;right:64px;top:44px;background:#c0392b;color:#fff;font:900 20px var(--head);letter-spacing:.12em;text-transform:uppercase;padding:10px 18px;border-radius:10px}
-        .cz{position:absolute;left:110px;top:170px;width:1700px;height:640px}.cz .it{position:absolute;inset:0;display:flex;gap:70px;align-items:center;opacity:0;transform:translateX(40px);transition:opacity .55s,transform .55s;pointer-events:none}.cz .it.on{opacity:1;transform:none}
-        .cz .ph{width:600px;height:600px;flex:none;border-radius:40px;overflow:hidden;box-shadow:0 24px 60px rgba(23,59,32,.22);background:var(--green-soft)}.cz .ph img{width:100%;height:100%;object-fit:cover;display:block}
-        .cz h3{margin:0;font:900 80px/1 var(--head);letter-spacing:-.04em;color:var(--green-2)}.cz .nick{font:700 34px var(--head);color:var(--gold);margin-top:10px}.cz .what{font:600 30px/1.3 var(--body);color:var(--ink-2);margin-top:18px}
-        .cz .fx{display:flex;gap:18px;font:500 28px/1.4 var(--body);color:var(--ink);margin-top:22px}.cz .fx i{flex:none;font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--head)}.cz .fx.ser i{background:var(--green-soft);color:var(--green)}.cz .fx.fun i{background:var(--gold-soft);color:var(--gold)}
+  // ===== 1 Dec: fellows of this country as one carousel. One person at a time, large; moves on by itself every 4 s, a click skips ahead. =====
+  if (FELLOW_CAROUSEL && fs.length) {
+    const P = fs, solo = P.length === 1;
+    add({ sec: 2, title: `${R.c}: meet ${P.map((f) => f.short).join(", ")}`, cls: "cream", steps: P.length - 1,
+      html: () => `<style>.cz{position:absolute;left:110px;top:170px;width:1700px;height:${solo ? 760 : 640}px}.cz .it{position:absolute;inset:0;display:flex;gap:70px;align-items:center;opacity:0;transform:translateX(40px);transition:opacity .55s,transform .55s;pointer-events:none}.cz .it.on{opacity:1;transform:none}
+        .cz .ph{width:600px;height:600px;flex:none;border-radius:40px;overflow:hidden;box-shadow:0 24px 60px rgba(23,59,32,.22);background:var(--green-soft)}.cz .ph img{width:100%;height:100%;object-fit:cover;display:block}.cz .ph .ini{width:100%;height:100%;display:grid;place-items:center;font:900 160px var(--head);color:var(--green)}
+        .cz .txt{flex:1;min-width:0}.cz h3{margin:0;font:900 80px/1 var(--head);letter-spacing:-.04em;color:var(--green-2)}.cz h3.long{font-size:64px}.cz .what{font:600 30px/1.3 var(--body);color:var(--ink-2);margin-top:18px}
+        .cz .fx{display:flex;gap:18px;font:500 28px/1.4 var(--body);color:var(--ink);margin-top:22px}.cz .fx.long{font-size:25px}.cz .fx i{flex:none;font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--head)}.cz .fx.ser i{background:var(--green-soft);color:var(--green)}.cz .fx.fun i{background:var(--gold-soft);color:var(--gold)}
         .cz .co{margin-top:30px;padding-top:18px;border-top:4px solid var(--hc);font:900 34px var(--head);color:var(--hc)}.cz .co span{display:block;font:500 22px var(--body);color:var(--ink-2);margin-top:4px}
-        .czt{position:absolute;left:110px;right:110px;top:850px;display:flex;gap:18px;justify-content:center}.czt div{width:92px;height:92px;border-radius:50%;overflow:hidden;opacity:.4;border:4px solid transparent;transition:all .4s}.czt div.on{opacity:1;border-color:var(--gold);transform:scale(1.12)}.czt img{width:100%;height:100%;object-fit:cover}</style>
-      <div class="cz-badge">Test · temporary</div>
-      <div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px"><img src="${FLAGS.Kenya || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)"><div class="h s g in" style="font-size:58px">Coming from Kenya</div></div>
-      <div class="cz">${P.map((f, k) => `<div class="it" data-k="${k}"><div class="ph">${photo(f)}</div><div style="flex:1">
-          <h3>${esc(f.full)}</h3><div class="what">${esc(f.what || "")}</div>
-          ${f.serious ? `<div class="fx ser"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}${f.fun ? `<div class="fx fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
+        .czt{position:absolute;left:110px;right:110px;top:850px;display:flex;gap:18px;justify-content:center}.czt div{width:92px;height:92px;border-radius:50%;overflow:hidden;opacity:.4;border:4px solid transparent;transition:all .4s;background:var(--green-soft)}.czt div.on{opacity:1;border-color:var(--gold);transform:scale(1.12)}.czt img{width:100%;height:100%;object-fit:cover}.czt .ini{display:grid;place-items:center;height:100%;font:900 30px var(--head);color:var(--green)}</style>
+      <div class="abs" style="left:64px;top:50px;display:flex;align-items:center;gap:22px"><img src="${FLAGS[R.c] || ""}" alt="" style="width:72px;height:54px;border-radius:8px;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.15)"><div class="h s g in" style="font-size:58px">${P.length <= 2 ? "And coming from" : "Coming from"} ${esc(R.c)}${solo ? "" : ` <span style="color:var(--gold);font-size:40px">${P.length} fellows</span>`}</div></div>
+      <div class="abs" style="right:70px;top:30px;width:150px;height:170px">${mapSVG({ w: 150, h: 170, focus: R.c })}</div>
+      <div class="cz">${P.map((f, k) => `<div class="it" data-k="${k}"><div class="ph">${photo(f)}</div><div class="txt">
+          <h3${f.full.length > 22 ? ' class="long"' : ""}>${esc(f.full)}</h3><div class="what">${esc(f.what || f.role.replace(/;.*$/, ""))}</div>
+          ${f.serious ? `<div class="fx ser${f.serious.length > 170 ? " long" : ""}"><i>▲</i><span>${flagText(f.serious)}</span></div>` : ""}${f.fun ? `<div class="fx fun"><i>✦</i><span>${flagText(f.fun)}</span></div>` : ""}
           ${f.host ? `<div class="co" style="--hc:${HOSTC[f.host] || "var(--green)"}">${esc(f.host)}<span>${esc(f.hostRole || "")}</span></div>` : ""}</div></div>`).join("")}</div>
-      <div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>${brand()}`,
+      ${solo ? "" : `<div class="czt">${P.map((f, k) => `<div data-k="${k}">${photo(f)}</div>`).join("")}</div>`}${brand()}`,
       onStep(el, s) { el.querySelectorAll(".cz .it, .czt div").forEach((e) => e.classList.toggle("on", +e.dataset.k === s)); },
-      onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL) return;
-        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 4000); }, // 30 Nov: 4 seconds per person
-      notes: `<b>TEST ONLY (temporary carousel example).</b> One Kenyan fellow at a time, large. It moves on by itself every 4 seconds; a click skips to the next person straight away, and after the last person the next click leaves the slide. To take it out: set CAROUSEL_TEST to false in app/deck.html.` });
+      onEnter(el) { const me = S.find((x) => x.el === el); clearInterval(el._cz); if (STILL || solo) return;
+        el._cz = setInterval(() => { if (S[idx] !== me) return clearInterval(el._cz); if (step < me.steps) next(); else clearInterval(el._cz); }, 4000); }, // 4 seconds per person
+      notes: `<p><b>Carousel:</b> ${solo ? "one fellow, on screen straight away." : `${P.length} fellows, one at a time. It moves on by itself every 4 seconds; a click skips to the next person. After the last person, the next click leaves the slide.`}</p>`
+        + P.map((f) => `<p><b>${esc(f.short)}:</b> ${f.serious ? esc(f.serious) : ""} ${f.fun ? `<i>Fun fact:</i> ${esc(f.fun)}` : ""}</p>`).join("")
+        + `<p>“Please give a hand for ${esc(R.c)}!”</p>` });
   }
 });
 
@@ -1315,7 +1316,7 @@ if (qs.has("check")) setTimeout(() => {
   const out = [], sr = stage.getBoundingClientRect(), k = sr.width / 1920;
   S.forEach((sl, i) => {
     go(i, sl.steps || 0);
-    sl.el.querySelectorAll(".fcard,.ofcard,.oftile").forEach((c) => { if (c.scrollHeight > c.clientHeight + 2) out.push(`${i + 1}. ${sl.title}: card overflow (${c.querySelector("h3,h4,h5")?.textContent || ""})`); });
+    sl.el.querySelectorAll(".fcard,.ofcard,.oftile,.cz .it").forEach((c) => { if (c.scrollHeight > c.clientHeight + 2) out.push(`${i + 1}. ${sl.title}: card overflow (${c.querySelector("h3,h4,h5")?.textContent || ""})`); });
     sl.el.querySelectorAll("h1,h2,h3,h4,h5,p,span,li,.h,.lead,.kick,.fact,.role,.l,b").forEach((e) => {
       if (!e.textContent.trim() || e.closest("svg,.brand,.secno,.roll") || getComputedStyle(e).visibility === "hidden") return;
       const r = e.getBoundingClientRect(); if (!r.width) return;

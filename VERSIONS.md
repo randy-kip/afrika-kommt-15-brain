@@ -1,6 +1,6 @@
 # Deck versions
 
-The live deck is always `/deck/`. Each version that was shown to someone, or that came before a big change, is frozen and stays online:
+The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pages.dev/deck/ (Cloudflare Pages; the GitHub Pages copy also stays online). Each version that was shown to someone, or that came before a big change, is frozen and stays online:
 
 | Version | Open it | Git tag | What it was |
 |---|---|---|---|
@@ -10,6 +10,8 @@ The live deck is always `/deck/`. Each version that was shown to someone, or tha
 | 29 Nov, for the physical dry run | [/deck-versions/2026-11-29-physical-dry-run/](https://randy-kip.github.io/afrika-kommt-15-brain/deck-versions/2026-11-29-physical-dry-run/) | `deck-2026-11-29-physical-dry-run` | Phase 2: doc v2 fixes, Business Culture, What We Expect, Outro with QR code, end credits |
 | 29 Nov evening, final for the dry run | [/deck-versions/2026-11-29-final-for-dry-run/](https://randy-kip.github.io/afrika-kommt-15-brain/deck-versions/2026-11-29-final-for-dry-run/) | `deck-2026-11-29-final-for-dry-run` | Adds the presenter view (P), fact-checked game, baobab mark, official AK logo, blooper reel |
 | 30 Nov, v3 feedback | [/deck-versions/2026-11-30-v3-feedback/](https://randy-kip.github.io/afrika-kommt-15-brain/deck-versions/2026-11-30-v3-feedback/) | `deck-2026-11-30-v3-feedback` | Fewer clicks, What We Expect in five slides, fellow and tile updates, QR code last, 40-minute plan in the presenter view |
+| 1 Dec, card grids (before carousels) | [/deck-versions/2026-12-01-card-grid/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-card-grid/) | `deck-2026-12-01-card-grid` | Last version with fellow card grids: official names only, bigger photos, bigger company names on Six things, carousel test removed |
+| 1 Dec, carousels | [/deck-versions/2026-12-01-carousels/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-carousels/) | `deck-2026-12-01-carousels` | Each country's fellows as one carousel: one person at a time, 4 seconds each, a click skips ahead. To go back to card grids, set FELLOW_CAROUSEL to false in app/deck.html |
 
 ## How versions are kept
 
