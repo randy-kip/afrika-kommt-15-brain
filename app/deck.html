@@ -566,7 +566,7 @@ const GAMES = ROUNDS.filter((r) => r.game);
 ROUNDS.forEach((R) => {
   const n = COUNT(R.c), ri = GAMES.indexOf(R), pips = GAMES.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
   const dark = ri % 2 === 1;
-  if (!R.game && R === ROUNDS.find((r) => !r.game)) { // 2 Dec: bridge from the game to the intro-only countries (wording is a draft for the team to approve)
+  if (!R.game && R === ROUNDS.find((r) => !r.game)) { // 2 Dec: bridge from the game to the intro-only countries (wording approved)
     add({ sec: 2, title: "Bridge: meet the rest of us", cls: "green", steps: 0,
       html: () => `<div class="abs" style="left:0;right:0;top:300px;text-align:center">
           <div class="kick in" style="color:var(--gold-2)">The game is over</div>
@@ -574,7 +574,7 @@ ROUNDS.forEach((R) => {
           <div class="lead in" style="--d:.45s;margin:44px auto 0;max-width:1200px;color:rgba(255,255,255,.85)">Six more countries. No guessing this time, just one fact each.</div>
         </div>${brand()}`,
       onEnter() { ding(); },
-      notes: `<b>Bridge (draft wording):</b> “That was the game. Thank you for playing! Now meet the rest of us: six more countries, one fact each, and the fellows themselves.”` });
+      notes: `<b>Bridge:</b> “That was the game. Thank you for playing! Now meet the rest of us: six more countries, one fact each, and the fellows themselves.”` });
   }
   if (!R.game) { // 1 Dec (doc v4): no game show here, just the country and one fact to remember, then its fellows
     add({ sec: 2, title: `Country: ${R.c}`, cls: "", steps: 0, round: R.c,
