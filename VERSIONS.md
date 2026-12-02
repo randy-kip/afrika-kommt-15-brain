@@ -14,6 +14,7 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 | 1 Dec, carousels | [/deck-versions/2026-12-01-carousels/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-carousels/) | `deck-2026-12-01-carousels` | Each country's fellows as one carousel: one person at a time, 4 seconds each, a click skips ahead. To go back to card grids, set FELLOW_CAROUSEL to false in app/deck.html |
 | 1 Dec, before v4 feedback | [/deck-versions/2026-12-01-before-v4/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-before-v4/) | `deck-2026-12-01-before-v4` | Carousels plus the blooper reel fix (plays from memory), before the v4 doc feedback |
 | 1 Dec, v4 feedback | [/deck-versions/2026-12-01-v4-feedback/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-v4-feedback/) | `deck-2026-12-01-v4-feedback` | Guessing game for 5 countries (Cameroon, Egypt, Ethiopia, Ghana, Morocco), one-fact intros for the other 6, self-introductions in the notes, Meaza and Salma updates, slides 39/40 without duplicates and with bigger cards, credits end on one screen with the QR code |
+| 2 Dec, game first | [/deck-versions/2026-12-02-game-first/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-02-game-first/) | `deck-2026-12-02-game-first` | Game countries first, by region (Egypt, Morocco, Ethiopia, Ghana, Cameroon), a bridge slide (draft wording), then Malawi, Sudan, Tanzania, Uganda, Kenya, Nigeria; carousels 11 s per fellow |
 
 ## How versions are kept
 

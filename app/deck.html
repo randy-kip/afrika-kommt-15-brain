@@ -281,22 +281,23 @@ const COUNT = (c) => (byCountry[c] || []).length;
 
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
 const FELLOW_CAROUSEL = true; // 1 Dec: each country's fellows as one carousel (one person at a time). Set to false to go back to the card grids (frozen as deck-versions/2026-12-01-card-grid)
-const ROUNDS = [ // 1 Dec (doc v4): the guessing game only for five countries, with one-line facts; the other six get a short intro (one fact) before their fellows
-  { c: "Cameroon", game: true, fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
-    clues: ["250+ languages, rainforest to coast.", "A top-five cocoa producer."] },
+const ROUNDS = [ // 1 Dec (doc v4): the guessing game only for five countries (2 Dec: played first, grouped by region: North, East, then West and Central), with one-line facts; the other six get a short intro (one fact) before their fellows
   { c: "Egypt", game: true, fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history, and a canal carrying ~12% of world trade." },
-  { c: "Malawi", region: "Southern Africa", one: "Its lake is the “Calendar Lake”: 365 miles long." },
-  { c: "Sudan", region: "North-East Africa", one: "Most of the world’s gum arabic, which keeps soft drinks stable, came from here." },
+  { c: "Morocco", game: true, fmt: "clues", region: "North Africa",
+    clues: ["Goats climb its Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’."] },
   { c: "Ethiopia", game: true, fmt: "clues", region: "East Africa",
     clues: ["A calendar with 13 months.", "It’s 2019 there.", "First to ban imports of petrol cars."] },
   { c: "Ghana", game: true, fmt: "clues", region: "West Africa",
     clues: ["Adinkra symbols: emojis before phones.", "Africa’s largest gold producer."] },
-  { c: "Morocco", game: true, fmt: "clues", region: "North Africa",
-    clues: ["Goats climb its Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’."] },
+  { c: "Cameroon", game: true, fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
+    clues: ["250+ languages, rainforest to coast.", "A top-five cocoa producer."] },
+  { c: "Malawi", region: "Southern Africa", one: "Its lake is the “Calendar Lake”: 365 miles long." },
+  { c: "Sudan", region: "North-East Africa", one: "Most of the world’s gum arabic, which keeps soft drinks stable, came from here." },
   { c: "Tanzania", region: "East Africa", one: "The only place on Earth tanzanite is mined." },
   { c: "Uganda", region: "East Africa", one: "Africa’s largest Robusta coffee producer." },
   { c: "Kenya", region: "East Africa", one: "Pioneered mobile money: M-Pesa, 2007." },
   { c: "Nigeria", region: "West Africa", one: "Nollywood makes more films than Hollywood." },
+
 ];
 const FACTNOTE = {
   Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
@@ -565,6 +566,16 @@ const GAMES = ROUNDS.filter((r) => r.game);
 ROUNDS.forEach((R) => {
   const n = COUNT(R.c), ri = GAMES.indexOf(R), pips = GAMES.map((_, i) => `<i class="${i < ri ? "done" : i === ri ? "now" : ""}"></i>`).join("");
   const dark = ri % 2 === 1;
+  if (!R.game && R === ROUNDS.find((r) => !r.game)) { // 2 Dec: bridge from the game to the intro-only countries (wording is a draft for the team to approve)
+    add({ sec: 2, title: "Bridge: meet the rest of us", cls: "green", steps: 0,
+      html: () => `<div class="abs" style="left:0;right:0;top:300px;text-align:center">
+          <div class="kick in" style="color:var(--gold-2)">The game is over</div>
+          <div class="h l in" style="--d:.2s;margin-top:24px">Now meet the rest of us.</div>
+          <div class="lead in" style="--d:.45s;margin:44px auto 0;max-width:1200px;color:rgba(255,255,255,.85)">Six more countries. No guessing this time, just one fact each.</div>
+        </div>${brand()}`,
+      onEnter() { ding(); },
+      notes: `<b>Bridge (draft wording):</b> “That was the game. Thank you for playing! Now meet the rest of us: six more countries, one fact each, and the fellows themselves.”` });
+  }
   if (!R.game) { // 1 Dec (doc v4): no game show here, just the country and one fact to remember, then its fellows
     add({ sec: 2, title: `Country: ${R.c}`, cls: "", steps: 0, round: R.c,
       html: () => `<div class="abs" style="left:110px;top:170px;width:1060px">
