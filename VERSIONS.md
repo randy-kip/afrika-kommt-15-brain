@@ -15,6 +15,7 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 | 1 Dec, before v4 feedback | [/deck-versions/2026-12-01-before-v4/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-before-v4/) | `deck-2026-12-01-before-v4` | Carousels plus the blooper reel fix (plays from memory), before the v4 doc feedback |
 | 1 Dec, v4 feedback | [/deck-versions/2026-12-01-v4-feedback/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-01-v4-feedback/) | `deck-2026-12-01-v4-feedback` | Guessing game for 5 countries (Cameroon, Egypt, Ethiopia, Ghana, Morocco), one-fact intros for the other 6, self-introductions in the notes, Meaza and Salma updates, slides 39/40 without duplicates and with bigger cards, credits end on one screen with the QR code |
 | 2 Dec, game first | [/deck-versions/2026-12-02-game-first/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-02-game-first/) | `deck-2026-12-02-game-first` | Game countries first, by region (Egypt, Morocco, Ethiopia, Ghana, Cameroon), a bridge slide, then Malawi, Sudan, Tanzania, Uganda, Kenya, Nigeria; carousels 11 s per fellow |
+| 2 Dec, What We Expect order | [/deck-versions/2026-12-02-expect-order/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-02-expect-order/) | `deck-2026-12-02-expect-order` | “A story planted a seed” now before “Our expectations become three ambitions”; slide 45 lists three items: Knowledge and Cultural exchange, Problem solving approach, Experience and perspective |
 
 ## How versions are kept
 

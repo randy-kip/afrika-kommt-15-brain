@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx5t26z5"></script>
-<script src="../africa.js?v=mx5t26z5"></script>
-<script src="facts.js?v=mx5t26z5"></script>
+<script src="../data.js?v=mx6cfrie"></script>
+<script src="../africa.js?v=mx6cfrie"></script>
+<script src="facts.js?v=mx6cfrie"></script>
 <script>
 (() => {
 "use strict";
@@ -995,8 +995,8 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
     ${germanyMap(1290, 345)}
     <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1200,270 1305,455"/><path class="r" d="M480,760 C820,840 1080,840 1310,680"/></svg>
-    <div class="abs" style="left:560px;top:372px;width:800px;display:grid;gap:18px;text-align:center">
-      ${["Business & professional knowledge", "Cultural understanding", "Different approaches to problem-solving", "Language & communication", "Personal experiences & perspectives"].map((x, i) => `<div data-s="${i < 3 ? 1 : 2}" style="--d:${i * .12}s"><span class="chip" style="font-size:26px">${x}</span></div>`).join("")}
+    <div class="abs" style="left:560px;top:410px;width:800px;display:grid;gap:24px;text-align:center">
+      ${["Knowledge and Cultural exchange", "Problem solving approach", "Experience and perspective"] /* 2 Dec: three items (team request) */.map((x, i) => `<div data-s="${i < 3 ? 1 : 2}" style="--d:${i * .12}s"><span class="chip" style="font-size:26px">${x}</span></div>`).join("")}
     </div>
     <div class="abs" data-s="3" style="left:0;right:0;top:850px;text-align:center"><div class="h s" style="color:var(--gold-2)">When you look towards Africa, we’ll be beside you saying: let me show you.</div></div>
     ${sec(6)}${brand()}`,
@@ -1028,15 +1028,7 @@ add({ sec: 7, title: "Day one in Germany", cls: "cream", steps: 1,
   onEnter(el) { el.classList.remove("cold"); el.querySelector(".tcold").style.opacity = 0; setTimeout(() => { el.classList.add("cold"); el.querySelector(".tcold").style.opacity = 1; }, STILL ? 0 : 500); },
   notes: `<b>Udoka:</b> the joke: none of the 32 fellows expected to freeze from day one. The thermometer drops from home to German autumn as the slide opens. <i>Click:</i> “Freezing from day one?!”, then “Mother Nature, we need to talk!” appears on its own.` });
 
-add({ sec: 7, title: "Our expectations become three ambitions, and meet yours", cls: "", steps: 2,
-  html: () => `<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">What we expect</div>
-      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px" class="in">${WE5.map((x) => `<span class="chip" style="font-size:26px">${x}</span>`).join("")}</div>
-      <div class="h xl g" data-s="1" style="margin-top:60px;font-size:150px">Grow · Connect · Contribute</div>
-      <div data-s="2" style="margin-top:56px"><div class="kick">What our partner organisations value</div>
-        <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:14px">${WO5.map((x) => `<span class="chip" style="font-size:26px;background:var(--gold-soft);color:var(--ink)">${x}</span>`).join("")}</div>
-        <div class="h m" style="margin-top:50px">Mutual benefit. <span style="color:var(--gold)">Great impact.</span></div></div></div>${sec(7)}${brand()}`,
-  notes: `<b>Udoka:</b> our five expectations are on screen: professional growth, industry experience, leadership, networks, sustained impact. <i>Click 1</i> (“Beneath these different expectations, three ambitions stood out…”): <b>Grow · Connect · Contribute</b>. <i>Click 2</i> (“These are not competing expectations. They complement each other.”): what our partner organisations value (expertise, opportunity, innovation, sustainability, impact) and “Mutual benefit. Great impact.” Link expertise ↔ professional growth, innovation ↔ fresh perspectives, African markets ↔ connection and opportunity, lasting impact ↔ sustainability and contribution.` });
-
+// 2 Dec: the story comes before the three ambitions (team request)
 add({ sec: 7, title: "A story planted a seed", cls: "dark", steps: 1,
   html: () => `<div class="abs" style="left:110px;top:150px;width:1000px"><div class="kick in">What we expect</div>
       <div class="h l in" style="--d:.2s;margin-top:22px">A story planted a seed.</div>
@@ -1047,6 +1039,15 @@ add({ sec: 7, title: "A story planted a seed", cls: "dark", steps: 1,
     <div class="abs in" style="--d:.3s;left:1220px;top:120px;width:600px;height:820px">${baobabSVG({ id: "bbW1", w: 600, h: 820 })}</div>${sec(7)}${brand()}`,
   onEnter(el) { const t = el.querySelector("#bbW1"); t.dataset.p = 0.02; grow(t, 0.02); tweenGrow(t, 0.2, 2200); },
   notes: `<b>Udoka:</b> the story of her late father, a mechanical engineer who learned from German engineers and spoke passionately about German engineering, innovation, precision and things built to last. Those stories planted a seed of curiosity and led her into science. <i>Click:</i> German excellence beyond engineering, and what we do with it: learning from it, contributing to it, building on it. Then: markets are evolving, relationships are evolving, new opportunities are emerging; two perspectives, shared opportunity.` });
+
+add({ sec: 7, title: "Our expectations become three ambitions, and meet yours", cls: "", steps: 2,
+  html: () => `<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">What we expect</div>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:14px" class="in">${WE5.map((x) => `<span class="chip" style="font-size:26px">${x}</span>`).join("")}</div>
+      <div class="h xl g" data-s="1" style="margin-top:60px;font-size:150px">Grow · Connect · Contribute</div>
+      <div data-s="2" style="margin-top:56px"><div class="kick">What our partner organisations value</div>
+        <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:14px">${WO5.map((x) => `<span class="chip" style="font-size:26px;background:var(--gold-soft);color:var(--ink)">${x}</span>`).join("")}</div>
+        <div class="h m" style="margin-top:50px">Mutual benefit. <span style="color:var(--gold)">Great impact.</span></div></div></div>${sec(7)}${brand()}`,
+  notes: `<b>Udoka:</b> our five expectations are on screen: professional growth, industry experience, leadership, networks, sustained impact. <i>Click 1</i> (“Beneath these different expectations, three ambitions stood out…”): <b>Grow · Connect · Contribute</b>. <i>Click 2</i> (“These are not competing expectations. They complement each other.”): what our partner organisations value (expertise, opportunity, innovation, sustainability, impact) and “Mutual benefit. Great impact.” Link expertise ↔ professional growth, innovation ↔ fresh perspectives, African markets ↔ connection and opportunity, lasting impact ↔ sustainability and contribution.` });
 
 add({ sec: 7, title: "Bring us into the rooms, and what would that look like?", cls: "green", steps: 2,
   html: () => `<div class="abs" style="left:110px;top:140px;width:1050px"><div class="kick in" style="color:var(--gold-2)">What we expect</div>
