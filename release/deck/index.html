@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx7x2bej"></script>
-<script src="../africa.js?v=mx7x2bej"></script>
-<script src="facts.js?v=mx7x2bej"></script>
+<script src="../data.js?v=mx7xf1tg"></script>
+<script src="../africa.js?v=mx7xf1tg"></script>
+<script src="facts.js?v=mx7xf1tg"></script>
 <script>
 (() => {
 "use strict";
@@ -878,11 +878,11 @@ const CE = (() => {
     arcs.forEach((a) => { const m = (a.a0 + a.a1) / 2, [x, y] = xy(m, RF + 135), on = !g || g[1].some((id) => byId[id].c[0] === a.k);
       s += `<text class="cefd" x="${x.toFixed(0)}" y="${y.toFixed(0)}" text-anchor="${Math.cos(m) > .25 ? "start" : Math.cos(m) < -.25 ? "end" : "middle"}" dominant-baseline="middle" style="font:800 15px var(--head);letter-spacing:.06em;text-transform:uppercase;fill:${T.col[cIdx[a.k]]};opacity:${g ? (on ? 1 : .35) : .95}">${esc(LBL[a.k] || a.k)}</text>`; });
     const LX = 1215, LY = 205, H = 156;
-    CE_GROUPS.forEach((t, i) => { const on = step === i + 1, y = LY + i * H;
+    CE_GROUPS.forEach((t, i) => { const on = step === i + 1 || step === N, y = LY + i * H; // 3 Dec: on the last click all four stay in focus
       s += `<g class="cefd" style="opacity:${on ? 1 : .5};filter:${on ? "none" : "blur(3.5px)"}"><line x1="${LX}" y1="${y}" x2="1830" y2="${y}" stroke="${T.line}" stroke-width="2"/>
         <circle cx="${LX + 34}" cy="${y + 52}" r="32" fill="${on ? T.hi : "none"}" stroke="${T.hi}" stroke-width="3"/><g transform="translate(${LX + 34 - 22.8},${y + 52 - 22.8}) scale(.95)" style="color:${on ? T.hiText : T.hi}">${CE_ICON[t[3]]}</g>
         <text x="${LX + 86}" y="${y + 34}" style="font:800 15px var(--head);letter-spacing:.14em;fill:${T.gold}">0${i + 1}</text><text x="${LX + 86}" y="${y + 68}" style="font:900 34px var(--head);fill:${T.ink}">${esc(t[0])}</text>
-        ${wrapT(t[2], 44).map((l, k) => `<text x="${LX + 86}" y="${y + 102 + k * 27}" style="font:500 21px var(--body);fill:${T.soft}">${esc(l)}</text>`).join("")}</g>`; });
+        ${wrapT(t[2], 55).map((l, k) => `<text x="${LX + 86}" y="${y + 102 + k * 27}" style="font:500 21px var(--body);fill:${T.soft}">${esc(l)}</text>`).join("")}</g>`; });
     s += `<g class="cefd" style="opacity:${step === N ? 1 : 0}"><text x="${LX}" y="${LY + 4 * H + 46}" style="font:900 34px var(--head);fill:${T.gold}">A challenge never sits in one corner</text><text x="${LX}" y="${LY + 4 * H + 88}" style="font:900 34px var(--head);fill:${T.gold}">of the room.</text></g>`;
     return s;
   };

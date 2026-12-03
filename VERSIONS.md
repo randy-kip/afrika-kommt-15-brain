@@ -24,6 +24,7 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 | 3 Dec, v7 feedback | [/deck-versions/2026-12-03-v7/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-v7/) | `deck-2026-12-03-v7` | Six things: with SAP the fruit and the clinic appear; the fruit falls into the nurse’s hand and becomes her tablet; then the tree glides right into “Thirty-two of us. One nurse.” (merged, 53 slides) and the closing line. Credits: Outro, Randy; videography names at normal weight |
 | 3 Dec, before final picks | [/deck-versions/2026-12-03-before-final-picks/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-before-final-picks/) | `deck-2026-12-03-before-final-picks` | v7 deck with the card version of Connected expertise and the flag-colour Deutschland label |
 | 3 Dec, final picks | [/deck-versions/2026-12-03-final-picks/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-final-picks/) | `deck-2026-12-03-final-picks` | Slide 35: Connected expertise as the cream ring of all 32 names (option G), talking points blurred until their click, link to the interactive map. Slide 43: Deutschland and Africa in matching white badges (Final A) |
+| 3 Dec, ring end in focus | [/deck-versions/2026-12-03-ring-end-sharp/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-ring-end-sharp/) | `deck-2026-12-03-ring-end-sharp` | Slide 35: on the last click all four talking points stay in focus (no blur) |
 
 ## How versions are kept
 
