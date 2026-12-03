@@ -29,6 +29,8 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 | 3 Dec, link in the footer | [/deck-versions/2026-12-03-ring-link-footer/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-ring-link-footer/) | `deck-2026-12-03-ring-link-footer` | Slide 35: “Explore every connection” moved to the bottom-right footer row, smaller and quieter |
 | 3 Dec, thanks to GIZ | [/deck-versions/2026-12-03-thanks-giz/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-thanks-giz/) | `deck-2026-12-03-thanks-giz` | Credits: “With thanks to the GIZ and AFRIKA KOMMT! team · our managers and mentors · our German teachers · our families back home” |
 | 3 Dec, new photos | [/deck-versions/2026-12-03-new-photos/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-new-photos/) | `deck-2026-12-03-new-photos` | New photos for Nana Akua and Claudia |
+| 3 Dec, before spotlight | [/deck-versions/2026-12-03-before-spotlight/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-before-spotlight/) | `deck-2026-12-03-before-spotlight` | Slide 36 with all nine international-experience tiles at once |
+| 3 Dec, spotlight | [/deck-versions/2026-12-03-spotlight/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-spotlight/) | `deck-2026-12-03-spotlight` | Slide 36: clicks 1-9 bring one profile at a time to the centre, enlarged, the rest fades; click 10 shows all nine again |
 
 ## How versions are kept
 
