@@ -1315,7 +1315,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
    Only shown at deck/?options=expertise or deck/?options=six (or ?options=all). The live deck never runs this. */
 const OPT = new URLSearchParams(location.search).get("options");
 if (OPT) {
-  const keep53 = S.find((x) => x.title === "Thirty-two of us. One nurse."), keepGrow = S.find((x) => x.title === "Growing through each other");
+  const keep53 = S.find((x) => x.title === "Thirty-two of us. One nurse."), keepGrow = S.find((x) => x.title === "Growing through each other"), keepIntl = S.find((x) => x.title === "International experience (9 tiles)");
   const keepTitles = (t) => S.find((x) => x.title === t);
   const optBadge = (txt) => `<div class="abs" style="right:40px;top:28px;z-index:9;background:#c0392b;color:#fff;font:900 18px var(--head);letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:10px">${txt}</div>`;
   S.length = 0;
@@ -1370,6 +1370,29 @@ if (OPT) {
   const close9 = `<div class="abs close9" style="left:0;right:0;bottom:70px;text-align:center;opacity:0;transition:opacity .8s;z-index:4"><div class="h xs" style="color:var(--gold-2)">A challenge never sits in one corner of the room.</div></div>`;
   const notes9 = (how) => `<b>Option for review (doc v5 #9).</b> ${how} Click 0: the big map of all 32 of us, linked wherever two people share a skill. Clicks 1-4: ${GROUPS.map((g) => `<b>${esc(g[0])}</b> (${g[1].map((id) => esc(FID(id).short)).join(", ")})`).join(" · ")}. Click 5: back to the whole map and the closing line. <i>New people proposed so no area has only one person: Payments + Sustainability adds Annie (payments, Citi) and Caroline (sustainability, ESG); Energy, engineering + SAP adds Nader (industrial automation and energy) and Lina (industrial automation and energy, AI).</i>`;
 
+  if ((OPT === "intl" || OPT === "all") && keepIntl) { // 3 Dec: slide 36, one profile in focus per click (preview only)
+    const NT = PASS.length;
+    const stageK = () => document.querySelector("#stage").getBoundingClientRect().width / 1920;
+    const base = (el, s) => el.querySelectorAll(".oftile").forEach((t, i) => { t.classList.add("on"); t.classList.toggle("fz", s === i + 1); t.classList.toggle("dimz", s >= 1 && s <= NT && s !== i + 1); });
+    const toCentre = (t, scale, cx = 960, cy = 560) => { const g = t.offsetParent, x = g.offsetLeft + t.offsetLeft + t.offsetWidth / 2, y = g.offsetTop + t.offsetTop + t.offsetHeight / 2; // resting layout position, unaffected by transforms
+      return `translate(${(cx - x).toFixed(0)}px, ${(cy - y).toFixed(0)}px) scale(${scale})`; };
+    const MODES = [
+      ["spot", "Option A · Spotlight: the profile flies to the centre, enlarged, the rest dims",
+        `.oftile{transition:opacity .6s,transform .8s cubic-bezier(.6,0,.2,1),filter .6s,box-shadow .6s}.oftile.dimz{opacity:.18!important;filter:blur(2px)}.oftile.fz{z-index:20;position:relative;box-shadow:0 40px 90px rgba(23,59,32,.35);outline:4px solid var(--gold)}.scrim36{position:absolute;inset:0;background:rgba(244,239,227,.55);opacity:0;transition:opacity .6s;pointer-events:none;z-index:10}.scrim36.on{opacity:1}`,
+        (el, s) => { base(el, s); el.querySelector(".scrim36").classList.toggle("on", s >= 1 && s <= NT); el.querySelectorAll(".oftile").forEach((t, i) => { t.style.transform = ""; }); const f = el.querySelector(".oftile.fz"); if (f) f.style.transform = toCentre(f, 1.9, 960, 600); }],
+      ["lift", "Option B · Lift in place: the profile rises and grows where it sits, the others step back",
+        `.oftile{transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1),filter .5s,box-shadow .5s}.oftile.dimz{opacity:.3!important;transform:scale(.92)!important;filter:blur(1.5px)}.oftile.fz{z-index:20;position:relative;transform:translateY(-18px) scale(1.32)!important;box-shadow:0 34px 80px rgba(23,59,32,.32);outline:4px solid var(--gold)}`,
+        (el, s) => base(el, s)],
+      ["card", "Option C · Feature card: a large card opens over the grid with a big photo and the story",
+        `.oftile{transition:opacity .5s,filter .5s}.oftile.dimz{opacity:.25!important;filter:blur(2px)}.oftile.fz{outline:4px solid var(--gold);opacity:.6!important}.feat36{position:absolute;left:310px;top:300px;width:1300px;height:520px;background:#fff;border-radius:36px;box-shadow:0 40px 100px rgba(23,59,32,.35);display:flex;gap:56px;align-items:center;padding:0 70px;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .5s,transform .6s cubic-bezier(.2,1.2,.4,1);z-index:20;pointer-events:none}
+         .feat36.on{opacity:1;transform:none}.feat36 .ph{display:flex;flex:none}.feat36 .ph .ofimg{width:300px!important;height:300px!important;border:8px solid #fff;box-shadow:0 0 0 5px var(--gold)}.feat36 .ph .ofimg + .ofimg{margin-left:-70px!important}.feat36 h3{margin:0;font:900 64px/1.05 var(--head);letter-spacing:-.03em;color:var(--green-2)}.feat36 p{margin:22px 0 0;font:600 36px/1.3 var(--body);color:var(--ink-2)}.feat36 .k{font:800 20px var(--head);letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:14px}`,
+        (el, s) => { base(el, s); const c = el.querySelector(".feat36"), f = el.querySelector(".oftile.fz"); c.classList.toggle("on", !!f);
+          if (f) { const imgs = [...f.querySelectorAll(".ofimg")].map((x) => x.outerHTML.replace(/width:\d+px;height:\d+px;/, "")).join(""); c.innerHTML = `<div class="ph">${imgs}</div><div><div class="k">International experience · ${s} of ${NT}</div><h3>${f.querySelector("h5").innerHTML}</h3><p>${f.querySelector(".l").innerHTML}</p></div>`; } }],
+    ];
+    MODES.forEach(([k, label, css, step]) => add({ ...keepIntl, cls: "cream o36-" + k, title: "Slide 36 options: " + label, steps: NT + 1,
+      html: () => `<style>${css.replace(/(^|\})\s*([^{}]+)\{/g, (m, end, sel) => `${end}${sel.split(",").map((x) => `.o36-${k} ${x.trim()}`).join(",")}{`)}</style>` + optBadge(label.split(":")[0]) + keepIntl.html() + (k === "spot" ? `<div class="scrim36"></div>` : "") + (k === "card" ? `<div class="feat36"></div>` : ""),
+      onStep: step, notes: `<b>Preview for slide 36 (${label}).</b> Clicks 1-9: one profile at a time in focus (Annie, Praise, Daphine, Vivian, Kelvin, Mwai, Busayomi, Agnes & Joseph, Akudo). Click 10: all nine together again.` }));
+  }
   if (OPT === "deutschland" || OPT === "all") {
     const gr = keepGrow;
     if (gr) [["pill", "pill", "Final A · Both names in white badges"], ["pill", "shape", "Final B · Africa badge with a small map of Africa"], ["pill", "stripes", "Final C · Africa badge with pan-African stripes"], ["flag", "plain", "For comparison: the live slide today"]].forEach(([k, a, label]) =>
