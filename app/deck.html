@@ -1099,42 +1099,51 @@ const SIX_CSS = `<style>.step6 .co{opacity:0;transform:scale(.6);transition:opac
   onStep(el, s) { el.querySelectorAll(".step6").forEach((x) => { const i = +x.dataset.i, on = s >= i * 2 - 1; x.classList.toggle("on", on); x.classList.toggle("co-on", s >= i * 2); x.style.opacity = on ? 1 : .5; }); el.querySelector(".sixfill").style.strokeDashoffset = 1 - Math.ceil(s / 2) / 6; }, // doc: two clicks per stop, the talking point then the company name as the reveal
   notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number, the second reveals the company (the surprise). No fellow names on the slide. <b>Accuracy:</b> the SAP figure is corrected to 1,600+ sites (source says 1,600+, not 2,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
 
-/* 3 Dec (doc v6): "six branches" (option B from the review). Two clicks per stop as before (the step, then the company and its figure).
-   Click 13: the clinic appears under the tree. Click 14: one fruit falls straight down onto the clinic, the nurse's tablet glows.
-   Click 15: the labels fade, the tree settles where the next slide has it and the background turns dark green, so "Thirty-two of us" grows its fruit on the same tree. */
-const SIXB_CSS = `<style>.sixb{position:absolute;width:460px;text-align:center;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}.sixb.on{opacity:1;transform:none}
+/* 3 Dec (doc v6/v7): "six branches". Two clicks per stop (the step, then the company and its figure).
+   v7: with SAP (click 12) the fruit is on the tree and the clinic appears; click 13: the fruit falls into the nurse's hand and turns into her tablet;
+   click 14: tree and clinic glide right, the room goes dark and "Thirty-two of us. One nurse." comes up with the 32 fruits; click 15: the closing line.
+   (The separate "Thirty-two of us" slide is merged in here so the move is one smooth transition.) */
+const SIXB_CSS = `<style>.sixb{position:absolute;width:460px;text-align:center;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}.sixb.on{opacity:1;transform:none}.sixb.r{width:380px}
   .sixb .b{width:50px;height:50px;margin:0 auto 8px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 28px var(--head)}
   .sixb h5{margin:0;font:800 27px/1.12 var(--head);color:var(--green-2)}.sixb .co{margin-top:10px;opacity:0;transform:scale(.7);transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}.sixb.co-on .co{opacity:1;transform:none}
   .sixb .chip6{display:inline-block;font:900 28px var(--head);padding:6px 16px;border-radius:12px;background:#fff;border:3px solid}.sixb .num{margin-top:8px;font:500 20px/1.3 var(--body);color:var(--ink-2)}
-  .six-fade{transition:opacity .8s}.six-tree{transition:left 1.6s cubic-bezier(.6,0,.2,1),top 1.6s cubic-bezier(.6,0,.2,1),width 1.6s cubic-bezier(.6,0,.2,1),height 1.6s cubic-bezier(.6,0,.2,1)}
-  .sixfruit{transition:transform 1.3s cubic-bezier(.55,0,1,.45),opacity .5s}.sixfruit circle,.sixfruit line{transition:transform .6s;transform-box:fill-box;transform-origin:center}</style>`;
+  .six-fade{transition:opacity .8s}.six-tree{transition:left 1.6s cubic-bezier(.6,0,.2,1),top 1.6s cubic-bezier(.6,0,.2,1)}
+  .sixfruit{transition:transform 1.2s cubic-bezier(.55,0,1,.45)}.sixfruit circle,.sixfruit line{transition:transform .5s,opacity .5s;transform-box:fill-box;transform-origin:center}
+  #bbSix .tab{transition:transform .5s 1.1s,opacity .5s 1.1s,filter .5s 1.1s;transform-box:fill-box;transform-origin:center}
+  .six32{position:absolute;left:110px;top:150px;width:760px;color:#fff}.six32 > div{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.six32 .on{opacity:1;transform:none}</style>`;
 add({ sec: 8, title: "Six things that have to go right", cls: "cream", steps: 15,
-  html: () => { const tips = [[290, 250], [250, 545], [310, 840], [1620, 250], [1660, 545], [1600, 840]];
-    return `${SIXB_CSS}<div class="abs six-fade" style="left:0;right:0;top:34px;text-align:center"><div class="kick in">Outro</div><div class="h m g in" style="--d:.2s;margin-top:8px;font-size:72px">Six things that have to go right.</div></div>
-    <div class="abs six-tree" style="left:410px;top:140px;width:1100px;height:900px">${baobabSVG({ id: "bbSix", w: 1100, h: 900, clinic: true, roots: false }).replace('width="1100" height="900"', 'width="100%" height="100%"')}</div>
-    ${SIX.map((x, i) => `<div class="sixb six-fade" data-i="${i + 1}" style="left:${tips[i][0] - 230}px;top:${tips[i][1] - 90}px"><div class="b">${i + 1}</div><h5>${esc(x[0])}</h5>
+  html: () => { const tips = [[290, 250], [250, 545], [310, 840], [1700, 250], [1710, 545], [1700, 840]];
+    return `${SIXB_CSS}<div class="abs six-fade sixt" style="left:0;right:0;top:34px;text-align:center"><div class="kick in">Outro</div><div class="h m g in" style="--d:.2s;margin-top:8px;font-size:72px">Six things that have to go right.</div></div>
+    <div class="abs six-tree" style="left:410px;top:140px;width:1100px;height:900px">${baobabSVG({ id: "bbSix", w: 1100, h: 900, fruits: 32, clinic: true, roots: false }).replace('width="1100" height="900"', 'width="100%" height="100%"')}</div>
+    ${SIX.map((x, i) => `<div class="sixb six-fade${i > 2 ? " r" : ""}" data-i="${i + 1}" style="left:${tips[i][0] - (i > 2 ? 190 : 230)}px;top:${tips[i][1] - 90}px"><div class="b">${i + 1}</div><h5>${esc(x[0])}</h5>
       <div class="co"><span class="chip6" style="color:${HOSTC[x[1]] || "var(--green-2)"};border-color:${HOSTC[x[1]] || "var(--green)"}">${esc(x[1])}</span><div class="num">${esc(x[2])}${x[3] ? '<span class="unv">unverified</span>' : ""}</div></div></div>`).join("")}
+    <div class="six32"><div class="kick" style="color:var(--gold-2)">Outro</div><div class="h l" style="margin-top:20px;color:#fff">Thirty-two of us.<br><span style="color:var(--gold-2)">One nurse.</span></div>
+      <div class="h m" style="margin-top:60px;color:#fff">“Show us where your tablet gets stuck.”</div></div>
     ${sec(8)}${brand()}`; },
-  onEnter(el) { const t = el.querySelector("#bbSix"); t.dataset.p = 0.62; grow(t, 0.62);
-    if (!t.querySelector(".sixfruit")) { // one fruit on the right of the canopy, straight above the clinic
-      const L = [...t.querySelectorAll(".leaf")].map((l) => [+l.getAttribute("cx"), +l.getAttribute("cy")]).filter(([x]) => x > 350 && x < 500).sort((a, b) => b[1] - a[1])[0] || [420, -470];
-      const fx = Math.max(360, Math.min(480, L[0])), fy = L[1] + 26, roof = -178 + Math.abs(fx - 425) * 60 / 109 - 17;
-      t.querySelector(".tree").insertAdjacentHTML("afterend", `<g class="sixfruit" data-drop="${(roof - fy).toFixed(0)}"><line x1="${fx}" y1="${fy - 24}" x2="${fx}" y2="${fy - 12}" stroke="#6f5a45" stroke-width="3"/><circle cx="${fx}" cy="${fy}" r="15" fill="#b7a35d" stroke="#8a7a40" stroke-width="2"/></g>`); }
-    el.querySelectorAll(".six-tree").forEach((b) => { b.style.transition = "none"; b.style.left = "410px"; b.style.top = "140px"; b.style.width = "1100px"; b.style.height = "900px"; void b.offsetWidth; b.style.transition = ""; }); },
+  onEnter(el) { const t = el.querySelector("#bbSix"); t.dataset.p = 0.62; grow(t, 0.62, 0);
+    if (!t.querySelector(".sixfruit")) { // one fruit in the canopy straight above the nurse's hand (her tablet sits at x 284-302, y -74 to -50)
+      const hx = 293, hy = -62, L = [...t.querySelectorAll(".leaf")].map((l) => [+l.getAttribute("cx"), +l.getAttribute("cy")]).filter(([x, y]) => Math.abs(x - hx) < 45 && y < -300).sort((a, b) => b[1] - a[1])[0] || [hx, -430];
+      const fy = L[1] + 26;
+      t.querySelector(".tree").insertAdjacentHTML("afterend", `<g class="sixfruit" data-drop="${(hy - fy).toFixed(0)}"><line x1="${hx}" y1="${fy - 24}" x2="${hx}" y2="${fy - 12}" stroke="#6f5a45" stroke-width="3"/><circle cx="${hx}" cy="${fy}" r="15" fill="#b7a35d" stroke="#8a7a40" stroke-width="2"/></g>`); }
+    const b = el.querySelector(".six-tree"); b.style.transition = "none"; b.style.left = "410px"; b.style.top = "140px"; void b.offsetWidth; b.style.transition = ""; },
   onStep(el, s) { const t = el.querySelector("#bbSix"), stop = Math.min(6, Math.ceil(s / 2)), L = [...t.querySelectorAll(".leaf")];
-    L.forEach((l, i) => { const on = i < Math.round(L.length * stop / 6); l.style.opacity = on ? 1 : 0; l.style.transform = on ? "scale(1)" : "scale(.2)"; }); // leaves fill branch by branch, left to right (stops 1-3 left, 4-6 right)
+    L.forEach((l, i) => { const on = i < Math.round(L.length * stop / 6); l.style.opacity = on ? 1 : 0; l.style.transform = on ? "scale(1)" : "scale(.2)"; }); // leaves fill branch by branch
     el.querySelectorAll(".sixb").forEach((b) => { const i = +b.dataset.i; b.classList.toggle("on", s >= i * 2 - 1); b.classList.toggle("co-on", s >= i * 2); });
-    const fr = t.querySelector(".sixfruit"); if (fr) { fr.querySelectorAll("circle,line").forEach((e) => (e.style.transform = s >= 12 ? "scale(1)" : "scale(0)")); fr.querySelector("line").style.opacity = s >= 14 ? 0 : 1;
-      fr.style.transform = s >= 14 ? `translateY(${fr.dataset.drop}px)` : "none"; fr.style.opacity = s >= 15 ? 0 : 1; }
-    [t.querySelector(".clinic"), t.querySelector(".people")].forEach((x) => { if (x) { x.style.transition = "opacity .8s"; x.style.opacity = s >= 13 ? 1 : 0; } });
-    const tab = t.querySelector(".tab"); if (tab) tab.style.filter = s >= 14 ? "drop-shadow(0 0 14px #ffd75e)" : "none";
-    if (s === 14) ding(1.5);
-    el.querySelectorAll(".six-fade").forEach((x) => (x.style.opacity = s >= (x.classList.contains("sixb") ? 13 : 15) ? 0 : "")); // labels step aside as the clinic appears
-    const b = el.querySelector(".six-tree"), k = s >= 15; b.style.left = k ? "780px" : "410px"; b.style.top = k ? "60px" : "140px";
-    el.style.transition = "background-color 1.6s"; el.style.backgroundColor = k ? "var(--green-3)" : ""; },
-  notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number at one branch of the baobab, the second reveals the company and what our fellow there did (the surprise). The leaves fill in branch by branch. No fellow names on the slide. <i>Click 12</i>: one fruit forms on the right of the tree. <i>Click 13</i>: the six labels step aside and the clinic appears under the tree. <i>Click 14</i>: the fruit falls straight down onto the clinic: the medicine arrives, and the nurse’s tablet glows. <i>Click 15</i>: the tree settles and the room goes dark green, straight into “Thirty-two of us. One nurse.” <b>Accuracy:</b> the SAP figure is 1,600+ sites (source says 1,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
+    const fr = t.querySelector(".sixfruit"); if (fr) { const c = fr.querySelector("circle"), ln = fr.querySelector("line");
+      c.style.transform = s >= 12 && s < 13 ? "scale(1)" : s >= 13 ? "scale(.2)" : "scale(0)"; c.style.transitionDelay = s >= 13 ? "1.05s" : "0s"; c.style.opacity = s >= 13 ? 0 : 1;
+      ln.style.opacity = s === 12 ? 1 : 0; fr.style.transform = s >= 13 ? `translateY(${fr.dataset.drop}px)` : "none"; }
+    [t.querySelector(".clinic"), t.querySelector(".people")].forEach((x) => { if (x) { x.style.transition = "opacity .8s"; x.style.opacity = s >= 12 ? 1 : 0; } });
+    const tab = t.querySelector(".tab"); if (tab) { tab.style.opacity = s >= 13 ? 1 : 0; tab.style.transform = s >= 13 ? "scale(1)" : "scale(.3)"; tab.style.filter = s >= 13 ? "drop-shadow(0 0 14px #ffd75e)" : "none"; }
+    if (s === 13) setTimeout(() => ding(1.5), 1100);
+    t.querySelectorAll(".fr").forEach((f, i) => { f.style.transition = `opacity .6s ${(i * 0.04).toFixed(2)}s, transform .6s ${(i * 0.04).toFixed(2)}s`; f.style.opacity = s >= 14 ? 1 : 0; f.style.transform = s >= 14 ? "none" : "translateY(-10px)"; });
+    if (s === 14) setTimeout(() => ding(.75), 900);
+    el.querySelectorAll(".sixb, .sixt").forEach((x) => (x.style.opacity = s >= 14 ? 0 : ""));
+    const b = el.querySelector(".six-tree"), k = s >= 14; b.style.left = k ? "780px" : "410px"; b.style.top = k ? "60px" : "140px";
+    el.style.transition = "background-color 1.6s"; el.style.backgroundColor = k ? "var(--green-3)" : "";
+    const tx = el.querySelectorAll(".six32 > div"); tx[0].classList.toggle("on", s >= 14); tx[1].classList.toggle("on", s >= 14); tx[2].classList.toggle("on", s >= 15); },
+  notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number at one branch of the baobab, the second reveals the company and what our fellow there did (the surprise). The leaves fill in branch by branch. No fellow names on the slide. <i>Click 12</i> (SAP): the fruit is on the tree and the clinic appears under it. <i>Click 13</i>: the fruit falls into the nurse’s hand and becomes her tablet: the medicine has arrived. <i>Click 14</i>: the tree and the clinic move to the right, the room goes dark green, and “Thirty-two of us. One nurse.” comes up as the tree fills with 32 fruits, one per fellow: the “finally, fruits” moment promised in the introduction. <i>Click 15</i>: “Show us where your tablet gets stuck.” Our offer is practical: bring us the place where your work gets stuck on its way to the person who needs it. <b>Accuracy:</b> the SAP figure is 1,600+ sites (source says 1,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
 
-add({ sec: 8, title: "Thirty-two of us. One nurse.", cls: "dark", steps: 2,
+/* 3 Dec (doc v7): merged into the end of "Six things" above */ if (false) add({ sec: 8, title: "Thirty-two of us. One nurse.", cls: "dark", steps: 2,
   html: () => `<canvas class="fx" data-fx="dust"></canvas>
     <div class="abs" style="left:110px;top:150px;width:760px">
       <div class="kick in">Outro</div>
@@ -1165,7 +1174,7 @@ add({ sec: 8, title: "Danke", cls: "green", steps: 0,
 /* ---------- End credits: a nod to film credits (29 Nov) ---------- */
 // company colours lifted for the black credits background
 const HOSTC_DARK = { SAP: "#4da3ff", "Boehringer Ingelheim": "#3fd7a0", Merck: "#b59cf0", "B. Braun": "#3ecf8e", Bosch: "#ff5a5f", "ODDO BHF": "#8fb4e8" };
-const STAR = [["The opening", ["F32", "F02"]], ["What we offer", ["F28", "F22"]], ["Business culture", ["F11"]], ["Why we take part", ["F24"]], ["What we expect", ["F10"]], ["The clinic under the baobab", ["F28"]]];
+const STAR = [["The opening", ["F32", "F02"]], ["What we offer", ["F28", "F22"]], ["Business culture", ["F11"]], ["Why we take part", ["F24"]], ["What we expect", ["F10"]], ["The clinic under the baobab", ["F28"]], ["Outro", ["F09"]]]; // 3 Dec (doc v7): Outro: Randy
 const ROLL_S = 44; // seconds the roll takes; presenters walk back on stage while it runs. ?still&sy=-2000#<n> shows one frame of the roll
 add({ sec: 8, title: "End credits", cls: "black", steps: 1,
   html: () => { const nm = (f) => esc(f.full); // 1 Dec: official names only
@@ -1203,7 +1212,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
       <div class="ck">Director</div><div class="t">Kelvin Gakuo</div>
       <div class="ck">Deck, website and visual effects</div><div class="t">Randy Kipkurui and Oluwatimilehin Odueso</div>
-      <div class="ck">Videography</div>${[["Filming", ["F25"]], ["Lighting", ["F03"]], ["Producers", ["F09", "F08"]], ["Director and script-writer", ["F06"]], ["Assistant director", ["F27"]]].map(([r, ids]) => `<div class="ln"><div class="r">${esc(r)}</div><div class="n">${ids.map((id) => `<span>${nm(FID(id))}</span>`).join("")}</div></div>`).join("")}<!-- 3 Dec (doc v6) -->
+      <div class="ck">Videography</div>${[["Filming", ["F25"]], ["Lighting", ["F03"]], ["Producers", ["F09", "F08"]], ["Director and script-writer", ["F06"]], ["Assistant director", ["F27"]]].map(([r, ids]) => `<div class="t"><span style="color:rgba(255,255,255,.62);font-style:italic">${esc(r)}</span> &nbsp;${ids.map((id) => nm(FID(id))).join(" and ")}</div>`).join("")}<!-- 3 Dec (doc v6/v7): same weight as the other credit names -->
       <div class="ck">Host companies</div><div class="t">${HQ.map((h) => esc(h[0])).join(" · ")}</div>
       <div class="ck">With thanks to</div><div class="t">the AFRIKA KOMMT! team · our managers and mentors<br>our German teachers · our families back home</div>
       <div class="ck">Filmed on location in</div><div class="t">Germany</div><div class="sm">Weather supplied by Mother Nature. We need to talk.</div>
