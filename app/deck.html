@@ -983,6 +983,15 @@ const DE_LABELS = {
   outline: () => `${DE_GRAD}<text x="0" y="432" class="tt" style="fill:url(#deFlag);stroke:#fff;stroke-width:3.5;paint-order:stroke;stroke-linejoin:round;font-size:56px">Deutschland</text>`,
 };
 const deLabel = () => (DE_LABELS[window.__deLabel || "flag"] || DE_LABELS.flag)();
+// 3 Dec: "Africa" label to match the Deutschland badge; alternatives only at ?options=deutschland (the default is the live label, unchanged)
+const AF_PILL = (inner) => `<div class="abs" style="left:110px;top:738px;width:400px;display:flex;justify-content:center"><div style="height:68px;border-radius:34px;background:#fff;display:flex;align-items:center;gap:14px;padding:0 30px;font:900 40px var(--head);color:#173b20;letter-spacing:-.01em">${inner}Africa</div></div>`;
+const AF_LABELS = {
+  plain: () => `<div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>`,
+  pill: () => AF_PILL(""),
+  shape: () => AF_PILL(`<span style="display:inline-block;width:58px;height:62px;margin:0 -8px 0 -12px;filter:brightness(0) saturate(100%) invert(18%) sepia(30%) saturate(900%) hue-rotate(90deg)">${mapSVG({ w: 58, h: 62, hl: [] }).replace(/<svg /, '<svg style="display:block" ')}</span>`),
+  stripes: () => AF_PILL(`<span style="display:inline-grid;width:42px;height:34px;grid-template-rows:1fr 1fr 1fr;border-radius:3px;overflow:hidden"><i style="background:#c0392b"></i><i style="background:#f2c230"></i><i style="background:#1e7b3a"></i></span>`),
+};
+const africaLabel = () => (AF_LABELS[window.__afLabel || "plain"] || AF_LABELS.plain)();
 function germanyMap(L, T) {
   const k = 46, cx = Math.cos(51 * Math.PI / 180), X = (lon) => (lon - 5.8) * k * cx, Y = (lat) => (55.1 - lat) * k;
   const n = (h) => fellows.filter((f) => f.host === h).length;
@@ -1002,7 +1011,7 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     <style>svg.link path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:4 22;animation:flow 1.6s linear infinite}svg.link path.g{stroke:var(--gold-2)}svg.link path.r{stroke:#7fc28a;animation-direction:reverse}@keyframes flow{to{stroke-dashoffset:-52}}.still svg.link path{animation:none}</style>
     <div class="abs in" style="left:0;right:0;top:262px;text-align:center;font:600 28px var(--body);color:rgba(255,255,255,.75)">AFRIKA KOMMT!: an initiative of German industry for future leaders from Africa</div>
     <div class="abs" style="left:130px;top:340px;width:360px;height:390px">${mapSVG({ w: 360, h: 390, hl: COUNTRIES })}</div>
-    <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
+    ${africaLabel()}
     ${germanyMap(1235, 358)} <!-- 3 Dec (doc v6): level with the Africa map -->
     <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1150,270 1250,440"/><path class="r" d="M480,760 C820,840 1040,840 1255,665"/></svg>
     <div class="abs" style="left:520px;top:440px;width:720px;display:grid;gap:26px;justify-items:center"><!-- 3 Dec (doc v5): centred between the two maps, equal widths -->
@@ -1285,8 +1294,8 @@ if (OPT) {
 
   if (OPT === "deutschland" || OPT === "all") {
     const gr = keepGrow;
-    if (gr) [["flag", "Now: name in flag colours (thin outline)"], ["bar", "1 · White name, flag stripe underneath"], ["gold", "2 · Gold name with a small flag"], ["pill", "3 · White badge with flag and name"], ["outline", "4 · Flag colours with a thick white outline"]].forEach(([k, label]) =>
-      add({ ...gr, title: "Deutschland label: " + label, html: () => { window.__deLabel = k; const h = gr.html(); window.__deLabel = null; return optBadge(label) + h; } }));
+    if (gr) [["pill", "pill", "Final A · Both names in white badges"], ["pill", "shape", "Final B · Africa badge with a small map of Africa"], ["pill", "stripes", "Final C · Africa badge with pan-African stripes"], ["flag", "plain", "For comparison: the live slide today"]].forEach(([k, a, label]) =>
+      add({ ...gr, title: "Deutschland label: " + label, html: () => { window.__deLabel = k; window.__afLabel = a; const h = gr.html(); window.__deLabel = window.__afLabel = null; return optBadge(label) + h; } }));
   }
   if (OPT === "expertise" || OPT === "all") {
     intro("Slide 35 · Connected expertise", "Three options. Each starts with the big map of all 32 of us, then focuses on one talking point per click, then returns to the whole map. Areas now have at least two people each.");
