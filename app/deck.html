@@ -284,9 +284,9 @@ const FELLOW_CAROUSEL = true; // 1 Dec: each country's fellows as one carousel (
 const ROUNDS = [ // 1 Dec (doc v4): the guessing game only for five countries (2 Dec: played first, grouped by region: North, East, then West and Central), with one-line facts; the other six get a short intro (one fact) before their fellows
   { c: "Egypt", game: true, fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history. Its Suez Canal earned a record $9.4 billion in a year." },
   { c: "Morocco", game: true, fmt: "clues", region: "North Africa",
-    clues: ["Goats climb the Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’.", "Two-thirds of the world’s phosphate, the base of fertiliser."] },
+    clues: ["Goats climb the Argan trees.", "Two-thirds of the world’s phosphate, the base of fertiliser."] } /* 3 Dec (doc v6): goats and phosphate only */,
   { c: "Ethiopia", game: true, fmt: "clues", region: "East Africa",
-    clues: ["A calendar with 13 months.", "It’s 2019 there.", "Africa’s largest airline: $7.6 billion in revenue a year."] },
+    clues: ["A calendar with 13 months, and it’s 2019 there.", "Africa’s largest airline: $7.6 billion in revenue a year."] } /* 3 Dec (doc v6): 13 months and 2019 combined */,
   { c: "Ghana", game: true, fmt: "clues", region: "West Africa",
     clues: ["Adinkra symbols: emojis before phones.", "Africa’s largest gold producer: $11.6 billion of gold exports in 2024."] },
   { c: "Cameroon", game: true, fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
@@ -972,6 +972,17 @@ add({ sec: 6, title: "Inspired by the trees before us", cls: "cream", steps: 4,
 /* Germany with the six host companies at their headquarters (fellows may work at other sites of the same company) */
 const DE = [[7.2,53.3],[7.0,52.6],[6.7,52.5],[7.05,52.25],[6.7,51.95],[5.97,51.8],[6.2,51.4],[5.95,51.05],[6.1,50.75],[6.4,50.33],[6.13,50.13],[6.5,49.8],[6.36,49.47],[6.73,49.17],[7.3,49.12],[8.1,48.98],[7.8,48.5],[7.55,47.97],[7.6,47.58],[8.2,47.62],[8.6,47.65],[9.5,47.55],[9.75,47.55],[10.2,47.3],[10.5,47.55],[11.0,47.4],[12.2,47.6],[13.0,47.47],[12.9,47.75],[13.0,48.0],[12.75,48.12],[13.4,48.58],[13.85,48.77],[12.7,49.35],[12.4,49.75],[12.1,50.3],[12.5,50.4],[13.3,50.6],[14.3,50.9],[14.8,50.85],[14.98,51.1],[14.7,51.6],[14.75,52.1],[14.55,52.6],[14.2,53.0],[14.4,53.3],[14.2,53.9],[13.8,54.1],[13.4,54.6],[12.5,54.45],[11.9,54.2],[11.1,54.0],[10.85,54.35],[10.2,54.4],[9.9,54.8],[9.4,54.83],[8.6,54.9],[8.6,54.4],[8.9,54.3],[8.8,54.0],[8.6,53.9],[8.5,53.55],[8.0,53.7],[7.2,53.7]];
 const HQ = [["SAP", "Walldorf", 8.64, 49.31], ["Boehringer Ingelheim", "Ingelheim am Rhein", 8.06, 49.97], ["Merck", "Darmstadt", 8.65, 49.87], ["B. Braun", "Melsungen", 9.54, 51.13], ["Bosch", "Gerlingen, near Stuttgart", 9.06, 48.8], ["ODDO BHF", "Frankfurt am Main", 8.68, 50.11]];
+// 3 Dec (doc v6): the "Deutschland" label under the map; alternatives for review at ?options=deutschland
+const DE_STRIPES = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h / 3}" fill="#000"/><rect x="${x}" y="${y + h / 3}" width="${w}" height="${h / 3}" fill="#DD0000"/><rect x="${x}" y="${y + 2 * h / 3}" width="${w}" height="${h / 3}" fill="#FFCE00"/>`;
+const DE_GRAD = `<defs><linearGradient id="deFlag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".36" stop-color="#000"/><stop offset=".36" stop-color="#DD0000"/><stop offset=".68" stop-color="#DD0000"/><stop offset=".68" stop-color="#FFCE00"/><stop offset="1" stop-color="#FFCE00"/></linearGradient></defs>`;
+const DE_LABELS = {
+  flag: () => `${DE_GRAD}<text x="0" y="432" class="tt" style="fill:url(#deFlag);stroke:rgba(255,255,255,.85);stroke-width:1.5;paint-order:stroke;font-size:50px">Deutschland</text>`,
+  bar: () => `<text x="0" y="420" class="tt" style="fill:#fff;font-size:50px">Deutschland</text>${DE_STRIPES(2, 436, 300, 18)}`,
+  gold: () => `${DE_STRIPES(0, 391, 46, 30)}<text x="60" y="424" class="tt" style="fill:var(--gold-2);font-size:46px">Deutschland</text>`,
+  pill: () => `<rect x="-6" y="380" width="350" height="68" rx="34" fill="#fff"/>${DE_STRIPES(26, 397, 42, 34)}<text x="84" y="428" class="tt" style="fill:#173b20;font-size:40px">Deutschland</text>`,
+  outline: () => `${DE_GRAD}<text x="0" y="432" class="tt" style="fill:url(#deFlag);stroke:#fff;stroke-width:3.5;paint-order:stroke;stroke-linejoin:round;font-size:56px">Deutschland</text>`,
+};
+const deLabel = () => (DE_LABELS[window.__deLabel || "flag"] || DE_LABELS.flag)();
 function germanyMap(L, T) {
   const k = 46, cx = Math.cos(51 * Math.PI / 180), X = (lon) => (lon - 5.8) * k * cx, Y = (lat) => (55.1 - lat) * k;
   const n = (h) => fellows.filter((f) => f.host === h).length;
@@ -983,7 +994,7 @@ function germanyMap(L, T) {
   const dots = pins.map((q) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="15" class="ring"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="8" class="pin"/>`).join(""); // 3 Dec (doc v5): each company city outlined
   const d = "M" + DE.map(([a, b]) => X(a).toFixed(1) + "," + Y(b).toFixed(1)).join(" L") + "Z";
   return `<svg class="abs demap" style="left:${L}px;top:${T}px;overflow:visible" width="480" height="460"><style>.demap .land{fill:rgba(255,255,255,.1);stroke:var(--gold-2);stroke-width:2.5;stroke-linejoin:round}.demap .pin{fill:var(--gold-2);stroke:#0e2012;stroke-width:3}.demap .lead{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none}.demap .co{fill:#fff;font:800 29px var(--head)}.demap .ring{fill:none;stroke:#fff;stroke-width:2;opacity:.75}.demap .nn{fill:var(--gold-2)}.demap .ci{fill:rgba(255,255,255,.8);font:500 19px var(--body)}.demap .tt{fill:#fff;font:900 44px var(--head);letter-spacing:-.02em}</style>
-    <defs><linearGradient id="deFlag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".36" stop-color="#000"/><stop offset=".36" stop-color="#DD0000"/><stop offset=".68" stop-color="#DD0000"/><stop offset=".68" stop-color="#FFCE00"/><stop offset="1" stop-color="#FFCE00"/></linearGradient></defs><text x="0" y="448" class="tt" fill="url(#deFlag)" style="fill:url(#deFlag);stroke:rgba(255,255,255,.85);stroke-width:1.5;paint-order:stroke;font-size:50px">Deutschland</text><path d="${d}" class="land"/>${lab}${dots}</svg>`;
+    ${deLabel()}<path d="${d}" class="land"/>${lab}${dots}</svg>`;
 }
 add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
   html: () => `<canvas class="fx" data-fx="exchange"></canvas>
@@ -992,7 +1003,7 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     <div class="abs in" style="left:0;right:0;top:262px;text-align:center;font:600 28px var(--body);color:rgba(255,255,255,.75)">AFRIKA KOMMT!: an initiative of German industry for future leaders from Africa</div>
     <div class="abs" style="left:130px;top:340px;width:360px;height:390px">${mapSVG({ w: 360, h: 390, hl: COUNTRIES })}</div>
     <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
-    ${germanyMap(1235, 330)}
+    ${germanyMap(1235, 358)} <!-- 3 Dec (doc v6): level with the Africa map -->
     <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1150,270 1250,440"/><path class="r" d="M480,760 C820,840 1040,840 1255,665"/></svg>
     <div class="abs" style="left:520px;top:440px;width:720px;display:grid;gap:26px;justify-items:center"><!-- 3 Dec (doc v5): centred between the two maps, equal widths -->
       ${["Knowledge and Cultural exchange", "Problem solving approach", "Experience and perspective"] /* 2 Dec: three items (team request) */.map((x, i) => `<div data-s="1" style="--d:${i * .12}s;width:560px"><span class="chip" style="font-size:28px;display:block;text-align:center;padding:14px 20px">${x}</span></div>`).join("")}
@@ -1080,13 +1091,48 @@ const SIX = [
   ["Someone moves it at scale", "SAP", "1,600+ telecom sites rolled out; platform costs cut 50%", false],
 ];
 const SIX_CSS = `<style>.step6 .co{opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}.step6.co-on .co{opacity:1;transform:none}</style>`;
-add({ sec: 8, title: "Six things that have to go right", cls: "", steps: 12,
+/* 3 Dec (doc v6): replaced by the six-branches version below */ if (false) add({ sec: 8, title: "Six things that have to go right", cls: "", steps: 12,
   html: () => `${SIX_CSS}<div class="abs" style="left:110px;top:90px;width:1700px"><div class="kick in">Outro</div><div class="h m g in" style="--d:.2s;margin-top:18px">Six things that have to go right.</div></div>
     <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="sixpath" d="M200,435 C350,435 354,665 504,665 C654,665 658,435 808,435 C958,435 962,665 1112,665 C1262,665 1266,435 1416,435 C1566,435 1570,665 1720,665" fill="none" stroke="var(--line)" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/><path class="sixfill" d="M200,435 C350,435 354,665 504,665 C654,665 658,435 808,435 C958,435 962,665 1112,665 C1262,665 1266,435 1416,435 C1566,435 1570,665 1720,665" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="transition:stroke-dashoffset 1s"/></svg>
     ${SIX.map((x, i) => `<div class="step6" data-i="${i + 1}" style="left:${200 + i * 304}px;top:${i % 2 ? 610 : 380}px"><div class="badge">${i + 1}</div><h5>${x[0]}</h5><div class="co">${x[1]}</div><div class="num">${x[2]}${x[3] ? '<span class="unv">unverified</span>' : ""}</div></div>`).join("")}
     ${sec(8)}${brand()}`,
   onStep(el, s) { el.querySelectorAll(".step6").forEach((x) => { const i = +x.dataset.i, on = s >= i * 2 - 1; x.classList.toggle("on", on); x.classList.toggle("co-on", s >= i * 2); x.style.opacity = on ? 1 : .5; }); el.querySelector(".sixfill").style.strokeDashoffset = 1 - Math.ceil(s / 2) / 6; }, // doc: two clicks per stop, the talking point then the company name as the reveal
   notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number, the second reveals the company (the surprise). No fellow names on the slide. <b>Accuracy:</b> the SAP figure is corrected to 1,600+ sites (source says 1,600+, not 2,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
+
+/* 3 Dec (doc v6): "six branches" (option B from the review). Two clicks per stop as before (the step, then the company and its figure).
+   Click 13: the clinic appears under the tree. Click 14: one fruit falls straight down onto the clinic, the nurse's tablet glows.
+   Click 15: the labels fade, the tree settles where the next slide has it and the background turns dark green, so "Thirty-two of us" grows its fruit on the same tree. */
+const SIXB_CSS = `<style>.sixb{position:absolute;width:460px;text-align:center;opacity:0;transform:scale(.85);transition:opacity .6s,transform .6s}.sixb.on{opacity:1;transform:none}
+  .sixb .b{width:50px;height:50px;margin:0 auto 8px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:900 28px var(--head)}
+  .sixb h5{margin:0;font:800 27px/1.12 var(--head);color:var(--green-2)}.sixb .co{margin-top:10px;opacity:0;transform:scale(.7);transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}.sixb.co-on .co{opacity:1;transform:none}
+  .sixb .chip6{display:inline-block;font:900 28px var(--head);padding:6px 16px;border-radius:12px;background:#fff;border:3px solid}.sixb .num{margin-top:8px;font:500 20px/1.3 var(--body);color:var(--ink-2)}
+  .six-fade{transition:opacity .8s}.six-tree{transition:left 1.6s cubic-bezier(.6,0,.2,1),top 1.6s cubic-bezier(.6,0,.2,1),width 1.6s cubic-bezier(.6,0,.2,1),height 1.6s cubic-bezier(.6,0,.2,1)}
+  .sixfruit{transition:transform 1.3s cubic-bezier(.55,0,1,.45),opacity .5s}.sixfruit circle,.sixfruit line{transition:transform .6s;transform-box:fill-box;transform-origin:center}</style>`;
+add({ sec: 8, title: "Six things that have to go right", cls: "cream", steps: 15,
+  html: () => { const tips = [[290, 250], [250, 545], [310, 840], [1620, 250], [1660, 545], [1600, 840]];
+    return `${SIXB_CSS}<div class="abs six-fade" style="left:0;right:0;top:34px;text-align:center"><div class="kick in">Outro</div><div class="h m g in" style="--d:.2s;margin-top:8px;font-size:72px">Six things that have to go right.</div></div>
+    <div class="abs six-tree" style="left:410px;top:140px;width:1100px;height:900px">${baobabSVG({ id: "bbSix", w: 1100, h: 900, clinic: true, roots: false }).replace('width="1100" height="900"', 'width="100%" height="100%"')}</div>
+    ${SIX.map((x, i) => `<div class="sixb six-fade" data-i="${i + 1}" style="left:${tips[i][0] - 230}px;top:${tips[i][1] - 90}px"><div class="b">${i + 1}</div><h5>${esc(x[0])}</h5>
+      <div class="co"><span class="chip6" style="color:${HOSTC[x[1]] || "var(--green-2)"};border-color:${HOSTC[x[1]] || "var(--green)"}">${esc(x[1])}</span><div class="num">${esc(x[2])}${x[3] ? '<span class="unv">unverified</span>' : ""}</div></div></div>`).join("")}
+    ${sec(8)}${brand()}`; },
+  onEnter(el) { const t = el.querySelector("#bbSix"); t.dataset.p = 0.62; grow(t, 0.62);
+    if (!t.querySelector(".sixfruit")) { // one fruit on the right of the canopy, straight above the clinic
+      const L = [...t.querySelectorAll(".leaf")].map((l) => [+l.getAttribute("cx"), +l.getAttribute("cy")]).filter(([x]) => x > 350 && x < 500).sort((a, b) => b[1] - a[1])[0] || [420, -470];
+      const fx = Math.max(360, Math.min(480, L[0])), fy = L[1] + 26, roof = -178 + Math.abs(fx - 425) * 60 / 109 - 17;
+      t.querySelector(".tree").insertAdjacentHTML("afterend", `<g class="sixfruit" data-drop="${(roof - fy).toFixed(0)}"><line x1="${fx}" y1="${fy - 24}" x2="${fx}" y2="${fy - 12}" stroke="#6f5a45" stroke-width="3"/><circle cx="${fx}" cy="${fy}" r="15" fill="#b7a35d" stroke="#8a7a40" stroke-width="2"/></g>`); }
+    el.querySelectorAll(".six-tree").forEach((b) => { b.style.transition = "none"; b.style.left = "410px"; b.style.top = "140px"; b.style.width = "1100px"; b.style.height = "900px"; void b.offsetWidth; b.style.transition = ""; }); },
+  onStep(el, s) { const t = el.querySelector("#bbSix"), stop = Math.min(6, Math.ceil(s / 2)), L = [...t.querySelectorAll(".leaf")];
+    L.forEach((l, i) => { const on = i < Math.round(L.length * stop / 6); l.style.opacity = on ? 1 : 0; l.style.transform = on ? "scale(1)" : "scale(.2)"; }); // leaves fill branch by branch, left to right (stops 1-3 left, 4-6 right)
+    el.querySelectorAll(".sixb").forEach((b) => { const i = +b.dataset.i; b.classList.toggle("on", s >= i * 2 - 1); b.classList.toggle("co-on", s >= i * 2); });
+    const fr = t.querySelector(".sixfruit"); if (fr) { fr.querySelectorAll("circle,line").forEach((e) => (e.style.transform = s >= 12 ? "scale(1)" : "scale(0)")); fr.querySelector("line").style.opacity = s >= 14 ? 0 : 1;
+      fr.style.transform = s >= 14 ? `translateY(${fr.dataset.drop}px)` : "none"; fr.style.opacity = s >= 15 ? 0 : 1; }
+    [t.querySelector(".clinic"), t.querySelector(".people")].forEach((x) => { if (x) { x.style.transition = "opacity .8s"; x.style.opacity = s >= 13 ? 1 : 0; } });
+    const tab = t.querySelector(".tab"); if (tab) tab.style.filter = s >= 14 ? "drop-shadow(0 0 14px #ffd75e)" : "none";
+    if (s === 14) ding(1.5);
+    el.querySelectorAll(".six-fade").forEach((x) => (x.style.opacity = s >= (x.classList.contains("sixb") ? 13 : 15) ? 0 : "")); // labels step aside as the clinic appears
+    const b = el.querySelector(".six-tree"), k = s >= 15; b.style.left = k ? "780px" : "410px"; b.style.top = k ? "60px" : "140px";
+    el.style.transition = "background-color 1.6s"; el.style.backgroundColor = k ? "var(--green-3)" : ""; },
+  notes: `<b>David:</b> two clicks per stop, from design to delivery: the first shows the step and its number at one branch of the baobab, the second reveals the company and what our fellow there did (the surprise). The leaves fill in branch by branch. No fellow names on the slide. <i>Click 12</i>: one fruit forms on the right of the tree. <i>Click 13</i>: the six labels step aside and the clinic appears under the tree. <i>Click 14</i>: the fruit falls straight down onto the clinic: the medicine arrives, and the nurse’s tablet glows. <i>Click 15</i>: the tree settles and the room goes dark green, straight into “Thirty-two of us. One nurse.” <b>Accuracy:</b> the SAP figure is 1,600+ sites (source says 1,600+). B. Braun and Bosch figures have no source yet: they show an “unverified” tag while notes are open. Confirm with Busayomi before Friday.` });
 
 add({ sec: 8, title: "Thirty-two of us. One nurse.", cls: "dark", steps: 2,
   html: () => `<canvas class="fx" data-fx="dust"></canvas>
@@ -1157,6 +1203,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
       <div class="ck">Story, script and slides</div><div class="t">all 32 of us, in one very long Google Doc</div>
       <div class="ck">Director</div><div class="t">Kelvin Gakuo</div>
       <div class="ck">Deck, website and visual effects</div><div class="t">Randy Kipkurui and Oluwatimilehin Odueso</div>
+      <div class="ck">Videography</div>${[["Filming", ["F25"]], ["Lighting", ["F03"]], ["Producers", ["F09", "F08"]], ["Director and script-writer", ["F06"]], ["Assistant director", ["F27"]]].map(([r, ids]) => `<div class="ln"><div class="r">${esc(r)}</div><div class="n">${ids.map((id) => `<span>${nm(FID(id))}</span>`).join("")}</div></div>`).join("")}<!-- 3 Dec (doc v6) -->
       <div class="ck">Host companies</div><div class="t">${HQ.map((h) => esc(h[0])).join(" · ")}</div>
       <div class="ck">With thanks to</div><div class="t">the AFRIKA KOMMT! team · our managers and mentors<br>our German teachers · our families back home</div>
       <div class="ck">Filmed on location in</div><div class="t">Germany</div><div class="sm">Weather supplied by Mother Nature. We need to talk.</div>
@@ -1172,7 +1219,7 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
    Only shown at deck/?options=expertise or deck/?options=six (or ?options=all). The live deck never runs this. */
 const OPT = new URLSearchParams(location.search).get("options");
 if (OPT) {
-  const keep53 = S.find((x) => x.title === "Thirty-two of us. One nurse.");
+  const keep53 = S.find((x) => x.title === "Thirty-two of us. One nurse."), keepGrow = S.find((x) => x.title === "Growing through each other");
   const keepTitles = (t) => S.find((x) => x.title === t);
   const optBadge = (txt) => `<div class="abs" style="right:40px;top:28px;z-index:9;background:#c0392b;color:#fff;font:900 18px var(--head);letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:10px">${txt}</div>`;
   S.length = 0;
@@ -1227,6 +1274,11 @@ if (OPT) {
   const close9 = `<div class="abs close9" style="left:0;right:0;bottom:70px;text-align:center;opacity:0;transition:opacity .8s;z-index:4"><div class="h xs" style="color:var(--gold-2)">A challenge never sits in one corner of the room.</div></div>`;
   const notes9 = (how) => `<b>Option for review (doc v5 #9).</b> ${how} Click 0: the big map of all 32 of us, linked wherever two people share a skill. Clicks 1-4: ${GROUPS.map((g) => `<b>${esc(g[0])}</b> (${g[1].map((id) => esc(FID(id).short)).join(", ")})`).join(" · ")}. Click 5: back to the whole map and the closing line. <i>New people proposed so no area has only one person: Payments + Sustainability adds Annie (payments, Citi) and Caroline (sustainability, ESG); Energy, engineering + SAP adds Nader (industrial automation and energy) and Lina (industrial automation and energy, AI).</i>`;
 
+  if (OPT === "deutschland" || OPT === "all") {
+    const gr = keepGrow;
+    if (gr) [["flag", "Now: name in flag colours (thin outline)"], ["bar", "1 · White name, flag stripe underneath"], ["gold", "2 · Gold name with a small flag"], ["pill", "3 · White badge with flag and name"], ["outline", "4 · Flag colours with a thick white outline"]].forEach(([k, label]) =>
+      add({ ...gr, title: "Deutschland label: " + label, html: () => { window.__deLabel = k; const h = gr.html(); window.__deLabel = null; return optBadge(label) + h; } }));
+  }
   if (OPT === "expertise" || OPT === "all") {
     intro("Slide 35 · Connected expertise", "Three options. Each starts with the big map of all 32 of us, then focuses on one talking point per click, then returns to the whole map. Areas now have at least two people each.");
     add({ sec: 4, title: "Option A: zoom into each area (names, no photos)", cls: "dark", steps: GROUPS.length + 1,
