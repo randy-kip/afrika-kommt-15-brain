@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx6cfrie"></script>
-<script src="../africa.js?v=mx6cfrie"></script>
-<script src="facts.js?v=mx6cfrie"></script>
+<script src="../data.js?v=mx7svi9k"></script>
+<script src="../africa.js?v=mx7svi9k"></script>
+<script src="facts.js?v=mx7svi9k"></script>
 <script>
 (() => {
 "use strict";
@@ -282,24 +282,24 @@ const COUNT = (c) => (byCountry[c] || []).length;
 /* Game order and facts: from the Google Doc "COUNTRY AND FELLOW FACTS" (Kelvin + Agnes). Formats vary so 11 rounds don't repeat. */
 const FELLOW_CAROUSEL = true; // 1 Dec: each country's fellows as one carousel (one person at a time). Set to false to go back to the card grids (frozen as deck-versions/2026-12-01-card-grid)
 const ROUNDS = [ // 1 Dec (doc v4): the guessing game only for five countries (2 Dec: played first, grouped by region: North, East, then West and Central), with one-line facts; the other six get a short intro (one fact) before their fellows
-  { c: "Egypt", game: true, fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history, and a canal carrying ~12% of world trade." },
+  { c: "Egypt", game: true, fmt: "number", region: "North Africa", num: 7000, pre: "", unit: "years", line: "of history. Its Suez Canal earned a record $9.4 billion in a year." },
   { c: "Morocco", game: true, fmt: "clues", region: "North Africa",
-    clues: ["Goats climb its Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’."] },
+    clues: ["Goats climb the Argan trees.", "The oldest Homo sapiens fossils.", "Mint tea known as ‘Berber whiskey’.", "Two-thirds of the world’s phosphate, the base of fertiliser."] },
   { c: "Ethiopia", game: true, fmt: "clues", region: "East Africa",
-    clues: ["A calendar with 13 months.", "It’s 2019 there.", "First to ban imports of petrol cars."] },
+    clues: ["A calendar with 13 months.", "It’s 2019 there.", "Africa’s largest airline: $7.6 billion in revenue a year."] },
   { c: "Ghana", game: true, fmt: "clues", region: "West Africa",
-    clues: ["Adinkra symbols: emojis before phones.", "Africa’s largest gold producer."] },
+    clues: ["Adinkra symbols: emojis before phones.", "Africa’s largest gold producer: $11.6 billion of gold exports in 2024."] },
   { c: "Cameroon", game: true, fmt: "nickname", region: "Central Africa", nick: "“Africa in Miniature”",
-    clues: ["250+ languages, rainforest to coast.", "A top-five cocoa producer."] },
-  { c: "Malawi", region: "Southern Africa", one: "Its lake is the “Calendar Lake”: 365 miles long." },
-  { c: "Sudan", region: "North-East Africa", one: "Most of the world’s gum arabic, which keeps soft drinks stable, came from here." },
-  { c: "Tanzania", region: "East Africa", one: "The only place on Earth tanzanite is mined." },
-  { c: "Uganda", region: "East Africa", one: "Africa’s largest Robusta coffee producer." },
-  { c: "Kenya", region: "East Africa", one: "Pioneered mobile money: M-Pesa, 2007." },
-  { c: "Nigeria", region: "West Africa", one: "Nollywood makes more films than Hollywood." },
+    clues: ["250+ languages, rainforest to coast.", "A top-five cocoa producer: a record 309,000 tonnes in 2024/25."] },
+  { c: "Malawi", region: "Southern Africa", facts: [["fun", "Its lake is the “Calendar Lake”: 365 miles long."], ["biz", "Tobacco brings in about 60% of export earnings."]] },
+  { c: "Sudan", region: "North-East Africa", facts: [["fun", "More pyramids than Egypt: 200+ at Meroë alone."], ["biz", "Most of the world’s gum arabic, which keeps soft drinks stable, came from here."]] },
+  { c: "Tanzania", region: "East Africa", facts: [["fun", "The only place on Earth tanzanite is mined."], ["biz", "Tourism earned a record $3.9 billion in 2024."]] },
+  { c: "Uganda", region: "East Africa", facts: [["fun", "Home to about half the world’s mountain gorillas."], ["biz", "Africa’s largest Robusta producer: $2.2 billion of coffee exports in 2024/25."]] },
+  { c: "Kenya", region: "East Africa", facts: [["fun", "Lake Turkana: the world’s largest desert lake."], ["biz", "M-Pesa moved about $295 billion in a year, over twice Kenya’s GDP."]] },
+  { c: "Nigeria", region: "West Africa", facts: [["fun", "Nollywood makes more films than Hollywood."], ["biz", "Dangote: the world’s largest single-train refinery, 650,000 barrels a day."]] },
 
 ];
-const FACTNOTE = {
+const FACTNOTE = { // 3 Dec (doc v5) business facts: Suez Canal Authority FY2022/23 $9.4bn; USGS 2025 phosphate reserves ~68%; Ethiopian Airlines FY2024/25 $7.6bn; Bank of Ghana 2024 gold exports $11.6bn; Cameroon marketing board 2024/25 309,518 t; World Bank 2024 tobacco 61% (NSO 58.9%); Sudan gum arabic pre-war ~70%; Bank of Tanzania 2024 tourism $3.9bn; UCDA FY2024/25 coffee $2.2bn; Safaricom FY2025 M-Pesa KSh 38.3 trillion (~$295bn); Dangote 650,000 bpd nameplate (Feb 2026); IUCN Bwindi ~51% of mountain gorillas; National Geographic 200+ pyramids at Meroë.
   Cameroon: "“Le Continent” (a football-fan nickname) dropped as thinly sourced; cocoa: FAO / Reuters 2025.",
   Egypt: "7,000 years as the team asked (30 Nov); it counts from the first Nile settlements, while writing starts c. 3200 BCE. The Suez share is for normal years (Red Sea attacks cut traffic in 2024–25).",
   Malawi: "Britannica gives ~360 miles; the nickname comes from ~365 × 52 miles. Drone corridor: UNICEF 2017.",
@@ -522,7 +522,7 @@ add({ sec: 1, title: "The baobab, Tree of Life", cls: "cream", steps: 4,
   onStep(el, s) { const svg = el.querySelector("#bb1"); tweenGrow(svg, [0.06, 0.06, 0.55, 1, 1][s] ?? 1, s === 1 ? 900 : 2800); },
   notes: `<b>Agnes:</b> “I’d like to begin with a tree that holds a special place in the African landscape: the baobab, often referred to as the Tree of Life. Some have lived for thousands of years, between 1,000 and 3,000. One famous tree in Zimbabwe, the Panke baobab, was about 2,450 years old when it died in 2011. Beyond its lifespan, it has been valued across Africa for the food, water, medicine and shelter it provides.” Each click grows the tree further.` });
 
-add({ sec: 1, title: "Every baobab begins as a seed", cls: "dark", steps: 2,
+/* 3 Dec (doc v5): slide removed */ if (false) add({ sec: 1, title: "Every baobab begins as a seed", cls: "dark", steps: 2,
   html: () => `<canvas class="fx" data-fx="dust"></canvas>
     <div class="abs" style="left:0;right:0;top:120px;text-align:center">
       <div class="kick in">Our journey today</div>
@@ -537,17 +537,16 @@ add({ sec: 1, title: "Every baobab begins as a seed", cls: "dark", steps: 2,
 
 add({ sec: 1, title: "One leaf on a gigantic baobab", cls: "cream", steps: 2,
   html: () => `<div class="abs" style="left:110px;top:150px;width:900px">
-      <div class="kick in">Africa has many stories</div>
-      <div class="h m in" style="--d:.25s;margin-top:20px">Cultures. Traditions. Innovation. Business.</div>
-      <div class="lead" data-s="1" style="margin-top:40px">Africa is also a continent of <b>people</b>. Very young people.</div>
-      <div class="h s g" data-s="2" style="margin-top:46px">A single leaf on a gigantic baobab.</div>
-      <div class="lead" data-s="2" style="--d:.3s;margin-top:22px">Do you know the fresh baobab, or only the old one?</div>
+      <!-- 3 Dec (doc v5): only the question that cues the game -->
+      <div class="h m g in" style="--d:.2s;margin-top:120px">Do you know the continent?</div>
+      <div class="h m" data-s="1" style="margin-top:46px">Or just a small part of it?</div>
+      <div class="h m" data-s="2" style="margin-top:46px;color:var(--gold)">Or only the old continent?</div>
     </div>
     <div class="abs leafzoom" style="left:1060px;top:120px;width:800px;height:820px">${baobabSVG({ id: "bb3", w: 800, h: 820, roots: false })}</div>
     ${sec(1)}${brand()}`,
   onEnter(el) { const s = el.querySelector("#bb3"); s.dataset.p = 1; grow(s, 1); s.style.transition = "transform 2.4s cubic-bezier(.6,0,.2,1)"; s.style.transform = "none"; },
-  onStep(el, s) { const svg = el.querySelector("#bb3"); const leaves = [...svg.querySelectorAll(".leaf")]; leaves.forEach((l, i) => { l.style.opacity = s >= 2 ? (i === 17 ? 1 : 0.12) : 1; }); if (s >= 2) { const L = leaves[17]; L.style.transform = "scale(2.4)"; L.setAttribute("fill", "#d8bf6a"); } },
-  notes: `<b>Kelvin:</b> “Africa has many, many stories to tell. From its cultures and traditions, to its innovations, natural resources and business culture, we have diversity to no end. What we think we know about Africa, more often than not, is a very small part of the picture. It’s a single, tiny leaf on a gigantic baobab.” <i>(Doc comment: Kelvin is re-wording this.)</i>` });
+  onStep(el, s) { const svg = el.querySelector("#bb3"); const leaves = [...svg.querySelectorAll(".leaf")]; leaves.forEach((l, i) => { l.style.opacity = s >= 1 ? (i === 17 ? 1 : 0.12) : 1; }); if (s >= 1) { const L = leaves[17]; L.style.transform = "scale(2.4)"; L.setAttribute("fill", "#d8bf6a"); } },
+  notes: `<b>Kelvin:</b> “Africa has many, many stories to tell. From its cultures and traditions, to its innovations, natural resources and business culture, we have diversity to no end. What we think we know about Africa, more often than not, is a very small part of the picture. It’s a single, tiny leaf on a gigantic baobab.” <i>(Doc comment: Kelvin is re-wording this.)</i> <b>On screen (doc v5):</b> “Do you know the continent?” · click 1: “Or just a small part of it?” (one leaf glows) · click 2: “Or only the old continent?”, which cues the game.` });
 
 /* ---------- 2 · The Game ---------- */
 add({ sec: 2, title: "Game title: Africa, Beyond the Headlines", cls: "green", steps: 2,
@@ -583,11 +582,11 @@ ROUNDS.forEach((R) => {
           <div class="knock in" style="--d:.15s;font-size:${Math.min(280, Math.floor(1000 / (R.c.length * 0.68)))}px;margin-top:16px">${esc(R.c.toUpperCase())}</div>
           <div class="flagstrip in" style="--d:.3s;background-image:url('${FLAGS[R.c] || ""}')"></div>
           <div class="in" style="--d:.45s;display:flex;gap:18px;margin-top:40px;align-items:center"><span class="chip" style="font-size:34px;padding:16px 34px">${n} fellow${n > 1 ? "s" : ""}</span></div>
-          ${R.one ? `<div class="clue in" style="--d:.65s;margin-top:56px;max-width:960px"><div class="n">✦</div><p>${esc(R.one)}</p></div>` : ""}
+          ${(R.facts || []).map(([k, t], i) => `<div class="clue in" style="--d:${(0.65 + i * 0.25).toFixed(2)}s;margin-top:${i ? 30 : 56}px;max-width:960px"><div class="n">${k === "biz" ? "$" : "✦"}</div><p>${esc(t)}</p></div>`).join("")}
         </div>
         <div class="abs in" style="--d:.3s;left:1150px;top:80px;width:700px;height:900px">${mapSVG({ w: 700, h: 900, focus: R.c, hl: [] })}</div>${brand()}`,
       onEnter() { ding(); },
-      notes: `<b>${esc(R.c)}</b> (no guessing round here, to save time). Name the country and the one fact: “${esc(R.one || "")}” Next click: its fellows, who each introduce themselves.${FACTNOTE[R.c] ? ` <i>Fact-check: ${FACTNOTE[R.c]}</i>` : ""}` });
+      notes: `<b>${esc(R.c)}</b> (no guessing round here, to save time). Name the country and its two facts (one fun, one business): ${(R.facts || []).map(([, t]) => `“${esc(t)}”`).join(" ")} Next click: its fellows, who each introduce themselves.${FACTNOTE[R.c] ? ` <i>Fact-check: ${FACTNOTE[R.c]}</i>` : ""}` });
   }
   if (R.game) {
   const round = `<div class="round"><b class="${dark ? "" : "g"}">Round ${ri + 1}</b><div class="pips">${pips}</div></div>`;
@@ -790,7 +789,7 @@ add({ sec: 3, title: "We are AFRIKA KOMMT! 15", cls: "dark", steps: 3,
   onStep(el, s) { const c = el.querySelector("canvas.fx"); if (c) c.dataset.state = s >= 2 ? "go" : "stop"; if (s === 2) ding(.75); },
   notes: `<b>Kelvin:</b> “And finally, there is one thing that brings all these different journeys together…” <i>(open TODO in the doc: add a few lines on what it means to be AK15)</i> <b>Agnes & Kelvin:</b> “We are AFRIKA KOMMT! Cohort 15!” Round of applause. <i>Kelvin’s doc comment: ending the section on applause can feel like a premature end; keep it short.</i>` });
 
-add({ sec: 3, title: "Segue: the map (no text)", cls: "cream", steps: 0,
+/* 3 Dec (doc v5): slide removed */ if (false) add({ sec: 3, title: "Segue: the map (no text)", cls: "cream", steps: 0,
   html: () => { const W = 760, H = 860, L = 580, T = 110, p = proj(W, H, 10); // v3: callout labels instead of overlapping bubbles
     const pts = COUNTRIES.map((c) => { const [x, y] = p(CENTER_FIX[c]); return { c, n: COUNT(c), x: L + x, y: T + y, west: CENTER_FIX[c][0] < 17 }; });
     const place = (side, x0) => { const g = pts.filter((q) => q.west === side).sort((a, b) => a.y - b.y); let last = -1e9; g.forEach((q) => { q.ly = Math.max(q.y, last + 92); last = q.ly; q.lx = x0; }); const over = last - (T + H - 40); if (over > 0) g.forEach((q) => (q.ly -= over)); };
@@ -864,7 +863,7 @@ add({ sec: 4, title: "32 bridges between Germany and Africa", cls: "cream", step
       <div class="brline" data-s="1" style="margin-top:34px">Mutual exchange.</div>
       <div class="lead" data-s="1" style="margin-top:14px;font-size:28px">Knowledge, business and ideas, travelling in both directions.</div>
       <div class="brline" data-s="2" style="margin-top:54px"><span style="color:var(--gold)">32</span> bridges between Germany and Africa.</div>
-      <div data-s="2" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">${SIX.map((x) => `<span class="chip" style="font-size:19px;padding:7px 16px">${esc(x[1])}</span>`).join("")}</div>
+      <div data-s="2" style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">${SIX.map((x) => `<span class="chip" style="font:900 28px var(--head);padding:10px 22px;background:#fff;color:${HOSTC[x[1]] || "var(--green-2)"};border:3px solid ${HOSTC[x[1]] || "var(--green)"}">${esc(x[1])}</span>`).join("")}</div>
       <div class="brline" data-s="3" style="margin-top:60px;color:var(--gold)">That is what we offer.</div></div>${sec(4)}${brand()}`; },
   onEnter(el) { el.classList.remove("on-arcs"); setTimeout(() => el.classList.add("on-arcs"), 300); },
   notes: `<b>Daphine / David.</b> One bridge per country, thicker where more fellows come from; dots of green and gold travel both ways. Click 1: <b>Mutual exchange</b>: knowledge, business and ideas, travelling in both directions. Click 2: <b>32 bridges</b> between Germany and Africa (the number of fellows per country appears) and the six host companies. Click 3: <b>“That is what we offer.”</b>` });
@@ -978,13 +977,13 @@ function germanyMap(L, T) {
   const n = (h) => fellows.filter((f) => f.host === h).length;
   const pins = HQ.map(([c, city, lon, lat]) => ({ c, city, x: X(lon), y: Y(lat), n: n(c) })).sort((a, b) => a.y - b.y);
   const lab = pins.map((q, i) => {
-    const ly = 40 + i * 60, lx = 300;
-    return `<path d="M${q.x.toFixed(0)},${q.y.toFixed(0)} L${(lx - 26).toFixed(0)},${ly}" class="lead"/><text x="${lx}" y="${ly - 4}" class="co">${esc(q.c)}<tspan class="nn"> · ${q.n}</tspan></text><text x="${lx}" y="${ly + 19}" class="ci">${esc(q.city)}</text>`;
+    const ly = 18 + i * 68, lx = 290; // 3 Dec (doc v5): bigger company names
+    return `<path d="M${q.x.toFixed(0)},${q.y.toFixed(0)} L${(lx - 26).toFixed(0)},${ly}" class="lead"/><text x="${lx}" y="${ly - 4}" class="co">${esc(q.c)}<tspan class="nn"> · ${q.n}</tspan></text><text x="${lx}" y="${ly + 24}" class="ci">${esc(q.city)}</text>`;
   }).join("");
-  const dots = pins.map((q) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="7" class="pin"/>`).join("");
+  const dots = pins.map((q) => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="15" class="ring"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="8" class="pin"/>`).join(""); // 3 Dec (doc v5): each company city outlined
   const d = "M" + DE.map(([a, b]) => X(a).toFixed(1) + "," + Y(b).toFixed(1)).join(" L") + "Z";
-  return `<svg class="abs demap" style="left:${L}px;top:${T}px;overflow:visible" width="480" height="460"><style>.demap .land{fill:rgba(255,255,255,.1);stroke:var(--gold-2);stroke-width:2.5;stroke-linejoin:round}.demap .pin{fill:var(--gold-2);stroke:#0e2012;stroke-width:3}.demap .lead{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none}.demap .co{fill:#fff;font:800 21px var(--head)}.demap .nn{fill:var(--gold-2)}.demap .ci{fill:rgba(255,255,255,.7);font:500 16px var(--body)}.demap .tt{fill:#fff;font:900 44px var(--head);letter-spacing:-.02em}</style>
-    <text x="40" y="420" class="tt">Germany</text><path d="${d}" class="land"/>${lab}${dots}</svg>`;
+  return `<svg class="abs demap" style="left:${L}px;top:${T}px;overflow:visible" width="480" height="460"><style>.demap .land{fill:rgba(255,255,255,.1);stroke:var(--gold-2);stroke-width:2.5;stroke-linejoin:round}.demap .pin{fill:var(--gold-2);stroke:#0e2012;stroke-width:3}.demap .lead{stroke:rgba(255,255,255,.45);stroke-width:1.5;fill:none}.demap .co{fill:#fff;font:800 29px var(--head)}.demap .ring{fill:none;stroke:#fff;stroke-width:2;opacity:.75}.demap .nn{fill:var(--gold-2)}.demap .ci{fill:rgba(255,255,255,.8);font:500 19px var(--body)}.demap .tt{fill:#fff;font:900 44px var(--head);letter-spacing:-.02em}</style>
+    <defs><linearGradient id="deFlag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".36" stop-color="#000"/><stop offset=".36" stop-color="#DD0000"/><stop offset=".68" stop-color="#DD0000"/><stop offset=".68" stop-color="#FFCE00"/><stop offset="1" stop-color="#FFCE00"/></linearGradient></defs><text x="0" y="448" class="tt" fill="url(#deFlag)" style="fill:url(#deFlag);stroke:rgba(255,255,255,.85);stroke-width:1.5;paint-order:stroke;font-size:50px">Deutschland</text><path d="${d}" class="land"/>${lab}${dots}</svg>`;
 }
 add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
   html: () => `<canvas class="fx" data-fx="exchange"></canvas>
@@ -993,10 +992,10 @@ add({ sec: 6, title: "Growing through each other", cls: "dark", steps: 3,
     <div class="abs in" style="left:0;right:0;top:262px;text-align:center;font:600 28px var(--body);color:rgba(255,255,255,.75)">AFRIKA KOMMT!: an initiative of German industry for future leaders from Africa</div>
     <div class="abs" style="left:130px;top:340px;width:360px;height:390px">${mapSVG({ w: 360, h: 390, hl: COUNTRIES })}</div>
     <div class="abs" style="left:110px;top:740px;width:400px;text-align:center"><div class="h s">Africa</div></div>
-    ${germanyMap(1290, 345)}
-    <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1200,270 1305,455"/><path class="r" d="M480,760 C820,840 1080,840 1310,680"/></svg>
-    <div class="abs" style="left:560px;top:410px;width:800px;display:grid;gap:24px;text-align:center">
-      ${["Knowledge and Cultural exchange", "Problem solving approach", "Experience and perspective"] /* 2 Dec: three items (team request) */.map((x, i) => `<div data-s="${i < 3 ? 1 : 2}" style="--d:${i * .12}s"><span class="chip" style="font-size:26px">${x}</span></div>`).join("")}
+    ${germanyMap(1235, 330)}
+    <svg class="link abs" style="left:0;top:0" width="1920" height="1080"><path class="g" d="M500,355 C820,285 1150,270 1250,440"/><path class="r" d="M480,760 C820,840 1040,840 1255,665"/></svg>
+    <div class="abs" style="left:520px;top:440px;width:720px;display:grid;gap:26px;justify-items:center"><!-- 3 Dec (doc v5): centred between the two maps, equal widths -->
+      ${["Knowledge and Cultural exchange", "Problem solving approach", "Experience and perspective"] /* 2 Dec: three items (team request) */.map((x, i) => `<div data-s="1" style="--d:${i * .12}s;width:560px"><span class="chip" style="font-size:28px;display:block;text-align:center;padding:14px 20px">${x}</span></div>`).join("")}
     </div>
     <div class="abs" data-s="3" style="left:0;right:0;top:850px;text-align:center"><div class="h s" style="color:var(--gold-2)">When you look towards Africa, we’ll be beside you saying: let me show you.</div></div>
     ${sec(6)}${brand()}`,
@@ -1051,7 +1050,7 @@ add({ sec: 7, title: "Our expectations become three ambitions, and meet yours", 
 
 add({ sec: 7, title: "Bring us into the rooms, and what would that look like?", cls: "green", steps: 2,
   html: () => `<div class="abs" style="left:110px;top:140px;width:1050px"><div class="kick in" style="color:var(--gold-2)">What we expect</div>
-      <div style="margin-top:26px;display:grid;gap:14px">${["Bring us into the rooms.", "Challenge our thinking.", "Trust us with real problems.", "Let us contribute."].map((x, i) => `<div class="h m in" style="--d:${(0.2 + i * 0.2).toFixed(1)}s">${x}</div>`).join("")}</div>
+      <div style="margin-top:44px;display:grid;gap:64px">${["Bring us into the rooms.", "Challenge our thinking.", "Trust us with real problems.", "Let us contribute."].map((x, i) => `<div class="h m in" style="--d:${(0.2 + i * 0.2).toFixed(1)}s;display:flex;align-items:center;gap:28px;font-size:64px;white-space:nowrap"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold-2)"></span>${x}</div>`).join("")}</div>
       <div class="h l" data-s="1" style="margin-top:46px;color:var(--gold-2)">We are ready.</div></div>
     <div class="abs" style="left:1250px;top:150px;width:500px;height:720px;transform:scale(.82);transform-origin:50% 40%">${baobabSVG({ id: "bbW2", w: 500, h: 720, fruits: 32 })}</div>
     <div class="abs" data-s="2" style="left:0;top:0;width:1920px;height:1080px;background:var(--green);display:grid;place-items:center;text-align:center"><div><div class="h m" style="color:#fff">A shared vision.</div><div class="h xl" style="margin-top:30px;color:var(--gold-2);font-size:140px">And what would that<br>look like?</div></div></div>${sec(7)}${brand()}`,
