@@ -26,6 +26,7 @@ The live deck is always `/deck/`, now hosted at https://cohort15-presentation.pa
 | 3 Dec, final picks | [/deck-versions/2026-12-03-final-picks/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-final-picks/) | `deck-2026-12-03-final-picks` | Slide 35: Connected expertise as the cream ring of all 32 names (option G), talking points blurred until their click, link to the interactive map. Slide 43: Deutschland and Africa in matching white badges (Final A) |
 | 3 Dec, ring end in focus | [/deck-versions/2026-12-03-ring-end-sharp/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-ring-end-sharp/) | `deck-2026-12-03-ring-end-sharp` | Slide 35: on the last click all four talking points stay in focus (no blur) |
 | 3 Dec, ring points stay in focus | [/deck-versions/2026-12-03-ring-cumulative/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-ring-cumulative/) | `deck-2026-12-03-ring-cumulative` | Slide 35: each talking point stays in focus once it has been shown; by the last click all four are in focus |
+| 3 Dec, link in the footer | [/deck-versions/2026-12-03-ring-link-footer/](https://cohort15-presentation.pages.dev/deck-versions/2026-12-03-ring-link-footer/) | `deck-2026-12-03-ring-link-footer` | Slide 35: “Explore every connection” moved to the bottom-right footer row, smaller and quieter |
 
 ## How versions are kept
 

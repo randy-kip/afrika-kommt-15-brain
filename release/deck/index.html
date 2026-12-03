@@ -248,9 +248,9 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 <div id="grid"></div>
 <div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx7xkvjg"></script>
-<script src="../africa.js?v=mx7xkvjg"></script>
-<script src="facts.js?v=mx7xkvjg"></script>
+<script src="../data.js?v=mx7xpmf0"></script>
+<script src="../africa.js?v=mx7xpmf0"></script>
+<script src="facts.js?v=mx7xpmf0"></script>
 <script>
 (() => {
 "use strict";
@@ -898,9 +898,9 @@ const ceMorph = (a, b) => { // update the drawing in place so each click animate
 add({ sec: 4, title: "Connected expertise: the ring of 32", cls: "cream", steps: CE.N,
   html: () => `<style>svg.ce .cefd{transition:opacity .8s,filter .8s,stroke .8s,stroke-width .8s,fill .8s}.still svg.ce .cefd{transition:none}</style>
     <svg class="abs ce" style="left:0;top:0" width="1920" height="1080">${CE.draw(0)}</svg>
-    <div class="abs" style="left:1215px;top:940px;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 24px 0 18px;border:2px solid var(--gold);border-radius:26px;white-space:nowrap">
-      <svg width="28" height="28" viewBox="0 0 48 48" style="color:var(--gold);flex:none"><path d="M20 28a10 10 0 0 0 14 0l7-7a10 10 0 0 0-14-14l-3 3M28 20a10 10 0 0 0-14 0l-7 7a10 10 0 0 0 14 14l3-3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
-      <span style="font:600 20px var(--body);color:#5c6b5a">Explore every connection:</span><span style="font:800 21px var(--head);color:var(--green-2)">cohort15-presentation.pages.dev</span></div>${sec(4)}`,
+    <div class="abs footlink" style="right:64px;bottom:34px;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 20px 0 14px;border:1.5px solid rgba(168,146,74,.55);border-radius:21px;white-space:nowrap;opacity:.85"><!-- 3 Dec: in the footer row, out of the way -->
+      <svg width="22" height="22" viewBox="0 0 48 48" style="color:var(--gold);flex:none"><path d="M20 28a10 10 0 0 0 14 0l7-7a10 10 0 0 0-14-14l-3 3M28 20a10 10 0 0 0-14 0l-7 7a10 10 0 0 0 14 14l3-3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+      <span style="font:600 17px var(--body);color:#5c6b5a">Explore every connection:</span><span style="font:800 18px var(--head);color:var(--green-2)">cohort15-presentation.pages.dev</span></div>${sec(4)}`,
   onStep(el, s) { const svg = el.querySelector("svg.ce"), tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg"); tmp.innerHTML = CE.draw(s);
     const ac = [...svg.childNodes], bc = [...tmp.childNodes]; bc.forEach((n, i) => { if (ac[i]) ceMorph(ac[i], n); else svg.appendChild(n.cloneNode(true)); }); ac.slice(bc.length).forEach((n) => n.remove()); },
   notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The slide opens on all 32 of us around the ring, grouped by field, with a line from each person to each of their skills; the four talking points wait, blurred, on the right. <i>Click 1</i>: <b>Health + AI</b>, Luciana + Randy: healthcare delivery designed with technology from day one. <i>Click 2</i>: <b>Payments + Sustainability</b>, Hanna, Annie + Caroline: payments minds on a sustainability challenge (Hanna and Annie share payments and product management). <i>Click 3</i>: <b>Energy, engineering + SAP</b>, Iredia, Nader + Lina: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, industrial automation and SAP (Nader and Lina share industrial automation and energy). <i>Click 4</i>: <b>Founders</b>, Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). <i>Click 5</i>: the whole ring again: “A challenge never sits in one corner of the room.” The link at the bottom is the interactive map, where anyone can explore every profile and connection.` });
@@ -1654,7 +1654,7 @@ if (qs.has("check")) setTimeout(() => {
     go(i, sl.steps || 0);
     sl.el.querySelectorAll(".fcard,.ofcard,.oftile,.cz .it").forEach((c) => { if (c.scrollHeight > c.clientHeight + 2) out.push(`${i + 1}. ${sl.title}: card overflow (${c.querySelector("h3,h4,h5")?.textContent || ""})`); });
     sl.el.querySelectorAll("h1,h2,h3,h4,h5,p,span,li,.h,.lead,.kick,.fact,.role,.l,b").forEach((e) => {
-      if (!e.textContent.trim() || e.closest("svg,.brand,.secno,.roll") || getComputedStyle(e).visibility === "hidden") return;
+      if (!e.textContent.trim() || e.closest("svg,.brand,.secno,.roll,.footlink") || getComputedStyle(e).visibility === "hidden") return;
       const r = e.getBoundingClientRect(); if (!r.width) return;
       const x1 = (r.right - sr.left) / k, y1 = (r.bottom - sr.top) / k, x0 = (r.left - sr.left) / k, y0 = (r.top - sr.top) / k;
       if (x1 > 1925 || y1 > 1000 || x0 < -5 || y0 < -5) out.push(`${i + 1}. ${sl.title}: "${e.textContent.trim().slice(0, 50)}" at y ${y0.toFixed(0)}-${y1.toFixed(0)}, x ${x0.toFixed(0)}-${x1.toFixed(0)}`);
