@@ -1254,7 +1254,7 @@ const MEDIA = window.DECK_MEDIA || [];
 add({ sec: 8, title: "Blooper reel", cls: "dark", steps: 1,
   html: () => `<div class="abs" style="left:0;right:0;top:60px;text-align:center"><div class="kick in" style="color:var(--gold-2)">Coming up · about 1½ minutes</div><div class="h m in" style="--d:.2s;margin-top:10px;color:#fff">The blooper reel</div></div>
     ${MEDIA.includes("bloopers.mp4")
-      ? `<div class="abs in" style="--d:.3s;left:300px;top:250px;width:1320px;height:743px;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);background:#000"><video src="media/bloopers.mp4" ${MEDIA.includes("bloopers-poster.jpg") ? 'poster="media/bloopers-poster.jpg"' : ""} controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block"></video>
+      ? `<div class="abs in" style="--d:.3s;left:300px;top:250px;width:1320px;height:743px;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45);background:#000"><video src="media/bloopers.mp4?v=20261204m" ${MEDIA.includes("bloopers-poster.jpg") ? 'poster="media/bloopers-poster.jpg"' : ""} controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block"></video>
           <div class="playhint" style="position:absolute;inset:0 0 60px 0;display:grid;place-items:center;background:rgba(0,0,0,.35);transition:opacity .4s;pointer-events:none"><div style="width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center"><div style="margin-left:14px;width:0;height:0;border-left:54px solid var(--green-2);border-top:34px solid transparent;border-bottom:34px solid transparent"></div></div></div></div>`
       : `<div class="abs" style="left:0;right:0;top:520px;text-align:center"><div class="lead" style="color:rgba(255,255,255,.7)">45 seconds of everything that went into this “mockumentary”.</div></div>`}`,
   onStep(el, s) { const v = el.querySelector("video"), h = el.querySelector(".playhint"); if (v && !el._vb) { el._vb = 1; v.addEventListener("play", () => { if (h) h.style.opacity = 0; }); } if (v) { if (s >= 1) { v.currentTime = 0; v.play().catch(() => {}); if (h) h.style.opacity = 0; } else { v.pause(); if (h) h.style.opacity = 1; } } },
@@ -1658,7 +1658,7 @@ let lastClick = 0;
     v.addEventListener("error", () => { const tries = +(v.dataset.tries || 0); if (tries > 4) return; v.dataset.tries = tries + 1; v.dataset.wantPlay = "1"; setTimeout(() => resume(v, blobURL || "media/bloopers.mp4?r=" + Date.now()), 400); });
   });
   if (!vids().length || location.protocol === "file:") return;
-  const go = () => fetch("media/bloopers.mp4", { cache: "force-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
+  const go = () => fetch("media/bloopers.mp4?v=20261204m", { cache: "force-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => {
     blobURL = URL.createObjectURL(b.type ? b : new Blob([b], { type: "video/mp4" }));
     vids().forEach((v) => { if (v.paused) { v.dataset.reel = "1"; const t = v.currentTime; v.src = blobURL; if (t) v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true }); } else v.addEventListener("pause", () => { if (!v.src.startsWith("blob:")) resume(v, blobURL); }, { once: true }); });
     window.REEL_READY = true;
