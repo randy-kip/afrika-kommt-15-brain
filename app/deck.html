@@ -832,7 +832,7 @@ const EXPERT = [
    lights it up on the ring (shared skills in pills, everyone tied to the talking point in the middle); the last click shows the whole ring
    again with the closing line. The link at the bottom points to the interactive map on the project site. */
 const CE_GROUPS = [
-  ["Health + AI", ["F23", "F09"], "Luciana + Randy: healthcare delivery designed with technology from day one.", "health"],
+  ["Health + AI", ["F23", "F09", "F20"], "Luciana, Randy + Khaoula: healthcare delivery designed with technology from day one.", "health"], // 4 Dec: Khaoula added
   ["Payments + Sustainability", ["F24", "F16", "F12"], "Hanna, Annie + Caroline: payments minds on a sustainability challenge.", "pay"],
   ["Energy, engineering + SAP", ["F13", "F03", "F21"], "Iredia, Nader + Lina: energy operations, industrial automation and SAP. Concrete to code.", "energy"],
   ["Founders", ["F32", "F09", "F07"], "Agnes, Randy + Chikaodiri: SmartShelf AI, KiDaFlow, KoreAxis. Some of us build the companies too.", "found"],
@@ -903,7 +903,7 @@ add({ sec: 4, title: "Connected expertise: the ring of 32", cls: "cream", steps:
       <span style="font:600 17px var(--body);color:#5c6b5a">Explore every connection:</span><span style="font:800 18px var(--head);color:var(--green-2)">cohort15-presentation.pages.dev</span></div>${sec(4)}`,
   onStep(el, s) { const svg = el.querySelector("svg.ce"), tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg"); tmp.innerHTML = CE.draw(s);
     const ac = [...svg.childNodes], bc = [...tmp.childNodes]; bc.forEach((n, i) => { if (ac[i]) ceMorph(ac[i], n); else svg.appendChild(n.cloneNode(true)); }); ac.slice(bc.length).forEach((n) => n.remove()); },
-  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The slide opens on all 32 of us around the ring, grouped by field, with a line from each person to each of their skills; the four talking points wait, blurred, on the right. <i>Click 1</i>: <b>Health + AI</b>, Luciana + Randy: healthcare delivery designed with technology from day one. <i>Click 2</i>: <b>Payments + Sustainability</b>, Hanna, Annie + Caroline: payments minds on a sustainability challenge (Hanna and Annie share payments and product management). <i>Click 3</i>: <b>Energy, engineering + SAP</b>, Iredia, Nader + Lina: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, industrial automation and SAP (Nader and Lina share industrial automation and energy). <i>Click 4</i>: <b>Founders</b>, Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). <i>Click 5</i>: the whole ring again: “A challenge never sits in one corner of the room.” The link at the bottom is the interactive map, where anyone can explore every profile and connection.` });
+  notes: `<b>Daphine / David.</b> “31 of 32 of us share a skill with someone from a different field.” The slide opens on all 32 of us around the ring, grouped by field, with a line from each person to each of their skills; the four talking points wait, blurred, on the right. <i>Click 1</i>: <b>Health + AI</b>, Luciana, Randy + Khaoula: healthcare delivery designed with technology from day one (Randy and Khaoula share machine learning and AI). <i>Click 2</i>: <b>Payments + Sustainability</b>, Hanna, Annie + Caroline: payments minds on a sustainability challenge (Hanna and Annie share payments and product management). <i>Click 3</i>: <b>Energy, engineering + SAP</b>, Iredia, Nader + Lina: experience from Shell’s Nigerian operations, now Renaissance Africa Energy, industrial automation and SAP (Nader and Lina share industrial automation and energy). <i>Click 4</i>: <b>Founders</b>, Agnes (SmartShelf AI), Randy (KiDaFlow / SimplyDone Africa), Chikaodiri (KoreAxis). <i>Click 5</i>: the whole ring again: “A challenge never sits in one corner of the room.” The link at the bottom is the interactive map, where anyone can explore every profile and connection.` });
 
 /* 3 Dec: replaced by the ring above (team pick) */ if (false) add({ sec: 4, title: "Connected expertise: 31 of 32 (+ founders)", cls: "dark", steps: 1,
   html: () => { seed(15); const N = 40, P = Array.from({ length: N }, () => [60 + rnd() * 1800, 60 + rnd() * 960]); let L = "";
@@ -1182,7 +1182,7 @@ const SIX = [
   ["Someone makes sure it meets the standard", "B. Braun", "100+ procedures harmonised; ~90% of corrective actions closed on time", true],
   ["Someone builds the machines & opens the market", "Bosch", "AI brought into 20+ businesses on 5 continents in 12 months", true],
   ["Someone finances the shipment", "ODDO BHF", "$40M in letters of credit; straight-through processing 57% → 90%", false],
-  ["Someone moves it at scale", "SAP", "1,600+ telecom sites rolled out; platform costs cut 50%", false],
+  ["Someone runs it at scale", "SAP", "1,600+ telecom sites rolled out; platform costs cut 50%", false],
 ];
 const SIX_CSS = `<style>.step6 .co{opacity:0;transform:scale(.6);transition:opacity .5s,transform .6s cubic-bezier(.2,1.6,.4,1)}.step6.co-on .co{opacity:1;transform:none}</style>`;
 /* 3 Dec (doc v6): replaced by the six-branches version below */ if (false) add({ sec: 8, title: "Six things that have to go right", cls: "", steps: 12,
@@ -1315,6 +1315,16 @@ add({ sec: 8, title: "End credits", cls: "black", steps: 1,
     </div>`; },
   onEnter(el) { const r = el.querySelector(".roll"), e = el.querySelector(".endcard"); const sy = new URLSearchParams(location.search).get("sy"); if (STILL && sy !== null) { r.style.setProperty("--sy", (+sy || 0) + "px"); e.style.display = "none"; } [r, e].forEach((x) => { x.style.animation = "none"; void x.offsetWidth; x.style.animation = ""; }); },
   notes: `<b>End credits.</b> The roll starts by itself and takes about 45 seconds; scroll the mouse wheel to speed it up (or back); the presenters walk back on stage while it runs, then everyone takes a bow. It ends on one screen: “AFRIKA KOMMT! 15 will return.” next to the QR code. One click skips straight to that end screen. <b>David:</b> “If you’d like to go through the profiles slowly, scan this: it’s the whole presentation, on your phone.” This is the last slide; leave it up as people leave.` });
+
+/* 4 Dec: last slide, a QR code to the interactive map on the project site */
+add({ sec: 8, title: "Explore the ring of 32", cls: "green", steps: 0,
+  html: () => `<div class="abs" style="left:150px;top:0;bottom:0;display:flex;align-items:center;gap:130px">
+      <div style="width:900px"><div class="kick in" style="color:var(--gold-2)">Before you go</div>
+        <div class="h l in" style="--d:.15s;margin-top:22px;color:#fff;line-height:1.02">Play with how our fields <span style="color:var(--gold-2)">connect.</span></div>
+        <div class="lead in" style="--d:.3s;margin-top:34px;color:rgba(255,255,255,.85);max-width:840px">Scan the code and explore all 32 fellows: pick a name, follow a skill, and see who links data to health, payments to sustainability, energy to SAP.</div>
+        <div class="in" style="--d:.45s;margin-top:40px;font:800 30px var(--head);color:var(--gold-2)">cohort15-presentation.pages.dev</div></div>
+      <div class="in" style="--d:.3s;flex:none;width:520px;height:520px;background:#fff;border-radius:36px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.45)"><img src="media/qr-site.svg" alt="QR code linking to the interactive map of the fellows" style="width:100%;height:100%;display:block;image-rendering:pixelated"></div></div>${brand()}`,
+  notes: `<b>Last slide, stays up while people leave.</b> The QR code opens cohort15-presentation.pages.dev, the interactive map where anyone can play with the fellows' related fields: every profile, every skill, every connection.` });
 
 /* 1 Dec (doc v4): the separate QR slide is merged into the end screen of the credits */
 

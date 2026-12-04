@@ -93,7 +93,7 @@ window.DECK_FACTS = {
  "F10": {
   "short": "Udoka",
   "fun": "Udoka crochets and paints.",
-  "serious": "Microsoft MVP and former Microsoft Cloud Solution Architect for M365 Copilot, now leading technology adoption at NLNG.",
+  "serious": "Microsoft MVP; former Microsoft Cloud Solution Architect and NLNG Technology Adoption Lead. Led digital and AI transformation across 40+ EMEA enterprises, overseeing $7M+ investments.",
   "official": "Udokaku Ugochukwu",
   "goes": "Udoka",
   "what": "Digital & AI Transformation Architect",
@@ -355,4 +355,4 @@ window.DECK_PHOTOS = {
  "F31": "photos/F31.jpg",
  "F32": "photos/F32.jpg"
 };
-window.DECK_MEDIA = ["ak-logo.png","bloopers-poster.jpg","bloopers.mp4","qr-deck.svg"];
+window.DECK_MEDIA = ["ak-logo.png","bloopers-poster.jpg","bloopers.mp4","qr-deck.svg","qr-site.svg"];
