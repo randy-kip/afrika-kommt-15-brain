@@ -246,11 +246,11 @@ html.still *, html.still *::after { transition: none !important; animation-durat
 </div>
 <div id="notes"></div>
 <div id="grid"></div>
-<div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. The opening slide has sound; press <kbd>M</kbd> to mute.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
+<div id="start"><div><b>AFRIKA KOMMT! 15</b><span>Click or press <kbd>Space</kbd> to begin. Deck sound is off; press <kbd>M</kbd> to turn on the opening sound. The blooper reel always plays with sound.<br><kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> full screen · <kbd>G</kbd> all slides · <kbd>B</kbd> blank screen · <kbd>M</kbd> sound · <kbd>P</kbd> presenter view</span></div></div>
 
-<script src="../data.js?v=mx8n2apa"></script>
-<script src="../africa.js?v=mx8n2apa"></script>
-<script src="facts.js?v=mx8n2apa"></script>
+<script src="../data.js?v=mx8nj1fo"></script>
+<script src="../africa.js?v=mx8nj1fo"></script>
+<script src="facts.js?v=mx8nj1fo"></script>
 <script>
 (() => {
 "use strict";
@@ -462,7 +462,7 @@ function countUp(root) {
 function resetCounts(root) { root.querySelectorAll("[data-count]").forEach((el) => { delete el.dataset.done; el.textContent = (el.dataset.pre || "") + "0" + (el.dataset.suf || ""); }); }
 
 /* ================= sound (synthesised, no samples) ================= */
-let AC = null, muted = new URLSearchParams(location.search).has("mute"); // doc 29 Nov: the opening slide is the only one with sound. M or the Sound button mutes it; ?mute starts muted
+let AC = null, muted = !new URLSearchParams(location.search).has("sound"); // 4 Dec (Randy): deck sound starts OFF; M or the Sound button turns the opening sound on; ?sound starts with it on. The blooper reel video always keeps its own sound.
 const ac = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
 function deepNote() { // cinematic attention swell: a cloud of saws gliding into a wide D chord
   if (muted) return; const a = ac(), t = a.currentTime, out = a.createGain(), lp = a.createBiquadFilter();
@@ -502,7 +502,7 @@ add({ sec: 0, title: "Cold open: welcome", cls: "black", steps: 2,
     ${GREET.map((g, i) => `<div class="greet ${g[4]}" data-s="1" data-fx="blur" style="--d:${(i * 0.12).toFixed(2)}s;left:${g[2]}px;top:${g[3]}px">${g[0]}<small>${g[1]}</small></div>`).join("")}
     <div class="abs" data-s="2" data-fx="pop" style="left:0;right:0;top:390px;text-align:center"><div class="h xl" style="color:#fff">Guten Morgen<span style="color:var(--gold-2)">!</span></div></div>`,
   onStep(el, s) { el.querySelectorAll(".greet").forEach((g, i) => g.classList.toggle("gone", s === 2)); },
-  notes: `<b>Cold open.</b> Screen black, nobody on stage. The attention sound starts as soon as this slide appears (when you click the start screen). One click shows every greeting while fellows across the room stand one by one and say good morning in their language. The next click shows “Guten Morgen!”. <b>Agnes & Kelvin</b> walk up during the last greeting: “Guten Morgen, alle!” · Kelvin: “It’s a pleasure to be here with you today.” <i>Pause.</i>` });
+  notes: `<b>Cold open.</b> Screen black, nobody on stage. Deck sound is off by default: press <b>M</b> before clicking the start screen if you want the attention sound. One click shows every greeting while fellows across the room stand one by one and say good morning in their language. The next click shows “Guten Morgen!”. <b>Agnes & Kelvin</b> walk up during the last greeting: “Guten Morgen, alle!” · Kelvin: “It’s a pleasure to be here with you today.” <i>Pause.</i>` });
 
 /* ---------- 1 · Introduction: the baobab ---------- */
 add({ sec: 1, title: "The baobab, Tree of Life", cls: "cream", steps: 4,
